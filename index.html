@@ -166,7 +166,11 @@
   .progress-fill { height: 100%; background: #10b981; width: 0%; transition: width 0.25s; }
   .dl-links a { color: #1e3a8a; text-decoration: none; font-weight: 600; font-size: 8.5pt; margin-left: 10px; }
   .dl-links a:hover { text-decoration: underline; }
-  input.day-check { width: 16px; height: 16px; cursor: pointer; accent-color: #10b981; }
+  input.day-check { width: 20px; height: 20px; cursor: pointer; accent-color: #10b981; vertical-align: middle; }
+  tr.done-row { background: #ecfdf5 !important; }
+  tr.done-row td.col-task, tr.done-row td.col-method { text-decoration: line-through; color: #64748b; }
+  .reset-btn { border: 1px solid #fca5a5; background: #fef2f2; color: #991b1b; padding: 4px 9px; border-radius: 6px; font-size: 8pt; font-weight: 600; cursor: pointer; margin-left: 8px; }
+  .reset-btn:hover { background: #fee2e2; }
   tr.done-row { opacity: 0.55; }
   table { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 
@@ -237,7 +241,7 @@
     <span id="progress-text">0 / 45 erledigt</span>
     <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
   </div>
-  <div class="dl-links">
+  <div class="dl-links"><button class="reset-btn" id="reset-btn" title="Alle Haken zurücksetzen">Zurücksetzen</button>
     <a href="Lernplan.pdf" target="_blank">PDF</a>
     <a href="Lernplan.md" target="_blank">Markdown</a>
   </div>
@@ -645,7 +649,14 @@
       saved[idx] = cb.checked;
       localStorage.setItem(KEY, JSON.stringify(saved));
       row.classList.toggle('done-row', cb.checked);
+      document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('Alle abgehakten Tage zurücksetzen?')) {
+      localStorage.removeItem(KEY);
+      rows.forEach(r => { r.querySelector('.day-check').checked = false; r.classList.remove('done-row'); });
       updateProgress();
+    }
+  });
+  updateProgress();
     });
   });
 
