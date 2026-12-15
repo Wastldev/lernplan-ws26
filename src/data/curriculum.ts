@@ -63,6 +63,9 @@ export const CURRICULUM: TopicLesson[] = [
   {
     id: 'gp1-basics',
     module: 'gp1',
+    chapter: 1,
+    learningGoal: 'Nach dieser Einheit kannst du die C-Build-Pipeline erklären, Typumwandlungen sicher einsetzen und Kontrollstrukturen sowie printf/scanf fehlerfrei anwenden.',
+    estimatedMinutes: 45,
     title: 'C-Grundlagen, Datentypen, Operatoren & I/O',
     subtitle: 'Build-Pipeline, Integer-Division, Schleifen, printf/scanf',
     definition:
@@ -142,6 +145,9 @@ for (int i = 2; ______; ______) {
   {
     id: 'gp1-functions-recursion',
     module: 'gp1',
+    chapter: 2,
+    learningGoal: 'Nach dieser Einheit kannst du Funktionen modular aufbauen, Call-by-Value von Call-by-Reference unterscheiden und rekursive Aufruf-Stacks exakt tracen.',
+    estimatedMinutes: 50,
     title: 'Funktionen, Call-by-Value, Stackframes & Rekursion',
     subtitle: 'Speichermodell, Pointer-Parameter & rekursive Zerlegung',
     definition:
@@ -200,6 +206,9 @@ int fak(int n) {
   {
     id: 'gp1-arrays-strings-structs',
     module: 'gp1',
+    chapter: 3,
+    learningGoal: 'Nach dieser Einheit kannst du 1D/2D-Arrays, nullterminierte C-Strings und eigene Structs sicher deklarieren, durchlaufen und an Funktionen übergeben.',
+    estimatedMinutes: 50,
     title: 'Arrays (1D/2D), C-Strings & Structs',
     subtitle: 'Array-Decay, Nullterminator \\0, strcmp & Pfeiloperator ->',
     definition:
@@ -253,6 +262,9 @@ printf("%zu %zu", sizeof(s), strlen(s));`,
   {
     id: 'gp1-pointers-malloc-lists',
     module: 'gp1',
+    chapter: 4,
+    learningGoal: 'Nach dieser Einheit kannst du Zeiger-Arithmetik anwenden, dynamischen Heap-Speicher ohne Memory-Leaks verwalten und verkettete Listen implementieren.',
+    estimatedMinutes: 60,
     title: 'Pointer, malloc/free & Verkettete Listen',
     subtitle: 'Heap-Speicher, Pointer-Arithmetik & Node-Verkettung',
     definition:
@@ -317,6 +329,9 @@ while (cur != NULL) {
   {
     id: 'mg1-alg-logic-sets',
     module: 'mg1_algebra',
+    chapter: 1,
+    learningGoal: 'Nach dieser Einheit kannst du logische Aussagen mit Wahrheitstafeln und De Morgan umformen sowie Abbildungen sicher auf Injektivität, Surjektivität und Bijektivität prüfen.',
+    estimatedMinutes: 45,
     title: 'Aussagenlogik, Mengen & Abbildungen',
     subtitle: 'De Morgan, Implikation, Injektiv/Surjektiv/Bijektiv',
     definition:
@@ -359,6 +374,9 @@ while (cur != NULL) {
   {
     id: 'mg1-alg-induction-lgs',
     module: 'mg1_algebra',
+    chapter: 2,
+    learningGoal: 'Nach dieser Einheit kannst du vollständige Induktionsbeweise formal sauber führen, lineare Gleichungssysteme mit Gauß lösen und Determinanten berechnen.',
+    estimatedMinutes: 55,
     title: 'Vollständige Induktion, LGS, Matrizen & Determinanten',
     subtitle: '4-Schritte-Induktion, Gauß-Algorithmus, Sarrus & Invertierbarkeit',
     definition:
@@ -404,6 +422,9 @@ while (cur != NULL) {
   {
     id: 'mg1-ana-sequences-series',
     module: 'mg1_analysis',
+    chapter: 1,
+    learningGoal: 'Nach dieser Einheit kannst du Grenzwerte von Folgen bestimmen und Reihen mit Quotienten-, Wurzel- und Leibnizkriterium sicher auf Konvergenz untersuchen.',
+    estimatedMinutes: 50,
     title: 'Folgen, Reihen & Grenzwerte',
     subtitle: 'Potenz-Kürzen, Geometrische Reihe, Quotienten- & Leibniz-Kriterium',
     definition:
@@ -447,6 +468,9 @@ while (cur != NULL) {
   {
     id: 'mg1-ana-diff',
     module: 'mg1_analysis',
+    chapter: 2,
+    learningGoal: 'Nach dieser Einheit kannst du Funktionen auf Stetigkeit prüfen, komplexe Terme ableiten und unbestimmte Grenzwerte mit der Regel von L’Hôpital lösen.',
+    estimatedMinutes: 50,
     title: 'Stetigkeit, Differentialrechnung & L’Hôpital',
     subtitle: 'Produkt-/Quotienten-/Kettenregel, Extrema & Grenzwerte',
     definition:
@@ -493,6 +517,9 @@ while (cur != NULL) {
   {
     id: 'mg1-mue-training',
     module: 'mg1_mue',
+    chapter: 1,
+    learningGoal: 'Nach dieser Einheit kannst du Betragsungleichungen durch saubere Fallunterscheidungen lösen und Umkehrfunktionen inklusive Definitionsbereich bestimmen.',
+    estimatedMinutes: 40,
     title: 'MÜ-Rechentraining: Betragsungleichungen & Umkehrfunktion',
     subtitle: 'Kleinschrittige Klausur-Rechenwege für die 1,0',
     definition:
@@ -538,6 +565,9 @@ while (cur != NULL) {
   {
     id: 'inf1-numbers-ieee754',
     module: 'inf1',
+    chapter: 1,
+    learningGoal: 'Nach dieser Einheit kannst du Zahlen zwischen Dezimal, Binär und Hex umrechnen, im Zweierkomplement addieren und 32-Bit IEEE-754-Gleitkommazahlen kodieren.',
+    estimatedMinutes: 45,
     title: 'Zahlensysteme, Zweierkomplement & IEEE 754',
     subtitle: 'Binär/Hex, negative Zahlen & 32-Bit Gleitkommazahlen',
     definition:
@@ -582,6 +612,9 @@ while (cur != NULL) {
   {
     id: 'inf1-digital-kv',
     module: 'inf1',
+    chapter: 2,
+    learningGoal: 'Nach dieser Einheit kannst du Wahrheitstabellen in DNF/KNF überführen, Boolesche Funktionen mit KV-Diagrammen minimieren und als Gatter-Schaltung zeichnen.',
+    estimatedMinutes: 50,
     title: 'Digitaltechnik, Boolesche Algebra & KV-Diagramme',
     subtitle: 'DNF/KNF, Karnaugh-Veitch-Minimierung & Addierer',
     definition:
@@ -625,6 +658,9 @@ while (cur != NULL) {
   {
     id: 'inf1-arch-automata',
     module: 'inf1',
+    chapter: 3,
+    learningGoal: 'Nach dieser Einheit kannst du den Von-Neumann-Befehlszyklus erklären, Grammatiken in die Chomsky-Hierarchie einordnen und endliche Automaten (DEA/NEA) konstruieren.',
+    estimatedMinutes: 50,
     title: 'Rechnerarchitektur, Grammatiken & Endliche Automaten',
     subtitle: 'Von-Neumann-Zyklus, Chomsky-Hierarchie & DEA/NEA',
     definition:

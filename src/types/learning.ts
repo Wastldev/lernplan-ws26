@@ -24,8 +24,11 @@ export interface Flashcard {
 export interface TopicLesson {
   id: string;
   module: ModuleId;
+  chapter: number;
   title: string;
   subtitle: string;
+  learningGoal: string;
+  estimatedMinutes: number;
   definition: string;
   intuition: string;
   formulaLatex?: string;
@@ -34,6 +37,19 @@ export interface TopicLesson {
   checklist: string[];
   exercises: Exercise[];
   flashcards: Flashcard[];
+}
+
+export interface TutorContext {
+  moduleName: string;
+  topicTitle: string;
+  chapter: number;
+  stepLabel: string;
+  definition?: string;
+  intuition?: string;
+  formulaLatex?: string;
+  codeExample?: string;
+  exercise?: Exercise;
+  userAttempt?: string;
 }
 
 export interface ScheduleDay {

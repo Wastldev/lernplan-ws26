@@ -1,36 +1,69 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
   Code2,
+  ClipboardList,
   Brain,
   CheckCircle2,
   AlertTriangle,
   Lightbulb,
   ArrowLeft,
+  ArrowRight,
+  ChevronRight,
   RotateCw,
+  Sparkles,
+  Clock,
 } from 'lucide-react';
-import { MasteryLevel, SM2Quality, TopicLesson, UserProgress } from '../types/learning';
+import {
+  Exercise,
+  MasteryLevel,
+  SM2Quality,
+  TopicLesson,
+  TutorContext,
+  UserProgress,
+} from '../types/learning';
+import { MODULES } from '../data/curriculum';
+import { QUICK_ACTIONS } from '../utils/gemini';
 import { MathBlock } from './MathBlock';
 import { CodeBlock } from './CodeBlock';
 
 interface LearningSessionProps {
   topic: TopicLesson;
   progress: UserProgress;
+  prevTopic: TopicLesson | null;
+  nextTopic: TopicLesson | null;
+  onSelectTopic: (topic: TopicLesson) => void;
   onRateFlashcard: (cardId: string, quality: SM2Quality) => void;
   onSetMastery: (topicId: string, level: MasteryLevel) => void;
   onSaveBlurting: (topicId: string, text: string) => void;
   onBack: () => void;
+  onGoToModule: () => void;
+  onOpenTutor: (ctx: TutorContext, prompt?: string) => void;
+  onUpdateTutorContext: (ctx: TutorContext) => void;
 }
+
+const STEP_LABELS: Record<1 | 2 | 3 | 4, string> = {
+  1: 'Grundlagen verstehen',
+  2: 'Code/Formel-Beispiel',
+  3: 'Übungsaufgaben',
+  4: 'Selbsttest',
+};
 
 export const LearningSession: React.FC<LearningSessionProps> = ({
   topic,
   progress,
+  prevTopic,
+  nextTopic,
+  onSelectTopic,
   onRateFlashcard,
   onSetMastery,
   onSaveBlurting,
   onBack,
+  onGoToModule,
+  onOpenTutor,
+  onUpdateTutorContext,
 }) => {
-  const [stage, setStage] = useState<1 | 2 | 3>(1);
+  const [stage, setStage] = useState<1 | 2 | 3 | 4>(1);
   const [hintLevel, setHintLevel] = useState<Record<string, number>>({});
   const [showSolution, setShowSolution] = useState<Record<string, boolean>>({});
   const [scratchNotes, setScratchNotes] = useState<Record<string, string>>({});
@@ -40,56 +73,145 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
   );
   const [showBlurtingCompare, setShowBlurtingCompare] = useState(false);
 
+  const modMeta = MODULES.find((m) => m.id === topic.module);
+  const moduleName = modMeta?.shortName || topic.module.toUpperCase();
   const currentMastery = progress.topicMastery[topic.id] || 'red';
+
+  // Reset stage & blurting input when topic changes
+  useEffect(() => {
+    setStage(1);
+    setBlurtingInput(progress.blurtingNotes[topic.id] || '');
+    setShowBlurtingCompare(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [topic.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const buildContext = (exercise?: Exercise): TutorContext => ({
+    moduleName,
+    topicTitle: topic.title,
+    chapter: topic.chapter,
+    stepLabel: `Schritt ${stage} von 4: ${STEP_LABELS[stage]}`,
+    definition: topic.definition,
+    intuition: topic.intuition,
+    formulaLatex: topic.formulaLatex,
+    codeExample: topic.codeExample,
+    exercise,
+    userAttempt: exercise ? scratchNotes[exercise.id] : undefined,
+  });
+
+  // Keep global tutor context synced with current topic & step
+  useEffect(() => {
+    onUpdateTutorContext(buildContext());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topic.id, stage]);
 
   return (
     <div className="session-container">
+      {/* Breadcrumb-Navigation */}
+      <nav className="breadcrumb-bar" aria-label="Breadcrumb">
+        <button className="breadcrumb-link" onClick={onBack}>
+          Übersicht
+        </button>
+        <ChevronRight size={14} className="breadcrumb-sep" />
+        <button className="breadcrumb-link" onClick={onGoToModule}>
+          {moduleName}
+        </button>
+        <ChevronRight size={14} className="breadcrumb-sep" />
+        <span className="breadcrumb-current">
+          Kapitel {topic.chapter}: {topic.title}
+        </span>
+        <ChevronRight size={14} className="breadcrumb-sep" />
+        <span className="breadcrumb-step">
+          Schritt {stage}: {STEP_LABELS[stage]}
+        </span>
+      </nav>
+
       <div className="session-header">
         <button className="btn-ghost" onClick={onBack}>
           <ArrowLeft size={16} /> Zurück
         </button>
-        <div className="mastery-pills">
-          <span className="muted-label">Beherrschung:</span>
-          {(['red', 'yellow', 'green'] as MasteryLevel[]).map((lvl) => (
-            <button
-              key={lvl}
-              className={`mastery-pill ${lvl} ${currentMastery === lvl ? 'active' : ''}`}
-              onClick={() => onSetMastery(topic.id, lvl)}
-            >
-              {lvl === 'red' ? 'Rot (Lücke)' : lvl === 'yellow' ? 'Gelb (Unsicher)' : 'Grün (1,0-ready)'}
-            </button>
-          ))}
+
+        <div className="session-header-right">
+          <button
+            className="btn-tutor-trigger"
+            onClick={() => onOpenTutor(buildContext())}
+          >
+            <Sparkles size={15} /> KI-Tutor fragen
+          </button>
+
+          <div className="mastery-pills">
+            <span className="muted-label">Status:</span>
+            {(['red', 'yellow', 'green'] as MasteryLevel[]).map((lvl) => (
+              <button
+                key={lvl}
+                className={`mastery-pill ${lvl} ${currentMastery === lvl ? 'active' : ''}`}
+                onClick={() => onSetMastery(topic.id, lvl)}
+              >
+                {lvl === 'red' ? 'Rot' : lvl === 'yellow' ? 'Gelb' : 'Grün (1,0)'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
+      {/* Titel, Lernziel & Dauer */}
       <div className="session-title-block">
+        <div className="session-meta-row">
+          <span className={`badge ${modMeta?.badgeClass || ''}`}>
+            {moduleName} · Kapitel {topic.chapter}
+          </span>
+          <span className="duration-pill">
+            <Clock size={13} /> ca. {topic.estimatedMinutes} Min.
+          </span>
+        </div>
         <h2>{topic.title}</h2>
-        <p className="subtitle">{topic.subtitle}</p>
+        <p className="learning-goal-text">{topic.learningGoal}</p>
       </div>
 
-      {/* 3-Stufen-Stepper für das Thema */}
-      <div className="stage-tabs">
+      {/* 4-Stufen-Stepper */}
+      <div className="stepper-header">
+        <span className="stepper-counter">
+          Schritt {stage} von 4: <strong>{STEP_LABELS[stage]}</strong>
+        </span>
+        <div className="stepper-progress-track">
+          <div
+            className="stepper-progress-fill"
+            style={{ width: `${(stage / 4) * 100}%` }}
+          />
+        </div>
+      </div>
+
+      <div className="stage-tabs stage-tabs-4">
         <button
-          className={`stage-tab ${stage === 1 ? 'active' : ''}`}
+          className={`stage-tab ${stage === 1 ? 'active' : ''} ${stage > 1 ? 'done' : ''}`}
           onClick={() => setStage(1)}
         >
-          <BookOpen size={16} /> 1. Verstehen (Micro-Lektion)
+          <span className="step-num">1</span>
+          <BookOpen size={15} /> Grundlagen verstehen
         </button>
         <button
-          className={`stage-tab ${stage === 2 ? 'active' : ''}`}
+          className={`stage-tab ${stage === 2 ? 'active' : ''} ${stage > 2 ? 'done' : ''}`}
           onClick={() => setStage(2)}
         >
-          <Code2 size={16} /> 2. Geführtes Rechnen &amp; Code
+          <span className="step-num">2</span>
+          <Code2 size={15} /> Code/Formel-Beispiel
         </button>
         <button
-          className={`stage-tab ${stage === 3 ? 'active' : ''}`}
+          className={`stage-tab ${stage === 3 ? 'active' : ''} ${stage > 3 ? 'done' : ''}`}
           onClick={() => setStage(3)}
         >
-          <Brain size={16} /> 3. Active Recall &amp; Blurting
+          <span className="step-num">3</span>
+          <ClipboardList size={15} /> Übungsaufgaben ({topic.exercises.length})
+        </button>
+        <button
+          className={`stage-tab ${stage === 4 ? 'active' : ''}`}
+          onClick={() => setStage(4)}
+        >
+          <span className="step-num">4</span>
+          <Brain size={15} /> Selbsttest
         </button>
       </div>
 
-      {/* STUFE 1: Micro-Lektion */}
+      {/* SCHRITT 1: Grundlagen verstehen */}
       {stage === 1 && (
         <div className="stage-panel">
           <div className="card">
@@ -100,21 +222,17 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
           <div className="card intuition-card">
             <h3>Intuition (Von Null auf)</h3>
             <p>{topic.intuition}</p>
+            <div className="inline-tutor-actions">
+              <button
+                className="tutor-chip"
+                onClick={() =>
+                  onOpenTutor(buildContext(), QUICK_ACTIONS[0].prompt)
+                }
+              >
+                <Sparkles size={13} /> Erkläre mir das einfacher (ab null)
+              </button>
+            </div>
           </div>
-
-          {topic.formulaLatex && (
-            <div className="card">
-              <h3>Zentrale Formel</h3>
-              <MathBlock latex={topic.formulaLatex} />
-            </div>
-          )}
-
-          {topic.codeExample && (
-            <div className="card">
-              <h3>Muster-Code (C)</h3>
-              <CodeBlock code={topic.codeExample} />
-            </div>
-          )}
 
           <div className="grid-2">
             <div className="card checklist-card">
@@ -141,15 +259,74 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
           </div>
 
           <div className="stage-footer">
+            <div />
             <button className="btn-primary" onClick={() => setStage(2)}>
-              Weiter zu Stufe 2: Geführtes Rechnen &amp; Code →
+              Weiter zu Schritt 2: Code/Formel-Beispiel →
             </button>
           </div>
         </div>
       )}
 
-      {/* STUFE 2: Geführtes Rechnen & Programmieren */}
+      {/* SCHRITT 2: Code/Formel-Beispiel */}
       {stage === 2 && (
+        <div className="stage-panel">
+          {topic.formulaLatex && (
+            <div className="card">
+              <h3>Zentrale Formel</h3>
+              <MathBlock latex={topic.formulaLatex} />
+            </div>
+          )}
+
+          {topic.codeExample && (
+            <div className="card">
+              <h3>Muster-Code (C)</h3>
+              <CodeBlock code={topic.codeExample} />
+            </div>
+          )}
+
+          {!topic.formulaLatex && !topic.codeExample && (
+            <div className="card">
+              <h3>Kernkonzept im Überblick</h3>
+              <p>{topic.intuition}</p>
+            </div>
+          )}
+
+          <div className="card tutor-help-banner">
+            <div>
+              <strong>Unsicher beim Beispiel?</strong>
+              <p className="muted-label" style={{ margin: '4px 0 0' }}>
+                Lass dir jede Zeile Code oder jeden Rechenschritt direkt vom Gemini KI-Tutor
+                erklären.
+              </p>
+            </div>
+            <div className="inline-tutor-actions" style={{ marginTop: 0 }}>
+              <button
+                className="tutor-chip"
+                onClick={() =>
+                  onOpenTutor(
+                    buildContext(),
+                    'Erkläre mir das Code-/Formel-Beispiel aus diesem Kapitel Zeile für Zeile bzw. Schritt für Schritt so einfach wie möglich.'
+                  )
+                }
+              >
+                <Sparkles size={13} /> Beispiel Schritt für Schritt erklären
+              </button>
+            </div>
+          </div>
+
+          <div className="stage-footer">
+            <button className="btn-secondary" onClick={() => setStage(1)}>
+              ← Zurück zu Schritt 1
+            </button>
+            <button className="btn-primary" onClick={() => setStage(3)}>
+              Weiter zu Schritt 3: Übungsaufgaben →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* SCHRITT 3: Übungsaufgaben */}
+      {stage === 3 && (
         <div className="stage-panel">
           {topic.exercises.map((ex, idx) => {
             const h = hintLevel[ex.id] || 0;
@@ -171,11 +348,11 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
                 <p className="ex-prompt">{ex.prompt}</p>
                 {ex.codeSnippet && <CodeBlock code={ex.codeSnippet} />}
 
-                <label className="scratch-label">Dein Rechenweg / Notizfeld:</label>
+                <label className="scratch-label">Dein Rechenweg / Code-Ansatz:</label>
                 <textarea
                   className="scratch-area"
                   rows={3}
-                  placeholder="Schreibe hier zuerst deinen eigenen Ansatz oder deine Ausgabe auf..."
+                  placeholder="Schreibe hier zuerst deinen eigenen Ansatz oder Code auf..."
                   value={scratchNotes[ex.id] || ''}
                   onChange={(e) =>
                     setScratchNotes((prev) => ({ ...prev, [ex.id]: e.target.value }))
@@ -188,7 +365,7 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
                       className="btn-secondary"
                       onClick={() => setHintLevel((p) => ({ ...p, [ex.id]: 1 }))}
                     >
-                      <Lightbulb size={14} /> Hint 1 anzeigen
+                      <Lightbulb size={14} /> Hint 1
                     </button>
                   )}
                   {h === 1 && (
@@ -196,7 +373,7 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
                       className="btn-secondary"
                       onClick={() => setHintLevel((p) => ({ ...p, [ex.id]: 2 }))}
                     >
-                      <Lightbulb size={14} /> Hint 2 anzeigen
+                      <Lightbulb size={14} /> Hint 2
                     </button>
                   )}
                   <button
@@ -205,6 +382,19 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
                   >
                     {sol ? 'Musterlösung verbergen' : 'Musterlösung aufdecken'}
                   </button>
+                </div>
+
+                {/* Direkte KI-Tutor Quick-Actions pro Aufgabe */}
+                <div className="inline-tutor-actions">
+                  {QUICK_ACTIONS.map((qa) => (
+                    <button
+                      key={qa.id}
+                      className="tutor-chip"
+                      onClick={() => onOpenTutor(buildContext(ex), qa.prompt)}
+                    >
+                      <Sparkles size={12} /> {qa.label}
+                    </button>
+                  ))}
                 </div>
 
                 {h >= 1 && (
@@ -236,15 +426,18 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
           })}
 
           <div className="stage-footer">
-            <button className="btn-primary" onClick={() => setStage(3)}>
-              Weiter zu Stufe 3: Active Recall &amp; Blurting →
+            <button className="btn-secondary" onClick={() => setStage(2)}>
+              ← Zurück zu Schritt 2
+            </button>
+            <button className="btn-primary" onClick={() => setStage(4)}>
+              Weiter zu Schritt 4: Selbsttest →
             </button>
           </div>
         </div>
       )}
 
-      {/* STUFE 3: Active Recall (SM-2) & Blurting */}
-      {stage === 3 && (
+      {/* SCHRITT 4: Selbsttest (Active Recall & Blurting) */}
+      {stage === 4 && (
         <div className="stage-panel">
           <div className="card">
             <h3>Smart-Flashcards (SM-2 Spaced Repetition)</h3>
@@ -344,8 +537,57 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
               </div>
             )}
           </div>
+
+          <div className="stage-footer">
+            <button className="btn-secondary" onClick={() => setStage(3)}>
+              ← Zurück zu Schritt 3
+            </button>
+            <button
+              className="btn-primary"
+              onClick={() => onSetMastery(topic.id, 'green')}
+            >
+              <CheckCircle2 size={16} /> Kapitel als 1,0-ready markieren
+            </button>
+          </div>
         </div>
       )}
+
+      {/* Chronologische Themen-Navigation: Vorheriges / Nächstes Thema */}
+      <div className="topic-linear-nav">
+        {prevTopic ? (
+          <button
+            className="linear-nav-btn"
+            onClick={() => onSelectTopic(prevTopic)}
+          >
+            <ArrowLeft size={16} />
+            <div>
+              <span className="linear-nav-label">Vorheriges Thema</span>
+              <strong>
+                Kapitel {prevTopic.chapter}: {prevTopic.title}
+              </strong>
+            </div>
+          </button>
+        ) : (
+          <div />
+        )}
+
+        {nextTopic ? (
+          <button
+            className="linear-nav-btn next"
+            onClick={() => onSelectTopic(nextTopic)}
+          >
+            <div>
+              <span className="linear-nav-label">Nächstes Thema</span>
+              <strong>
+                Kapitel {nextTopic.chapter}: {nextTopic.title}
+              </strong>
+            </div>
+            <ArrowRight size={16} />
+          </button>
+        ) : (
+          <div />
+        )}
+      </div>
     </div>
   );
 };

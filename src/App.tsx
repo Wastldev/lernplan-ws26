@@ -9,6 +9,10 @@ import {
   Moon,
   Sparkles,
   CheckCircle2,
+  Lock,
+  Settings,
+  Clock,
+  CircleDot,
 } from 'lucide-react';
 import { CURRICULUM, MODULES } from './data/curriculum';
 import rawDays from '../data/days.json';
@@ -19,6 +23,7 @@ import {
   ScheduleDay,
   SM2Quality,
   TopicLesson,
+  TutorContext,
   UserProgress,
 } from './types/learning';
 import {
@@ -36,9 +41,12 @@ import {
   rebalanceAll,
   unlockAndRestore,
 } from './utils/scheduler';
+import { getGeminiApiKey } from './utils/gemini';
 import { LearningSession } from './components/LearningSession';
 import { ExamArena } from './components/ExamArena';
 import { matchTopicForTitle, ScheduleView } from './components/ScheduleView';
+import { GeminiTutorSidebar } from './components/GeminiTutorSidebar';
+import { SettingsModal } from './components/SettingsModal';
 
 type NavTab = 'today' | 'modules' | 'arena' | 'schedule';
 
@@ -59,6 +67,15 @@ export const App: React.FC = () => {
     scheduleItems: Record<string, PlanItem[]>;
     lockedDays: Record<string, boolean>;
   } | null>(null);
+
+  // Gemini KI-Tutor & Einstellungen State
+  const [apiKey, setApiKey] = useState<string>(() => getGeminiApiKey());
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [tutorOpen, setTutorOpen] = useState(false);
+  const [tutorContext, setTutorContext] = useState<TutorContext | null>(null);
+  const [pendingPrompt, setPendingPrompt] = useState<{ id: number; text: string } | null>(
+    null
+  );
 
   const daysList = rawDays as unknown as ScheduleDay[];
   const scheduleItems = useMemo(
@@ -243,19 +260,48 @@ export const App: React.FC = () => {
     );
   }, [daysList, todayPlanDay.date, progress.lockedDays, scheduleItems]);
 
-  const startRecommendedSession = () => {
-    // Priorisiere Themen mit Status 'red', sonst erstes Thema
-    const nextTopic =
-      CURRICULUM.find((t) => (progress.topicMastery[t.id] || 'red') === 'red') ||
-      CURRICULUM[0];
-    setActiveTopic(nextTopic);
+  // Eindeutiges Hauptthema für "Heute lernen" (aus heutigem Plan oder chronologisch nächstes offenes Kapitel)
+  const primaryTodayTopic = useMemo(() => {
+    if (!isTodayLocked && todayPlanItems.length > 0) {
+      return matchTopicForTitle(todayPlanItems[0].title, todayPlanItems[0].subject);
+    }
+    return (
+      CURRICULUM.find((t) => (progress.topicMastery[t.id] || 'red') !== 'green') ||
+      CURRICULUM[0]
+    );
+  }, [isTodayLocked, todayPlanItems, progress.topicMastery]);
+
+  const primaryTodayMod = MODULES.find((m) => m.id === primaryTodayTopic.module);
+
+  // Vorheriges & Nächstes Thema im chronologischen Modul-Pfad
+  const { prevTopic, nextTopic } = useMemo(() => {
+    if (!activeTopic) return { prevTopic: null, nextTopic: null };
+    const idx = CURRICULUM.findIndex((t) => t.id === activeTopic.id);
+    return {
+      prevTopic: idx > 0 ? CURRICULUM[idx - 1] : null,
+      nextTopic: idx >= 0 && idx < CURRICULUM.length - 1 ? CURRICULUM[idx + 1] : null,
+    };
+  }, [activeTopic]);
+
+  const handleOpenTutor = (ctx: TutorContext, prompt?: string) => {
+    setTutorContext(ctx);
+    setTutorOpen(true);
+    if (prompt) {
+      setPendingPrompt({ id: Date.now(), text: prompt });
+    }
   };
 
   return (
     <div className="app-shell">
-      {/* Top-Leiste mit Navigation & Pomodoro */}
+      {/* Top-Leiste mit Navigation, KI-Tutor & Einstellungen */}
       <header className="topbar">
-        <div className="brand" onClick={() => { setActiveTopic(null); setTab('today'); }}>
+        <div
+          className="brand"
+          onClick={() => {
+            setActiveTopic(null);
+            setTab('today');
+          }}
+        >
           <Sparkles size={18} className="text-accent" />
           <span>THI 1,0 Lern-App</span>
         </div>
@@ -263,31 +309,58 @@ export const App: React.FC = () => {
         <nav className="main-nav">
           <button
             className={`nav-btn ${tab === 'today' && !activeTopic ? 'active' : ''}`}
-            onClick={() => { setActiveTopic(null); setTab('today'); }}
+            onClick={() => {
+              setActiveTopic(null);
+              setTab('today');
+            }}
           >
             <Flame size={15} /> Heute lernen
           </button>
           <button
             className={`nav-btn ${tab === 'modules' && !activeTopic ? 'active' : ''}`}
-            onClick={() => { setActiveTopic(null); setTab('modules'); }}
+            onClick={() => {
+              setActiveTopic(null);
+              setTab('modules');
+            }}
           >
-            <BookOpen size={15} /> Fächer &amp; Module
+            <BookOpen size={15} /> Modul-Landkarte
           </button>
           <button
             className={`nav-btn ${tab === 'arena' && !activeTopic ? 'active' : ''}`}
-            onClick={() => { setActiveTopic(null); setTab('arena'); }}
+            onClick={() => {
+              setActiveTopic(null);
+              setTab('arena');
+            }}
           >
             <Swords size={15} /> Prüfungs-Arena
           </button>
           <button
             className={`nav-btn ${tab === 'schedule' && !activeTopic ? 'active' : ''}`}
-            onClick={() => { setActiveTopic(null); setTab('schedule'); }}
+            onClick={() => {
+              setActiveTopic(null);
+              setTab('schedule');
+            }}
           >
             <CalendarDays size={15} /> Zeitplan &amp; Raster
           </button>
         </nav>
 
         <div className="topbar-right">
+          <button
+            className={`tutor-top-btn ${tutorOpen ? 'active' : ''}`}
+            onClick={() => setTutorOpen((v) => !v)}
+            title="Gemini KI-Tutor öffnen"
+          >
+            <Sparkles size={15} />
+            <span>KI-Tutor</span>
+          </button>
+          <button
+            className="icon-btn"
+            onClick={() => setSettingsOpen(true)}
+            title="Einstellungen & Gemini API-Key"
+          >
+            <Settings size={16} />
+          </button>
           <button
             className="icon-btn"
             onClick={() => setDark((d) => !d)}
@@ -303,29 +376,68 @@ export const App: React.FC = () => {
           <LearningSession
             topic={activeTopic}
             progress={progress}
+            prevTopic={prevTopic}
+            nextTopic={nextTopic}
+            onSelectTopic={(t) => setActiveTopic(t)}
             onRateFlashcard={handleRateFlashcard}
             onSetMastery={handleSetMastery}
             onSaveBlurting={handleSaveBlurting}
             onBack={() => setActiveTopic(null)}
+            onGoToModule={() => {
+              setModuleFilter(activeTopic.module);
+              setActiveTopic(null);
+              setTab('modules');
+            }}
+            onOpenTutor={handleOpenTutor}
+            onUpdateTutorContext={setTutorContext}
           />
         ) : (
           <>
-            {/* TAB 1: HEUTE LERNEN (Action-First) */}
+            {/* TAB 1: HEUTE LERNEN (Klarer Roter Faden) */}
             {tab === 'today' && (
               <div className="dashboard">
                 <section className="hero-card">
                   <div className="hero-left">
-                    <div className="streak-pill">
-                      <Flame size={15} /> {progress.streak} Tage Lern-Streak
+                    <div className="hero-badges-row">
+                      <div className="streak-pill">
+                        <Flame size={15} /> {progress.streak} Tage Lern-Streak
+                      </div>
+                      <span className="duration-pill">
+                        <Clock size={13} /> ca. {primaryTodayTopic.estimatedMinutes} Min.
+                      </span>
                     </div>
-                    <h1>Bereit für deine 1,0?</h1>
-                    <p className="muted-label">
-                      Fällige Spaced-Repetition-Karten heute: <strong>{dueFlashcards.length}</strong> ·
-                      Geführter 4-Stufen-Loop (Verstehen → Rechnen/Code → Recall → Arena)
+
+                    <h1 className="today-focus-heading">
+                      Heute ({todayPlanDay.date}): {primaryTodayMod?.shortName} – Kapitel{' '}
+                      {primaryTodayTopic.chapter}: {primaryTodayTopic.title}
+                    </h1>
+
+                    <p className="today-learning-goal">
+                      {primaryTodayTopic.learningGoal}
                     </p>
-                    <button className="btn-hero" onClick={startRecommendedSession}>
-                      <Play size={18} /> Heutige Lernsession starten
-                    </button>
+
+                    <p className="muted-label" style={{ marginTop: 4 }}>
+                      Fällige Spaced-Repetition-Karten: <strong>{dueFlashcards.length}</strong> ·
+                      Linearer 4-Schritte-Pfad (Grundlagen → Beispiel → Übungen → Selbsttest)
+                    </p>
+
+                    <div className="hero-cta-row">
+                      <button
+                        className="btn-hero"
+                        onClick={() => setActiveTopic(primaryTodayTopic)}
+                      >
+                        <Play size={18} /> Kapitel {primaryTodayTopic.chapter} jetzt starten
+                      </button>
+                      <button
+                        className="btn-secondary"
+                        onClick={() => {
+                          setModuleFilter(primaryTodayTopic.module);
+                          setTab('modules');
+                        }}
+                      >
+                        <BookOpen size={15} /> Modul-Landkarte öffnen
+                      </button>
+                    </div>
                   </div>
 
                   <div className="countdown-grid">
@@ -401,23 +513,24 @@ export const App: React.FC = () => {
                         {todayPlanItems.length === 0 ? (
                           <p className="muted-label">Für heute stehen keine Pakete an.</p>
                         ) : (
-                          todayPlanItems.map((item) => (
-                            <div
-                              key={item.id}
-                              className="topic-row"
-                              onClick={() =>
-                                setActiveTopic(matchTopicForTitle(item.title, item.subject))
-                              }
-                            >
-                              <div>
-                                <strong>{item.title}</strong>
-                                <div className="muted-label">
-                                  {item.subject} · ca. {item.minutes} Min.
+                          todayPlanItems.map((item) => {
+                            const matched = matchTopicForTitle(item.title, item.subject);
+                            return (
+                              <div
+                                key={item.id}
+                                className="topic-row"
+                                onClick={() => setActiveTopic(matched)}
+                              >
+                                <div>
+                                  <strong>{item.title}</strong>
+                                  <div className="muted-label">
+                                    {item.subject} · Kapitel {matched.chapter} · ca. {item.minutes} Min.
+                                  </div>
                                 </div>
+                                <span className="btn-apple-subtle">Lernen →</span>
                               </div>
-                              <span className="btn-apple-subtle">Lernen →</span>
-                            </div>
-                          ))
+                            );
+                          })
                         )}
                       </div>
                     </>
@@ -426,15 +539,15 @@ export const App: React.FC = () => {
               </div>
             )}
 
-            {/* TAB 2: FÄCHER & MODULE */}
+            {/* TAB 2: MODUL-LANDKARTE (Chronologischer Lernpfad mit Schloss-/Häkchen-Status) */}
             {tab === 'modules' && (
-              <div>
+              <div className="module-map-wrapper">
                 <div className="filter-bar">
                   <button
                     className={`filter-pill ${moduleFilter === 'all' ? 'active' : ''}`}
                     onClick={() => setModuleFilter('all')}
                   >
-                    Alle ({CURRICULUM.length})
+                    Alle Module ({CURRICULUM.length} Kapitel)
                   </button>
                   {MODULES.map((m) => (
                     <button
@@ -447,39 +560,92 @@ export const App: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="modules-grid">
-                  {CURRICULUM.filter(
-                    (t) => moduleFilter === 'all' || t.module === moduleFilter
-                  ).map((t) => {
-                    const mod = MODULES.find((m) => m.id === t.module);
-                    const lvl = progress.topicMastery[t.id] || 'red';
-                    return (
-                      <div
-                        key={t.id}
-                        className="card module-topic-card"
-                        onClick={() => setActiveTopic(t)}
-                      >
-                        <div className="r-top">
-                          <span className={`badge ${mod?.badgeClass || ''}`}>
-                            {mod?.shortName}
-                          </span>
-                          <span className={`mastery-dot ${lvl}`}>
-                            {lvl === 'green'
-                              ? '1,0-ready'
-                              : lvl === 'yellow'
-                              ? 'Unsicher'
-                              : 'Lücke'}
-                          </span>
-                        </div>
-                        <h4>{t.title}</h4>
-                        <p className="muted-label">{t.subtitle}</p>
-                        <div className="card-meta">
-                          {t.exercises.length} Aufgaben · {t.flashcards.length} Flashcards
-                        </div>
-                      </div>
+                {MODULES.filter((m) => moduleFilter === 'all' || m.id === moduleFilter).map(
+                  (mod) => {
+                    const modTopics = CURRICULUM.filter((t) => t.module === mod.id).sort(
+                      (a, b) => a.chapter - b.chapter
                     );
-                  })}
-                </div>
+                    const firstIncompleteIdx = modTopics.findIndex(
+                      (t) => (progress.topicMastery[t.id] || 'red') !== 'green'
+                    );
+                    const completedCount = modTopics.filter(
+                      (t) => progress.topicMastery[t.id] === 'green'
+                    ).length;
+
+                    return (
+                      <section key={mod.id} className="module-roadmap-section">
+                        <div className="roadmap-header">
+                          <div>
+                            <span className={`badge ${mod.badgeClass}`}>{mod.shortName}</span>
+                            <h3>{mod.name}</h3>
+                          </div>
+                          <span className="muted-label">
+                            {completedCount} / {modTopics.length} Kapitel 1,0-ready · Klausur{' '}
+                            {mod.examLabel}
+                          </span>
+                        </div>
+
+                        <div className="roadmap-list">
+                          {modTopics.map((t, idx) => {
+                            const lvl = progress.topicMastery[t.id] || 'red';
+                            const isDone = lvl === 'green';
+                            const isCurrent =
+                              !isDone &&
+                              (firstIncompleteIdx === idx || firstIncompleteIdx === -1);
+                            const isLocked =
+                              !isDone && firstIncompleteIdx !== -1 && idx > firstIncompleteIdx;
+
+                            return (
+                              <div
+                                key={t.id}
+                                className={`roadmap-node ${
+                                  isDone ? 'done' : isCurrent ? 'current' : 'locked'
+                                }`}
+                                onClick={() => setActiveTopic(t)}
+                              >
+                                <div className="roadmap-status-col">
+                                  <div className="roadmap-icon-circle">
+                                    {isDone ? (
+                                      <CheckCircle2 size={18} />
+                                    ) : isCurrent ? (
+                                      <CircleDot size={18} />
+                                    ) : (
+                                      <Lock size={15} />
+                                    )}
+                                  </div>
+                                  {idx < modTopics.length - 1 && (
+                                    <div className="roadmap-connector" />
+                                  )}
+                                </div>
+
+                                <div className="card roadmap-card">
+                                  <div className="r-top">
+                                    <span className="chapter-tag">
+                                      Kapitel {t.chapter} · ca. {t.estimatedMinutes} Min.
+                                    </span>
+                                    <span className={`mastery-dot ${lvl}`}>
+                                      {isDone
+                                        ? 'Abgeschlossen (1,0)'
+                                        : isCurrent
+                                        ? 'Aktuell dran'
+                                        : `Empfohlen nach Kap. ${t.chapter - 1}`}
+                                    </span>
+                                  </div>
+                                  <h4>{t.title}</h4>
+                                  <p className="muted-label">{t.learningGoal}</p>
+                                  <div className="card-meta">
+                                    {t.exercises.length} Übungsaufgaben · {t.flashcards.length}{' '}
+                                    Flashcards
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  }
+                )}
               </div>
             )}
 
@@ -505,6 +671,24 @@ export const App: React.FC = () => {
           </>
         )}
       </main>
+
+      {/* Gemini KI-Tutor Seitenleiste / Bottom-Sheet */}
+      <GeminiTutorSidebar
+        open={tutorOpen}
+        onClose={() => setTutorOpen(false)}
+        apiKey={apiKey}
+        onOpenSettings={() => setSettingsOpen(true)}
+        context={tutorContext}
+        pendingPrompt={pendingPrompt}
+        onConsumePendingPrompt={() => setPendingPrompt(null)}
+      />
+
+      {/* Einstellungen Modal (Gemini API-Key) */}
+      <SettingsModal
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        onApiKeyChange={setApiKey}
+      />
 
       {undoState && (
         <div className="undo-toast">
