@@ -11,7 +11,16 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { CURRICULUM, MODULES } from './data/curriculum';
-import { MasteryLevel, ModuleId, SM2Quality, TopicLesson, UserProgress } from './types/learning';
+import rawDays from '../data/days.json';
+import {
+  MasteryLevel,
+  ModuleId,
+  PlanItem,
+  ScheduleDay,
+  SM2Quality,
+  TopicLesson,
+  UserProgress,
+} from './types/learning';
 import {
   calculateSM2,
   getTodayISO,
@@ -19,9 +28,16 @@ import {
   saveProgress,
   updateStreak,
 } from './utils/sm2';
+import {
+  buildInitialSchedule,
+  lockAndRedistribute,
+  movePlanItem,
+  parseDateToISO,
+  rebalanceAll,
+} from './utils/scheduler';
 import { LearningSession } from './components/LearningSession';
 import { ExamArena } from './components/ExamArena';
-import { ScheduleView } from './components/ScheduleView';
+import { matchTopicForTitle, ScheduleView } from './components/ScheduleView';
 
 type NavTab = 'today' | 'modules' | 'arena' | 'schedule';
 
@@ -37,6 +53,28 @@ export const App: React.FC = () => {
   const [progress, setProgress] = useState<UserProgress>(() => updateStreak(loadProgress()));
   const [activeTopic, setActiveTopic] = useState<TopicLesson | null>(null);
   const [moduleFilter, setModuleFilter] = useState<ModuleId | 'all'>('all');
+  const [undoState, setUndoState] = useState<{
+    label: string;
+    scheduleItems: Record<string, PlanItem[]>;
+    lockedDays: Record<string, boolean>;
+  } | null>(null);
+
+  const daysList = rawDays as unknown as ScheduleDay[];
+  const scheduleItems = useMemo(
+    () => progress.scheduleItems || buildInitialSchedule(daysList),
+    [progress.scheduleItems, daysList]
+  );
+
+  const showUndo = (
+    label: string,
+    prevSchedule: Record<string, PlanItem[]>,
+    prevLocked: Record<string, boolean>
+  ) => {
+    setUndoState({ label, scheduleItems: prevSchedule, lockedDays: prevLocked });
+    setTimeout(() => {
+      setUndoState((cur) => (cur?.label === label ? null : cur));
+    }, 5000);
+  };
 
   useEffect(() => {
     saveProgress(progress);
@@ -116,6 +154,87 @@ export const App: React.FC = () => {
       },
     }));
   };
+
+  const handleLockDay = (dateKey: string) => {
+    const prevSched = scheduleItems;
+    const prevLocked = progress.lockedDays || {};
+    const { nextSchedule, nextLocked } = lockAndRedistribute(
+      daysList,
+      prevSched,
+      prevLocked,
+      dateKey
+    );
+    showUndo(`Tag ${dateKey} gesperrt & umverteilt`, prevSched, prevLocked);
+    setProgress((prev) => ({
+      ...prev,
+      scheduleItems: nextSchedule,
+      lockedDays: nextLocked,
+    }));
+  };
+
+  const handleUnlockDay = (dateKey: string) => {
+    const prevSched = scheduleItems;
+    const prevLocked = progress.lockedDays || {};
+    const nextLocked = { ...prevLocked, [dateKey]: false };
+    showUndo(`Tag ${dateKey} wieder freigegeben`, prevSched, prevLocked);
+    setProgress((prev) => ({
+      ...prev,
+      lockedDays: nextLocked,
+    }));
+  };
+
+  const handleMoveItem = (itemId: string, fromDate: string, toDate: string) => {
+    const prevSched = scheduleItems;
+    const prevLocked = progress.lockedDays || {};
+    const nextSchedule = movePlanItem(prevSched, itemId, fromDate, toDate);
+    showUndo(`Paket auf ${toDate} verschoben`, prevSched, prevLocked);
+    setProgress((prev) => ({
+      ...prev,
+      scheduleItems: nextSchedule,
+    }));
+  };
+
+  const handleRebalance = () => {
+    const prevSched = scheduleItems;
+    const prevLocked = progress.lockedDays || {};
+    const nextSchedule = rebalanceAll(
+      daysList,
+      prevSched,
+      prevLocked,
+      progress.completedDays || {}
+    );
+    showUndo('Plan neu ausbalanciert', prevSched, prevLocked);
+    setProgress((prev) => ({
+      ...prev,
+      scheduleItems: nextSchedule,
+    }));
+  };
+
+  const handleResetSchedule = () => {
+    const prevSched = scheduleItems;
+    const prevLocked = progress.lockedDays || {};
+    showUndo('Standardplan wiederhergestellt', prevSched, prevLocked);
+    setProgress((prev) => ({
+      ...prev,
+      scheduleItems: buildInitialSchedule(daysList),
+      lockedDays: {},
+    }));
+  };
+
+  const todayPlanDay = useMemo(() => {
+    return daysList.find((d) => parseDateToISO(d.date) === todayISO) || daysList[0];
+  }, [daysList, todayISO]);
+
+  const isTodayLocked = !!(progress.lockedDays || {})[todayPlanDay.date];
+  const todayPlanItems = scheduleItems[todayPlanDay.date] || [];
+  const nextOpenDay = useMemo(() => {
+    return daysList.find(
+      (d) =>
+        d.date !== todayPlanDay.date &&
+        !(progress.lockedDays || {})[d.date] &&
+        (scheduleItems[d.date] || []).length > 0
+    );
+  }, [daysList, todayPlanDay.date, progress.lockedDays, scheduleItems]);
 
   const startRecommendedSession = () => {
     // Priorisiere Themen mit Status 'red', sonst erstes Thema
@@ -247,35 +366,55 @@ export const App: React.FC = () => {
                   ))}
                 </section>
 
-                {/* Schnellzugriff auf offene Themen */}
+                {/* Heutige Lernpakete (synchronisiert mit Umplanung) */}
                 <section className="card">
-                  <h3>Empfohlene Themen für heute</h3>
-                  <div className="topic-list">
-                    {CURRICULUM.slice(0, 4).map((t) => {
-                      const lvl = progress.topicMastery[t.id] || 'red';
-                      return (
-                        <div
-                          key={t.id}
-                          className="topic-row"
-                          onClick={() => setActiveTopic(t)}
+                  {isTodayLocked ? (
+                    <div className="free-day-box">
+                      <h3>Heute ({todayPlanDay.date}) ist ein freier Tag</h3>
+                      <p className="muted-label">
+                        Alle heutigen Aufgaben wurden vor den Klausuren umverteilt. Genieße die Pause –
+                        oder ziehe freiwillig ein Paket von morgen vor:
+                      </p>
+                      {nextOpenDay && (
+                        <button
+                          className="btn-apple-subtle"
+                          onClick={() => {
+                            const first = (scheduleItems[nextOpenDay.date] || [])[0];
+                            if (first) setActiveTopic(matchTopicForTitle(first.title, first.subject));
+                          }}
                         >
-                          <div>
-                            <strong>{t.title}</strong>
-                            <div className="muted-label">{t.subtitle}</div>
-                          </div>
-                          <span className={`mastery-dot ${lvl}`}>
-                            {lvl === 'green' ? (
-                              <CheckCircle2 size={14} />
-                            ) : lvl === 'yellow' ? (
-                              'Unsicher'
-                            ) : (
-                              'Offen'
-                            )}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                          Freiwillig vorziehen ({nextOpenDay.date}) →
+                        </button>
+                      )}
+                    </div>
+                  ) : (
+                    <>
+                      <h3>Heutige Lernpakete ({todayPlanDay.date})</h3>
+                      <div className="topic-list">
+                        {todayPlanItems.length === 0 ? (
+                          <p className="muted-label">Für heute stehen keine Pakete an.</p>
+                        ) : (
+                          todayPlanItems.map((item) => (
+                            <div
+                              key={item.id}
+                              className="topic-row"
+                              onClick={() =>
+                                setActiveTopic(matchTopicForTitle(item.title, item.subject))
+                              }
+                            >
+                              <div>
+                                <strong>{item.title}</strong>
+                                <div className="muted-label">
+                                  {item.subject} · ca. {item.minutes} Min.
+                                </div>
+                              </div>
+                              <span className="btn-apple-subtle">Lernen →</span>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </>
+                  )}
                 </section>
               </div>
             )}
@@ -343,8 +482,15 @@ export const App: React.FC = () => {
             {/* TAB 4: ZEITPLAN & RASTER */}
             {tab === 'schedule' && (
               <ScheduleView
-                completedDays={progress.completedDays}
+                completedDays={progress.completedDays || {}}
+                lockedDays={progress.lockedDays || {}}
+                scheduleItems={scheduleItems}
                 onToggleDay={handleToggleDay}
+                onLockDay={handleLockDay}
+                onUnlockDay={handleUnlockDay}
+                onMoveItem={handleMoveItem}
+                onRebalance={handleRebalance}
+                onResetSchedule={handleResetSchedule}
                 onStartTopic={(topic) => setActiveTopic(topic)}
                 moduleReadiness={moduleReadiness}
               />
@@ -352,6 +498,25 @@ export const App: React.FC = () => {
           </>
         )}
       </main>
+
+      {undoState && (
+        <div className="undo-toast">
+          <span>{undoState.label}</span>
+          <button
+            className="undo-btn"
+            onClick={() => {
+              setProgress((prev) => ({
+                ...prev,
+                scheduleItems: undoState.scheduleItems,
+                lockedDays: undoState.lockedDays,
+              }));
+              setUndoState(null);
+            }}
+          >
+            Rückgängig
+          </button>
+        </div>
+      )}
     </div>
   );
 };

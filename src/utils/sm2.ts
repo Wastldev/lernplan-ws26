@@ -54,6 +54,7 @@ export function loadProgress(): UserProgress {
     lastActiveDate: getTodayISO(),
     completedTopics: {},
     completedDays: {},
+    lockedDays: {},
     topicMastery: {},
     sm2Cards: {},
     blurtingNotes: {},

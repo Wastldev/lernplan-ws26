@@ -59,11 +59,20 @@ export interface SM2CardState {
 
 export type MasteryLevel = 'red' | 'yellow' | 'green';
 
+export interface PlanItem {
+  id: string;
+  title: string;
+  subject: 'GP1' | 'MG1' | 'INF1';
+  minutes: number;
+}
+
 export interface UserProgress {
   streak: number;
   lastActiveDate: string;
   completedTopics: Record<string, boolean>;
   completedDays: Record<string, boolean>;
+  lockedDays: Record<string, boolean>;
+  scheduleItems?: Record<string, PlanItem[]>;
   topicMastery: Record<string, MasteryLevel>;
   sm2Cards: Record<string, SM2CardState>;
   blurtingNotes: Record<string, string>;
