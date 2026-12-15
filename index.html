@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lernplan 15.12.2026 – 28.01.2027</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm 14mm 12mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.2pt;
+    line-height: 1.42;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    margin: 0 0 4px 0;
+    font-size: 18pt;
+    letter-spacing: -0.3px;
+  }
+  .header p {
+    margin: 0;
+    font-size: 9.2pt;
+    color: #cbd5e1;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .kpi-card.gp1 { border-top: 4px solid #2563eb; }
+  .kpi-card.mg1 { border-top: 4px solid #7c3aed; }
+  .kpi-card.inf1 { border-top: 4px solid #059669; }
+  .kpi-title {
+    font-weight: 700;
+    font-size: 10.5pt;
+    margin-bottom: 3px;
+  }
+  .kpi-meta {
+    font-size: 8.3pt;
+    color: #475569;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin: 14px 0 8px 0;
+    page-break-after: avoid;
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .method-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 8.4pt;
+  }
+  .method-box strong { color: #0f172a; }
+  .rules-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 8.5pt;
+    margin-bottom: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.1pt;
+  }
+  thead th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 6px;
+    font-weight: 600;
+    font-size: 8pt;
+  }
+  tbody td {
+    padding: 5.5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  tbody tr {
+    page-break-inside: avoid;
+  }
+  .row-exam { background: #fef2f2 !important; font-weight: 600; }
+  .row-rest { background: #f1f5f9 !important; color: #64748b; }
+  .row-holiday { background: #fffbeb !important; }
+  .row-buffer { background: #f0fdf4 !important; }
+  .col-date { width: 13%; white-space: nowrap; }
+  .col-dur { width: 10%; white-space: nowrap; }
+  .col-subj { width: 12%; }
+  .col-task { width: 39%; }
+  .col-method { width: 21%; }
+  .col-status { width: 5%; text-align: center; }
+  .checkbox {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border: 1.4px solid #64748b;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.5pt;
+    background: #e2e8f0;
+    padding: 0.5px 3px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 7.3pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-gp1 { background: #dbeafe; color: #1e40af; }
+  .badge-mg1 { background: #ede9fe; color: #5b21b6; }
+  .badge-inf1 { background: #d1fae5; color: #065f46; }
+  .badge-mix { background: #e0e7ff; color: #3730a3; }
+  .badge-buffer { background: #dcfce7; color: #166534; }
+  .badge-holiday { background: #fef3c7; color: #92400e; }
+  .badge-rest { background: #e2e8f0; color: #475569; }
+  .badge-exam { background: #fee2e2; color: #991b1b; }
+  .page-break { page-break-before: always; }
+
+  body { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; background: #f1f5f9; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #fff; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 5px 11px; border-radius: 6px; font-size: 8.5pt; font-weight: 600; cursor: pointer; }
+  .filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 8.8pt; font-weight: 600; }
+  .progress-bar { width: 140px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #10b981; width: 0%; transition: width 0.25s; }
+  .dl-links a { color: #1e3a8a; text-decoration: none; font-weight: 600; font-size: 8.5pt; margin-left: 10px; }
+  .dl-links a:hover { text-decoration: underline; }
+  input.day-check { width: 16px; height: 16px; cursor: pointer; accent-color: #10b981; }
+  tr.done-row { opacity: 0.55; }
+  table { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Lernplan: 15.12.2026 – 28.01.2027</h1>
+  <p>Basis: OneNote-Unterlagen (<code>1sem</code>) &bull; Vorwissen = 0 &bull; Konstantes Tagespensum ca. 4,5–5,5 Std. &bull; Rückwärtsplanung bis zur letzten Prüfung</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card gp1">
+    <div class="kpi-title">GP1 &bull; Prüfung 16.01.2027 (Sa)</div>
+    <div class="kpi-meta">
+      <strong>Umfang:</strong> 24 PDFs (~493 S.) + 31 C-Dateien<br>
+      <strong>Aufwand:</strong> ~65 Std. (1,5–2h/Tag bis 12.01.; Endspurt 13.–15.01.)
+    </div>
+  </div>
+  <div class="kpi-card mg1">
+    <div class="kpi-title">MG1 &bull; Prüfung 18.01.2027 (Mo)</div>
+    <div class="kpi-meta">
+      <strong>Umfang:</strong> ~500 S. (Analysis, Algebra, MÜ)<br>
+      <strong>Aufwand:</strong> ~70 Std. (2–2,5h/Tag bis 12.01.; Rechentag 17.01.)
+    </div>
+  </div>
+  <div class="kpi-card inf1">
+    <div class="kpi-title">INF1 &bull; Prüfung 28.01.2027 (Do)</div>
+    <div class="kpi-meta">
+      <strong>Umfang:</strong> 27 PDFs (~536 S., Kap. 1–10 + Ü1–7)<br>
+      <strong>Aufwand:</strong> ~58 Std. (45–60m/Tag bis 06.01.; Fokus 19.–27.01.)
+    </div>
+  </div>
+</div>
+
+<h2>Lernmethodik je Fach (von 0 auf Prüfungsniveau)</h2>
+<div class="method-grid">
+  <div class="method-box">
+    <strong>GP1 (Praxis &amp; C-Code):</strong><br>
+    Kein Passiv-Lesen ohne Compiler! Jedes Konstrukt (<code>gdp1-2</code> bis <code>gdp1-7</code>) selbst tippen &amp; kompilieren. Stackframes &amp; Pointer auf Papier zeichnen. Ab 13.01. Code auf Papier ohne Compiler schreiben.
+  </div>
+  <div class="method-box">
+    <strong>MG1 (Rechnen &amp; Beweisen):</strong><br>
+    20 % Verstehen, 80 % Rechnen. Formelblatt ab Tag 1 pflegen. Übungsblätter erst komplett ohne Lösung versuchen, danach mit <code>Lernuebersicht</code>/MÜ abgleichen und am Folgetag wiederholen.
+  </div>
+  <div class="method-box">
+    <strong>INF1 (Theorie &amp; Modelle):</strong><br>
+    Für Zahlensysteme, IEEE 754, Schaltungen &amp; Automaten feste Rechenrezepte einüben (<code>einf1-u01</code>–<code>u07-1</code>). Theorieteile per Feynman-Methode in eigenen Worten erklären.
+  </div>
+</div>
+
+<div class="rules-box">
+  <strong>Puffer- &amp; Feiertagsregeln:</strong> 5 feste Sonntags-Puffer (20.12., 27.12., 03.01., 10.01., 24.01.) fangen Rückstände auf.
+  <strong>25.12.</strong> &amp; <strong>01.01.</strong> sind bewusste Pausentage (0 Min.); <strong>24.12.</strong>, <strong>26.12.</strong> &amp; <strong>31.12.</strong> enthalten nur 45–60 Min. leichte Wiederholung.
+</div>
+
+
+<div class="toolbar">
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Alle (45)</button>
+    <button class="filter-btn" data-filter="GP1">GP1</button>
+    <button class="filter-btn" data-filter="MG1">MG1</button>
+    <button class="filter-btn" data-filter="INF1">INF1</button>
+    <button class="filter-btn" data-filter="Puffer">Puffer &amp; Feiertage</button>
+  </div>
+  <div class="progress-wrap">
+    <span id="progress-text">0 / 45 erledigt</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <div class="dl-links">
+    <a href="Lernplan.pdf" target="_blank">PDF</a>
+    <a href="Lernplan.md" target="_blank">Markdown</a>
+  </div>
+</div>
+
+<h2>Tagesgenauer Lernplan (15.12.2026 – 28.01.2027)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Datum</th>
+      <th>Dauer</th>
+      <th>Fach</th>
+      <th>Konkretes Arbeitspaket</th>
+      <th>Lernmethode</th>
+      <th>Ok</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <td class="col-date"><strong>15.12.2026 (Di)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-orga.pdf</code>, <code>gdp1-inhalt.pdf</code>, <code>gdp1-1-einfuehrung.pdf</code> (35 S.) + Compiler-Setup<br><strong>MG1 (2h 15m):</strong> <code>FFI_CSI_Mathe1_Analysis_Orga.pdf</code>, <code>Symbolübersicht.pdf</code>, Analysis <code>Handout-001-015</code> (Kap. 1 Grundlagen)<br><strong>INF1 (1h 00m):</strong> <code>einf1-orga.pdf</code> + <code>einf1-1-intro-algorithmus.pdf</code> (S. 1–25)</td>
+      <td class="col-method">Skripte durcharbeiten, Lernumgebung/Compiler testen, Symbolblatt anlegen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>16.12.2026 (Mi)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-2-c-grundlagen-001-004</code> bis <code>-019-024</code> (Datentypen, Variablen, Operatoren)<br><strong>MG1 (2h 15m):</strong> Algebra <code>Einleitung_WS_INF_FFI.pdf</code> + <code>01_Aussagenlogik_Teil_1</code> (22 S.) &amp; <code>01_INF_FFI_Übungsblatt_Logik_26.pdf</code><br><strong>INF1 (1h 00m):</strong> <code>einf1-1-intro-algorithmus.pdf</code> (S. 26–50) + <code>einf1-u01.pdf</code></td>
+      <td class="col-method">C-Beispiele selbst tippen &amp; kompilieren; Logik-Wahrheitstafeln rechnen; Übungsblatt 1 lösen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>17.12.2026 (Do)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-2-c-grundlagen-025-042</code> bis <code>-047-053</code> (Kontrollstrukturen, Schleifen)<br><strong>MG1 (2h 15m):</strong> Analysis <code>Handout-016-031</code> &amp; <code>-10-16</code> (Kap. 2 Funktionen) + <code>Handout_Umkehrfunktion.pdf</code><br><strong>INF1 (1h 00m):</strong> <code>einf1-2-informationsdarstellung.pdf</code> (36 S.)</td>
+      <td class="col-method">Schleifen/Verzweigungen in C coden; Funktionsbegriff &amp; Umkehrfunktion durcharbeiten; Zahlensysteme umrechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>18.12.2026 (Fr)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-2-c-grundlagen-054-135</code> (Teil 1: S. 54–95, Ausdrücke, I/O, <code>scanf.c</code>)<br><strong>MG1 (2h 15m):</strong> Algebra <code>01_Aussagenlogik_Teil_2_b</code> (25 S.) + <code>02_Übungsblatt_Logik</code> &amp; <code>Logik_extra_Übungen_26.pdf</code><br><strong>INF1 (1h 00m):</strong> <code>einf1-u02.pdf</code> + <code>einf1-3-negative-zahlen.pdf</code> (19 S.)</td>
+      <td class="col-method">Code nachprogrammieren; Logik-Übungen rechnen &amp; mit <code>01_..._Lösungen_b.pdf</code> abgleichen; Zweierkomplement üben</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>19.12.2026 (Sa)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-2-c-grundlagen-054-135</code> (Teil 2: S. 96–135) + <code>-136-139</code> (Übungen)<br><strong>MG1 (2h 15m):</strong> Analysis <code>Blatt 1</code> (4 S.) + <code>Grundlagen Check Blatt 1</code> + Abgleich mit <code>MGÜ1/Blatt1</code> (30 S.)<br><strong>INF1 (45m):</strong> <code>einf1-4-festkomma-gleitkomma.pdf</code> (S. 1–16)</td>
+      <td class="col-method">C-Grundlagen-Übungen lösen; Analysis Blatt 1 selbstständig rechnen &amp; MÜ-Lösung prüfen; Festkomma üben</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-buffer">
+      <td class="col-date"><strong>20.12.2026 (So)</strong></td>
+      <td class="col-dur">3 Std. 30 Min.</td>
+      <td class="col-subj"><span class="badge badge-buffer">Puffer / Wdh.</span></td>
+      <td class="col-task"><strong>Wöchentlicher Puffer-Slot (1h 30m):</strong> Liegen gebliebenen Stoff aus Woche 1 aufholen<br><strong>GP1 (1h 00m):</strong> Mini-Übungsprogramm zu Schleifen &amp; <code>scanf</code> ohne Vorlage<br><strong>MG1 (1h 00m):</strong> <code>Teschl_Chapter_Logik.pdf</code> (10 S.) &amp; <code>WS_25_Vorb_Aufgaben_FFI.pdf</code></td>
+      <td class="col-method">Puffer + aktive Selbsttests (Code ohne Spickzettel, Vorbereitungsaufgaben rechnen)</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>21.12.2026 (Mo)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-3-c-vertiefung-switch-bool-enum-typedef.pdf</code> (13 S., <code>switchCaveat.c</code>, <code>dayofweek_noswitch.c</code>)<br><strong>MG1 (2h 15m):</strong> Algebra <code>02_Mengen_Abbildungen_FFI_26.pdf</code> (27 S.) + <code>02_WS_25_Vorb_Aufgaben_FFI.pdf</code><br><strong>INF1 (1h 00m):</strong> <code>einf1-4-festkomma-gleitkomma.pdf</code> (S. 17–32, IEEE 754) + <code>einf1-u03.pdf</code></td>
+      <td class="col-method">Switch/Enum-Übungen in C schreiben; Mengen &amp; Abbildungen durcharbeiten; IEEE-754-Aufgaben rechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>22.12.2026 (Di)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-4-getrennte-uebersetzung.pdf</code> (27 S., <code>.c</code>/<code>.h</code>, <code>readinteger.h</code>, <code>helper.c</code>)<br><strong>MG1 (2h 15m):</strong> Analysis <code>Handout-032-051</code> (Kap. 3 Folgen, 20 S.) + <code>Lernuebersicht_Mathe1_Analysis_v29_10</code> (Kap. 1–3 Aufgaben)<br><strong>INF1 (1h 00m):</strong> <code>einf1-5-digitaltechnik-transistor.pdf</code> (28 S.)</td>
+      <td class="col-method">Mehrdateien-Projekt in C kompilieren; Folgen-Grenzwerte rechnen; Logikgatter-Grundlagen skizzieren</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>23.12.2026 (Mi)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (1h 45m):</strong> <code>gdp1-5-stack-funktionen-rekursion.pdf</code> (Teil 1: S. 1–28, Funktionen, Scope, <code>fun-sideeffect</code>)<br><strong>MG1 (2h 15m):</strong> Analysis <code>Blatt 2-1</code> (4 S.) + <code>Grundlagen Check Blatt 2</code> + <code>Lernuebersicht</code> (Lösungen Kap. 2–3)<br><strong>INF1 (1h 00m):</strong> <code>einf1-u4.pdf</code> (4 S., Zahlendarstellung/Gleitkomma)</td>
+      <td class="col-method">Call-by-Value &amp; Scope in C testen; Analysis Blatt 2 rechnen; INF1 Übungsblatt 4 lösen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-holiday">
+      <td class="col-date"><strong>24.12.2026 (Do)</strong></td>
+      <td class="col-dur">45 Min.</td>
+      <td class="col-subj"><span class="badge badge-holiday">Feiertag (leicht)</span></td>
+      <td class="col-task"><strong>Leichte Wiederholung (45m):</strong> <code>Symbolübersicht.pdf</code> + eigene C-Syntax- und Logik-Merkzettel kurz durchgehen (Heiligabend frei ab mittags)</td>
+      <td class="col-method">Aktives Durchsehen / Karteikarten</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-rest">
+      <td class="col-date"><strong>25.12.2026 (Fr)</strong></td>
+      <td class="col-dur">0 Min.</td>
+      <td class="col-subj"><span class="badge badge-rest">Pause</span></td>
+      <td class="col-task"><strong>Bewusster Pausentag (1. Weihnachtstag):</strong> Komplett lernfrei zur Erholung</td>
+      <td class="col-method">Regeneration</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-holiday">
+      <td class="col-date"><strong>26.12.2026 (Sa)</strong></td>
+      <td class="col-dur">1 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-holiday">Feiertag (leicht)</span></td>
+      <td class="col-task"><strong>Leichte Wiederholung (1h 00m):</strong> <code>wizard-zine.pdf</code> (20 S., lockere C/System-Vertiefung) oder 2 kurze Analysis-Aufgaben aus <code>Lernuebersicht</code> Kap. 1–2</td>
+      <td class="col-method">Leichtes Lesen &amp; kurzes Aufwärmen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-buffer">
+      <td class="col-date"><strong>27.12.2026 (So)</strong></td>
+      <td class="col-dur">3 Std. 30 Min.</td>
+      <td class="col-subj"><span class="badge badge-buffer">Puffer / Wdh.</span></td>
+      <td class="col-task"><strong>Wöchentlicher Puffer-Slot (1h 30m):</strong> Offene Aufgaben aus Woche 2 (insb. Folgen &amp; C-Funktionen) nachholen<br><strong>GP1 (1h 00m):</strong> <code>gdp1-5-stack-funktionen-rekursion.pdf</code> (S. 29–42, Stackframes, <code>DemoStackFrame.txt</code>)<br><strong>MG1 (1h 00m):</strong> Algebra <code>02_Beweismethoden_Sigma_Notation_Induktion_26_b.pdf</code> (20 S.)</td>
+      <td class="col-method">Puffer + Stackframes auf Papier zeichnen + Summennotation üben</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>28.12.2026 (Mo)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-5-stack-funktionen-rekursion.pdf</code> (S. 43–56, Rekursion, <code>fakultaet.c</code>) + eigene Rekursionsübungen<br><strong>MG1 (2h 15m):</strong> Algebra <code>2.1-2.3 Zahlenmengen...</code> (16 S.) + <code>induktion.pdf</code> (5 S.) + <code>03_Übungsblatt_Vollständige_Induktion._INF.pdf</code><br><strong>INF1 (45m):</strong> <code>einf1-7-digitaltechnik-schaltungen-001-013.pdf</code> (Boolesche Algebra, 13 S.)</td>
+      <td class="col-method">Rekursion tracen; Induktionsbeweise Schritt für Schritt rechnen (<code>Blatt_3_..._Lösungen.pdf</code> prüfen); Boolesche Axiome lernen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>29.12.2026 (Di)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-6-arrays-structs-typedef-01-19.pdf</code> (19 S., 1D/2D-Arrays, <code>arrayInit.c</code>, <code>arrays-oob-read.c</code>)<br><strong>MG1 (2h 15m):</strong> Algebra <code>Pascalisches_Dreieck_Berger.pdf</code> (21 S.) + <code>Fragen_Beweismethoden_26_b.pdf</code><br><strong>INF1 (45m):</strong> <code>einf1-7-digitaltechnik-schaltungen-014-058.pdf</code> (S. 14–35)</td>
+      <td class="col-method">Arrays &amp; Out-of-Bounds in C testen; Binomialkoeffizienten &amp; Beweisfragen üben; Schaltalgebra durchgehen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>30.12.2026 (Mi)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-6-arrays-structs-typedef-20-53.pdf</code> (34 S., Strings, <code>arrays-string.c</code>, <code>struct-messwerte.c</code>)<br><strong>MG1 (2h 15m):</strong> Analysis <code>Handout-052-065</code> (Kap. 4 Reihen, 14 S.) + <code>Lernuebersicht</code> (Kap. 4 Aufgaben &amp; Lösungen)<br><strong>INF1 (45m):</strong> <code>einf1-7-digitaltechnik-schaltungen-014-058.pdf</code> (S. 36–58)</td>
+      <td class="col-method">Strings &amp; Structs in C programmieren; Reihen-Konvergenzkriterien rechnen; Schaltfunktionen vereinfachen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-holiday">
+      <td class="col-date"><strong>31.12.2026 (Do)</strong></td>
+      <td class="col-dur">45 Min.</td>
+      <td class="col-subj"><span class="badge badge-holiday">Feiertag (leicht)</span></td>
+      <td class="col-task"><strong>Leichte Wiederholung (45m):</strong> Bisheriges Formelblatt (Analysis Kap. 1–4 + Algebra Logik/Induktion) querlesen &amp; 2 kurze Induktions-/Reihenaufgaben im Kopf/auf Schmierzettel</td>
+      <td class="col-method">Formel-Check &amp; leichte Wiederholung (Silvester abends frei)</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-rest">
+      <td class="col-date"><strong>01.01.2027 (Fr)</strong></td>
+      <td class="col-dur">0 Min.</td>
+      <td class="col-subj"><span class="badge badge-rest">Pause</span></td>
+      <td class="col-task"><strong>Bewusster Pausentag (Neujahr):</strong> Komplett lernfrei zur Erholung</td>
+      <td class="col-method">Regeneration</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>02.01.2027 (Sa)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-7-pointer-speicherobjekte-001-020.pdf</code> (20 S., Pointer-Grundlagen, <code>endianness.c</code>)<br><strong>MG1 (2h 15m):</strong> Analysis <code>Handout-066-083</code> (Kap. 5 Grenzwerte &amp; Stetigkeit, 18 S.) + <code>ErgänzungKapitel5.pdf</code> (7 S.)<br><strong>INF1 (45m):</strong> <code>einf1-7-digitaltechnik-schaltungen-059-083.pdf</code> (25 S.)</td>
+      <td class="col-method">Pointer-Boxen zeichnen &amp; in C testen; Grenzwerte &amp; Stetigkeit durcharbeiten; Schaltnetze verstehen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-buffer">
+      <td class="col-date"><strong>03.01.2027 (So)</strong></td>
+      <td class="col-dur">4 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-buffer">Puffer / Wdh.</span></td>
+      <td class="col-task"><strong>Wöchentlicher Puffer-Slot (1h 30m):</strong> Rückstände aus Woche 3 (Induktion, Arrays/Structs, Reihen) schließen<br><strong>GP1 (1h 15m):</strong> Übung zu Pointern &amp; Arrays (<code>passArrayAsPointer</code>, <code>pointerSubtraction.c</code>)<br><strong>MG1 (1h 15m):</strong> Analysis <code>Blatt 3</code> (4 S.) + <code>Grundlagen Check Blatt 3</code></td>
+      <td class="col-method">Puffer + Pointer-Arithmetik in C + Blatt 3 rechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>04.01.2027 (Mo)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-7-pointer-speicherobjekte-021-103.pdf</code> (Teil 1: S. 21–50, <code>malloc</code>/<code>free</code>, <code>differentPointerTypes</code>)<br><strong>MG1 (2h 30m):</strong> Algebra <code>04_Lineare_Gleichungssysteme_INF_Teil_1.pdf</code> (18 S.) + <code>04_Blatt_LGS_INF.pdf</code> &amp; <code>04_b_Blatt_LGS_INF.pdf</code><br><strong>INF1 (45m):</strong> <code>einf1-7-digitaltechnik-schaltungen-084-109.pdf</code> (26 S.)</td>
+      <td class="col-method">Dynamischen Speicher in C programmieren; Gauß-Algorithmus rechnen; Schaltwerke/Flipflops verstehen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>05.01.2027 (Di)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-7-pointer-speicherobjekte-021-103.pdf</code> (Teil 2: S. 51–80, verkettete Listen)<br><strong>MG1 (2h 30m):</strong> Algebra <code>04_Lineare_Gleichungssysteme_INF_VF.pdf</code> (28 S.) + <code>Fragen_LGS_1.pdf</code><br><strong>INF1 (45m):</strong> <code>einf1-7-digitaltechnik-schaltungen-110-128.pdf</code> (19 S.)</td>
+      <td class="col-method">Verkettete Liste (<code>singleLinkedIntList</code>) nachimplementieren; LGS-Vertiefung rechnen; Digitaltechnik abschließen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>06.01.2027 (Mi)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1 / INF1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> <code>gdp1-7-pointer-speicherobjekte-021-103.pdf</code> (Teil 3: S. 81–103, Listen rekursiv/iterativ) + <code>SaegezahnLight.pdf</code><br><strong>MG1 (2h 30m):</strong> Analysis <code>Handout_Kapitel6_7_v_23_11-01-22.pdf</code> (Kap. 6 Differentialrechnung I, 22 S.) + <code>Blatt 4</code> (4 S.)<br><strong>INF1 (45m):</strong> <code>einf1-u05.pdf</code> (2 S.) + <code>einf1-u06.pdf</code> (2 S.)</td>
+      <td class="col-method">Rekursive/iterative Listenfunktionen in C schreiben; Ableitungsregeln &amp; Blatt 4 rechnen; INF1 Übungen 5–6 lösen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>07.01.2027 (Do)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1</span></td>
+      <td class="col-task"><strong>GP1 (2h 15m):</strong> Komplett-Übung zu <code>gdp1-5</code> bis <code>gdp1-7</code> (Funktionen + Pointer + Structs + Listen kombinieren)<br><strong>MG1 (3h 00m):</strong> Algebra <code>05.1b_Matrizen_Grundlagen_INF.pdf</code> (16 S.) &amp; <code>05.2_Matrizen_Rang_Inverse_INF.pdf</code> (18 S.) + <code>05_Blatt_Matrizen_INF_c.pdf</code></td>
+      <td class="col-method">Eigenständiges C-Mini-Projekt schreiben; Matrizenmultiplikation, Rang &amp; Inverse rechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>08.01.2027 (Fr)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> Schwachstellen-Training C (eigene Fehlerliste aus <code>gdp1-2</code> bis <code>gdp1-7</code> abarbeiten)<br><strong>MG1 (3h 15m):</strong> Analysis <code>Handout_Kapitel6_7_v_23_11-23-35.pdf</code> (Kap. 7 Differentialrechnung II, 13 S.) + <code>Blatt 5</code> (3 S.) + <code>Lernuebersicht</code> (Kap. 5–7)</td>
+      <td class="col-method">Gezieltes Debugging in C; Kurvendiskussion/Monotonie/Extrema &amp; Blatt 5 rechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>09.01.2027 (Sa)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1</span></td>
+      <td class="col-task"><strong>GP1 (2h 00m):</strong> Erste Durchsicht <code>klausurvorbereitung.pdf</code> (17 S.) — Aufgabentypen analysieren<br><strong>MG1 (3h 15m):</strong> Algebra <code>06_Determinanten_INF-1.pdf</code> (15 S.) + <code>07_INF_FFI_Übungsblatt_Determinanten.pdf</code> (2 S.)</td>
+      <td class="col-method">Klausuraufgaben-Muster in GP1 verstehen; Determinanten (Laplace, Sarrus) sicher einüben</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-buffer">
+      <td class="col-date"><strong>10.01.2027 (So)</strong></td>
+      <td class="col-dur">4 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-buffer">Puffer / Wdh.</span></td>
+      <td class="col-task"><strong>Wöchentlicher Puffer-Slot (2h 00m):</strong> Alle noch offenen Skriptseiten/Übungsblätter in GP1 &amp; MG1 abschließen<br><strong>MG1 (2h 00m):</strong> <code>Wiederholungsaufgaben_I_SS_26.pdf</code> + gemischte Aufgaben aus <code>Lernuebersicht</code> (Kap. 1–7)</td>
+      <td class="col-method">Puffer + gemischtes Rechnen ohne Hilfsmittel</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>11.01.2027 (Mo)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1</span></td>
+      <td class="col-task"><strong>GP1 (2h 15m):</strong> <code>klausurvorbereitung.pdf</code> komplett durcharbeiten &amp; auf Papier lösen<br><strong>MG1 (3h 00m):</strong> Analysis-Gesamtwiederholung (<code>Lernuebersicht_Mathe1_Analysis_v29_10.pdf</code>, alle 7 Kapitel-Tests)</td>
+      <td class="col-method">GP1 Papier-Coding; MG1 Analysis-Probelauf auf Zeit</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>12.01.2027 (Di)</strong></td>
+      <td class="col-dur">5 Std. 15 Min.</td>
+      <td class="col-subj"><span class="badge badge-mix">GP1 / MG1</span></td>
+      <td class="col-task"><strong>GP1 (2h 15m):</strong> Alle 31 C-Beispieldateien (insb. <code>arrays-*</code>, <code>pointer*</code>, <code>singleLinkedIntList*</code>) auf Papier nachvollziehen<br><strong>MG1 (3h 00m):</strong> Algebra-Gesamtwiederholung (Logik, Induktion, LGS, Matrizen, Determinanten) — <strong>Stoffabschluss GP1 &amp; MG1!</strong></td>
+      <td class="col-method">Code-Reading &amp; Trace-Tabellen; MG1-Schwachstellen gezielt nachrechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>13.01.2027 (Mi)</strong></td>
+      <td class="col-dur">5 Std. 30 Min.</td>
+      <td class="col-subj"><span class="badge badge-gp1">**GP1 (Fokus)**</span></td>
+      <td class="col-task"><strong>GP1 (5h 00m):</strong> <code>Pruefung-GP1-2016WS.pdf</code> (10 S.) <strong>unter realen Klausurbedingungen (auf Zeit, auf Papier)</strong> lösen + gründliche Fehleranalyse<br><strong>MG1 (30m):</strong> 20 Min. Kurz-Check Formelblatt (Erhaltungs-Dosis)</td>
+      <td class="col-method">Altklausur-Simulation + Fehleranalyse</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>14.01.2027 (Do)</strong></td>
+      <td class="col-dur">5 Std. 30 Min.</td>
+      <td class="col-subj"><span class="badge badge-gp1">**GP1 (Fokus)**</span></td>
+      <td class="col-task"><strong>GP1 (5h 00m):</strong> Zweiter Durchlauf schwieriger Aufgaben aus <code>Pruefung-GP1-2016WS.pdf</code> &amp; <code>klausurvorbereitung.pdf</code> + gezieltes C-Code-Training (Pointer, Strings, Rekursion, verkettete Listen)<br><strong>MG1 (30m):</strong> 20–30 Min. Kurz-Rechenaufgabe (z. B. Gauß oder Ableitung)</td>
+      <td class="col-method">Schwachstellen-Drill auf Papier &amp; am Compiler</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>15.01.2027 (Fr)</strong></td>
+      <td class="col-dur">4 Std. 30 Min.</td>
+      <td class="col-subj"><span class="badge badge-gp1">**GP1 (Fokus)**</span></td>
+      <td class="col-task"><strong>GP1 (4h 30m):</strong> Finale GP1-Wiederholung: Syntax-Fallen (<code>switchCaveat.c</code>, <code>scope-shadowing.c</code>, <code>endianness.c</code>), Pointer/Memory-Checkliste durchgehen, <strong>frühzeitig Schluss machen &amp; ausschlafen</strong></td>
+      <td class="col-method">Leichte Generalprobe, Checkliste abhaken</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-exam">
+      <td class="col-date"><strong>16.01.2027 (Sa)</strong></td>
+      <td class="col-dur"><strong>PRÜFUNG</strong></td>
+      <td class="col-subj"><span class="badge badge-gp1">**GP1**</span></td>
+      <td class="col-task"><strong>PRÜFUNG GP1</strong> — danach bewusste Pause &amp; Erholung (abends max. 30 Min. lockeres Aufwärmen für MG1, nur wenn fit)</td>
+      <td class="col-method">Prüfungstag</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>17.01.2027 (So)</strong></td>
+      <td class="col-dur">6 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-mg1">**MG1 (Fokus)**</span></td>
+      <td class="col-task"><strong>MG1 Intensiv-Rechentag:</strong><br>• <strong>Vormittag (3h 00m):</strong> Analysis-Endspurt (<code>Blatt 1–5</code> Kernaufgaben, Grenzwerte, Reihen, Differentialrechnung I &amp; II aus <code>Lernuebersicht</code>)<br>• <strong>Nachmittag (3h 00m):</strong> Algebra-Endspurt (Logik, Induktion, LGS, Matrizen/Inverse, Determinanten, <code>Wiederholungsaufgaben_I_SS_26.pdf</code>) + Formelblatt finalisieren</td>
+      <td class="col-method">Rechnen auf Zeit, Lösungswege kontrollieren, früh schlafen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-exam">
+      <td class="col-date"><strong>18.01.2027 (Mo)</strong></td>
+      <td class="col-dur"><strong>PRÜFUNG</strong></td>
+      <td class="col-subj"><span class="badge badge-mg1">**MG1**</span></td>
+      <td class="col-task"><strong>PRÜFUNG MG1</strong> — danach bewusste Pause &amp; Erholung für den INF1-Endspurt</td>
+      <td class="col-method">Prüfungstag</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>19.01.2027 (Di)</strong></td>
+      <td class="col-dur">4 Std. 45 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1:</strong> Wiederholung &amp; Festigung <code>einf1-1</code> bis <code>einf1-5</code> + <code>einf1-7</code> (Digitaltechnik/Schaltungen) anhand eigener Notizen + <code>einf1-u01</code> bis <code>einf1-u06</code> noch einmal sauber lösen</td>
+      <td class="col-method">Zusammenfassen &amp; Übungsblätter durchrechnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>20.01.2027 (Mi)</strong></td>
+      <td class="col-dur">4 Std. 45 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1:</strong> <code>einf1-8-rechnerarchitektur-maschinensprache</code> (3 Teile, 49 S.: Von-Neumann, Befehlszyklus, Maschinensprache)</td>
+      <td class="col-method">Skript durcharbeiten, Architektur-Diagramme aus dem Kopf zeichnen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>21.01.2027 (Do)</strong></td>
+      <td class="col-dur">4 Std. 45 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1:</strong> <code>einf1-9-speicher-peripherie</code> (2 Teile, 36 S.) + <code>einf1-u07-1.pdf</code> (1 S.) + kleine Maschinenprogramm-Übungen</td>
+      <td class="col-method">Skript durcharbeiten + Übungsblatt 7 lösen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>22.01.2027 (Fr)</strong></td>
+      <td class="col-dur">4 Std. 45 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1:</strong> <code>einf1-9-formale-sprachen</code> (2 Teile, 46 S.: Grammatiken, Ableitungsbäume, Chomsky-Hierarchie)</td>
+      <td class="col-method">Skript durcharbeiten + eigene Grammatik-Beispiele konstruieren</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>23.01.2027 (Sa)</strong></td>
+      <td class="col-dur">4 Std. 45 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1:</strong> <code>einf1-10-automaten-01-62.pdf</code> (Teil 1: 62 S., Endliche Automaten DEA/NEA, Überführungsfunktionen)</td>
+      <td class="col-method">Skript durcharbeiten + Zustandsdiagramme selbst entwerfen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-buffer">
+      <td class="col-date"><strong>24.01.2027 (So)</strong></td>
+      <td class="col-dur">4 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-buffer">**INF1 / Puffer**</span></td>
+      <td class="col-task"><strong>Wöchentlicher Puffer-Slot (1h 30m):</strong> Offene Teile aus <code>einf1-7</code> bis <code>einf1-10</code> nachholen<br><strong>INF1 (2h 30m):</strong> <code>einf1-10-automaten-63-88.pdf</code> (26 S., Minimierung/Äquivalenz/weiterführende Automaten)</td>
+      <td class="col-method">Puffer + Skript abschließen &amp; Automaten-Transformationen üben</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>25.01.2027 (Mo)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1 Themenblock-Training:</strong> Rechnen &amp; Konstruieren (Zahlensysteme, IEEE 754, KV/Boolesche Schaltungen, DEA/NEA, Grammatiken) — alle 7 Übungsblätter (<code>einf1-u01</code> bis <code>einf1-u07-1</code>) komplett ohne Unterlagen durcharbeiten</td>
+      <td class="col-method">Aktives Lösen aller Übungsaufgaben auf Zeit</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>26.01.2027 (Di)</strong></td>
+      <td class="col-dur">5 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1 Theorie- &amp; Verständnis-Check:</strong> Alle 10 Kapitel (<code>einf1-1</code> bis <code>einf1-10</code>) per Inhaltsverzeichnis durchgehen, zu jedem Kapitel 3–5 Prüfungsfragen selbst formulieren und laut/schriftlich beantworten</td>
+      <td class="col-method">Active Recall / Feynman-Methode</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr>
+      <td class="col-date"><strong>27.01.2027 (Mi)</strong></td>
+      <td class="col-dur">4 Std. 00 Min.</td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1 (Fokus)**</span></td>
+      <td class="col-task"><strong>INF1 Generalprobe:</strong> Letzte Schwachstellen aus dem Active-Recall-Check schließen, Formel-/Umrechnungsregeln festigen, ab 17:00 Uhr <strong>Pause &amp; Erholung</strong></td>
+      <td class="col-method">Leichtes Wiederholen, früh schlafen</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+    <tr class="row-exam">
+      <td class="col-date"><strong>28.01.2027 (Do)</strong></td>
+      <td class="col-dur"><strong>PRÜFUNG</strong></td>
+      <td class="col-subj"><span class="badge badge-inf1">**INF1**</span></td>
+      <td class="col-task"><strong>PRÜFUNG INF1</strong> — Viel Erfolg!</td>
+      <td class="col-method">Prüfungstag</td>
+      <td class="col-status"><input type="checkbox" class="day-check" aria-label="Erledigt"></td>
+    </tr>
+  </tbody>
+</table>
+
+
+<script>
+(function() {
+  const KEY = 'lernplan_ws26_done_v1';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const rows = Array.from(document.querySelectorAll('tbody tr'));
+  const fill = document.getElementById('progress-fill');
+  const text = document.getElementById('progress-text');
+
+  function updateProgress() {
+    const done = rows.filter(r => r.querySelector('.day-check').checked).length;
+    text.textContent = done + ' / ' + rows.length + ' erledigt';
+    fill.style.width = Math.round((done / rows.length) * 100) + '%';
+  }
+
+  rows.forEach((row, idx) => {
+    const cb = row.querySelector('.day-check');
+    if (saved[idx]) {
+      cb.checked = true;
+      row.classList.add('done-row');
+    }
+    cb.addEventListener('change', () => {
+      saved[idx] = cb.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      row.classList.toggle('done-row', cb.checked);
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(row => {
+        if (f === 'all') { row.style.display = ''; return; }
+        const txt = row.innerText;
+        if (f === 'Puffer') {
+          row.style.display = (txt.includes('Puffer') || txt.includes('Feiertag') || txt.includes('Pause')) ? '' : 'none';
+        } else {
+          row.style.display = txt.includes(f) ? '' : 'none';
+        }
+      });
+    });
+  });
+
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
