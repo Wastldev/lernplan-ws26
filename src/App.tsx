@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Flame,
-  Play,
   BookOpen,
   Swords,
   CalendarDays,
@@ -11,7 +10,6 @@ import {
   CheckCircle2,
   Lock,
   Settings,
-  Clock,
   CircleDot,
 } from 'lucide-react';
 import { CURRICULUM, MODULES } from './data/curriculum';
@@ -44,9 +42,10 @@ import {
 import { getGeminiApiKey } from './utils/gemini';
 import { LearningSession } from './components/LearningSession';
 import { ExamArena } from './components/ExamArena';
-import { matchTopicForTitle, ScheduleView } from './components/ScheduleView';
+import { ScheduleView } from './components/ScheduleView';
 import { GeminiTutorSidebar } from './components/GeminiTutorSidebar';
 import { SettingsModal } from './components/SettingsModal';
+import { TodaySessionView } from './components/TodaySessionView';
 
 type NavTab = 'today' | 'modules' | 'arena' | 'schedule';
 
@@ -61,6 +60,7 @@ export const App: React.FC = () => {
   const [dark, setDark] = useState(true);
   const [progress, setProgress] = useState<UserProgress>(() => updateStreak(loadProgress()));
   const [activeTopic, setActiveTopic] = useState<TopicLesson | null>(null);
+  const [activePlanItemId, setActivePlanItemId] = useState<string | null>(null);
   const [moduleFilter, setModuleFilter] = useState<ModuleId | 'all'>('all');
   const [undoState, setUndoState] = useState<{
     label: string;
@@ -164,13 +164,122 @@ export const App: React.FC = () => {
   };
 
   const handleToggleDay = (dateKey: string) => {
-    setProgress((prev) => ({
-      ...prev,
-      completedDays: {
-        ...prev.completedDays,
-        [dateKey]: !prev.completedDays[dateKey],
-      },
-    }));
+    setProgress((prev) => {
+      const nextDone = !prev.completedDays[dateKey];
+      const dayItems = (prev.scheduleItems || scheduleItems)[dateKey] || [];
+      const nextCompletedItems = { ...(prev.completedPlanItems || {}) };
+      const nextStepChecks = { ...(prev.dailyStepChecks || {}) };
+      dayItems.forEach((it) => {
+        nextCompletedItems[it.id] = nextDone;
+        ['step1', 'step2', 'step3', 'step4'].forEach((sk) => {
+          nextStepChecks[`${it.id}:${sk}`] = nextDone;
+        });
+      });
+      return {
+        ...prev,
+        completedDays: {
+          ...prev.completedDays,
+          [dateKey]: nextDone,
+        },
+        completedPlanItems: nextCompletedItems,
+        dailyStepChecks: nextStepChecks,
+      };
+    });
+  };
+
+  const syncTodayCompletion = (
+    nextCompletedItems: Record<string, boolean>,
+    nextStepChecks: Record<string, boolean>,
+    prevCompletedDays: Record<string, boolean>
+  ) => {
+    const items = scheduleItems[todayPlanDay.date] || [];
+    if (items.length === 0) return prevCompletedDays;
+    const allDone = items.every(
+      (it) =>
+        !!nextCompletedItems[it.id] ||
+        ['step1', 'step2', 'step3', 'step4'].every((sk) => !!nextStepChecks[`${it.id}:${sk}`])
+    );
+    return {
+      ...prevCompletedDays,
+      [todayPlanDay.date]: allDone,
+    };
+  };
+
+  const handleToggleStepCheck = (itemId: string, stepKey: string) => {
+    setProgress((prev) => {
+      const prevSteps = prev.dailyStepChecks || {};
+      const prevItems = prev.completedPlanItems || {};
+      const fullKey = `${itemId}:${stepKey}`;
+      const wasDone = !!prevItems[itemId] || !!prevSteps[fullKey];
+      const nextSteps = { ...prevSteps };
+      const nextItems = { ...prevItems };
+
+      if (prevItems[itemId] && wasDone) {
+        // Unchecking one step from a fully-done item
+        ['step1', 'step2', 'step3', 'step4'].forEach((sk) => {
+          nextSteps[`${itemId}:${sk}`] = sk !== stepKey;
+        });
+        nextItems[itemId] = false;
+      } else {
+        nextSteps[fullKey] = !wasDone;
+        const all4 = ['step1', 'step2', 'step3', 'step4'].every(
+          (sk) => !!nextSteps[`${itemId}:${sk}`]
+        );
+        nextItems[itemId] = all4;
+      }
+
+      return {
+        ...prev,
+        dailyStepChecks: nextSteps,
+        completedPlanItems: nextItems,
+        completedDays: syncTodayCompletion(nextItems, nextSteps, prev.completedDays),
+      };
+    });
+  };
+
+  const handleTogglePlanItemDone = (itemId: string) => {
+    setProgress((prev) => {
+      const prevItems = prev.completedPlanItems || {};
+      const prevSteps = prev.dailyStepChecks || {};
+      const currentlyDone =
+        !!prevItems[itemId] ||
+        ['step1', 'step2', 'step3', 'step4'].every((sk) => !!prevSteps[`${itemId}:${sk}`]);
+      const nextDone = !currentlyDone;
+      const nextItems = { ...prevItems, [itemId]: nextDone };
+      const nextSteps = { ...prevSteps };
+      ['step1', 'step2', 'step3', 'step4'].forEach((sk) => {
+        nextSteps[`${itemId}:${sk}`] = nextDone;
+      });
+      return {
+        ...prev,
+        completedPlanItems: nextItems,
+        dailyStepChecks: nextSteps,
+        completedDays: syncTodayCompletion(nextItems, nextSteps, prev.completedDays),
+      };
+    });
+  };
+
+  const handleCompleteSessionStep = (stepNum: 1 | 2 | 3 | 4) => {
+    if (!activePlanItemId) return;
+    setProgress((prev) => {
+      const nextSteps = {
+        ...(prev.dailyStepChecks || {}),
+        [`${activePlanItemId}:step${stepNum}`]: true,
+      };
+      const all4 = ['step1', 'step2', 'step3', 'step4'].every(
+        (sk) => !!nextSteps[`${activePlanItemId}:${sk}`]
+      );
+      const nextItems = {
+        ...(prev.completedPlanItems || {}),
+        ...(all4 ? { [activePlanItemId]: true } : {}),
+      };
+      return {
+        ...prev,
+        dailyStepChecks: nextSteps,
+        completedPlanItems: nextItems,
+        completedDays: syncTodayCompletion(nextItems, nextSteps, prev.completedDays),
+      };
+    });
   };
 
   const handleLockDay = (dateKey: string) => {
@@ -259,19 +368,6 @@ export const App: React.FC = () => {
         (scheduleItems[d.date] || []).length > 0
     );
   }, [daysList, todayPlanDay.date, progress.lockedDays, scheduleItems]);
-
-  // Eindeutiges Hauptthema für "Heute lernen" (aus heutigem Plan oder chronologisch nächstes offenes Kapitel)
-  const primaryTodayTopic = useMemo(() => {
-    if (!isTodayLocked && todayPlanItems.length > 0) {
-      return matchTopicForTitle(todayPlanItems[0].title, todayPlanItems[0].subject);
-    }
-    return (
-      CURRICULUM.find((t) => (progress.topicMastery[t.id] || 'red') !== 'green') ||
-      CURRICULUM[0]
-    );
-  }, [isTodayLocked, todayPlanItems, progress.topicMastery]);
-
-  const primaryTodayMod = MODULES.find((m) => m.id === primaryTodayTopic.module);
 
   // Vorheriges & Nächstes Thema im chronologischen Modul-Pfad
   const { prevTopic, nextTopic } = useMemo(() => {
@@ -390,153 +486,35 @@ export const App: React.FC = () => {
             }}
             onOpenTutor={handleOpenTutor}
             onUpdateTutorContext={setTutorContext}
+            onCompleteStep={handleCompleteSessionStep}
           />
         ) : (
           <>
-            {/* TAB 1: HEUTE LERNEN (Klarer Roter Faden) */}
+            {/* TAB 1: HEUTE LERNEN (Fach-Switcher, Tages-Roadmap & Abschluss-Signal) */}
             {tab === 'today' && (
-              <div className="dashboard">
-                <section className="hero-card">
-                  <div className="hero-left">
-                    <div className="hero-badges-row">
-                      <div className="streak-pill">
-                        <Flame size={15} /> {progress.streak} Tage Lern-Streak
-                      </div>
-                      <span className="duration-pill">
-                        <Clock size={13} /> ca. {primaryTodayTopic.estimatedMinutes} Min.
-                      </span>
-                    </div>
-
-                    <h1 className="today-focus-heading">
-                      Heute ({todayPlanDay.date}): {primaryTodayMod?.shortName} – Kapitel{' '}
-                      {primaryTodayTopic.chapter}: {primaryTodayTopic.title}
-                    </h1>
-
-                    <p className="today-learning-goal">
-                      {primaryTodayTopic.learningGoal}
-                    </p>
-
-                    <p className="muted-label" style={{ marginTop: 4 }}>
-                      Fällige Spaced-Repetition-Karten: <strong>{dueFlashcards.length}</strong> ·
-                      Linearer 4-Schritte-Pfad (Grundlagen → Beispiel → Übungen → Selbsttest)
-                    </p>
-
-                    <div className="hero-cta-row">
-                      <button
-                        className="btn-hero"
-                        onClick={() => setActiveTopic(primaryTodayTopic)}
-                      >
-                        <Play size={18} /> Kapitel {primaryTodayTopic.chapter} jetzt starten
-                      </button>
-                      <button
-                        className="btn-secondary"
-                        onClick={() => {
-                          setModuleFilter(primaryTodayTopic.module);
-                          setTab('modules');
-                        }}
-                      >
-                        <BookOpen size={15} /> Modul-Landkarte öffnen
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="countdown-grid">
-                    <div className="cd-box">
-                      <span className="cd-days">{daysUntil('2027-01-16')}d</span>
-                      <span className="cd-label">GP1 (16.01.)</span>
-                    </div>
-                    <div className="cd-box">
-                      <span className="cd-days">{daysUntil('2027-01-18')}d</span>
-                      <span className="cd-label">MG1 (18.01.)</span>
-                    </div>
-                    <div className="cd-box">
-                      <span className="cd-days">{daysUntil('2027-01-28')}d</span>
-                      <span className="cd-label">INF1 (28.01.)</span>
-                    </div>
-                  </div>
-                </section>
-
-                {/* Prüfungsreife je Modul */}
-                <section className="readiness-grid">
-                  {MODULES.map((m) => (
-                    <div
-                      key={m.id}
-                      className="card readiness-card"
-                      onClick={() => {
-                        setModuleFilter(m.id);
-                        setTab('modules');
-                      }}
-                    >
-                      <div className="r-top">
-                        <span className={`badge ${m.badgeClass}`}>{m.shortName}</span>
-                        <strong>{moduleReadiness[m.id]}%</strong>
-                      </div>
-                      <div className="r-bar">
-                        <div
-                          className="r-fill"
-                          style={{
-                            width: `${moduleReadiness[m.id]}%`,
-                            backgroundColor: m.color,
-                          }}
-                        />
-                      </div>
-                      <span className="r-sub">Klausur: {m.examLabel}</span>
-                    </div>
-                  ))}
-                </section>
-
-                {/* Heutige Lernpakete (synchronisiert mit Umplanung) */}
-                <section className="card">
-                  {isTodayLocked ? (
-                    <div className="free-day-box">
-                      <h3>Heute ({todayPlanDay.date}) ist ein freier Tag</h3>
-                      <p className="muted-label">
-                        Alle heutigen Aufgaben wurden vor den Klausuren umverteilt. Genieße die Pause –
-                        oder ziehe freiwillig ein Paket von morgen vor:
-                      </p>
-                      {nextOpenDay && (
-                        <button
-                          className="btn-apple-subtle"
-                          onClick={() => {
-                            const first = (scheduleItems[nextOpenDay.date] || [])[0];
-                            if (first) setActiveTopic(matchTopicForTitle(first.title, first.subject));
-                          }}
-                        >
-                          Freiwillig vorziehen ({nextOpenDay.date}) →
-                        </button>
-                      )}
-                    </div>
-                  ) : (
-                    <>
-                      <h3>Heutige Lernpakete ({todayPlanDay.date})</h3>
-                      <div className="topic-list">
-                        {todayPlanItems.length === 0 ? (
-                          <p className="muted-label">Für heute stehen keine Pakete an.</p>
-                        ) : (
-                          todayPlanItems.map((item) => {
-                            const matched = matchTopicForTitle(item.title, item.subject);
-                            return (
-                              <div
-                                key={item.id}
-                                className="topic-row"
-                                onClick={() => setActiveTopic(matched)}
-                              >
-                                <div>
-                                  <strong>{item.title}</strong>
-                                  <div className="muted-label">
-                                    {item.subject} · Kapitel {matched.chapter} · ca. {item.minutes} Min.
-                                  </div>
-                                </div>
-                                <span className="btn-apple-subtle">Lernen →</span>
-                              </div>
-                            );
-                          })
-                        )}
-                      </div>
-                    </>
-                  )}
-                </section>
-              </div>
+              <TodaySessionView
+                todayPlanDay={todayPlanDay}
+                todayPlanItems={todayPlanItems}
+                isTodayLocked={isTodayLocked}
+                nextOpenDay={nextOpenDay}
+                nextOpenItems={nextOpenDay ? scheduleItems[nextOpenDay.date] || [] : []}
+                progress={progress}
+                dueFlashcardsCount={dueFlashcards.length}
+                moduleReadiness={moduleReadiness}
+                daysUntilGP1={daysUntil('2027-01-16')}
+                daysUntilMG1={daysUntil('2027-01-18')}
+                daysUntilINF1={daysUntil('2027-01-28')}
+                onStartPlanItem={(item, topic) => {
+                  setActivePlanItemId(item.id);
+                  setActiveTopic(topic);
+                }}
+                onToggleStepCheck={handleToggleStepCheck}
+                onTogglePlanItemDone={handleTogglePlanItemDone}
+                onOpenModuleMap={(modId) => {
+                  setModuleFilter(modId);
+                  setTab('modules');
+                }}
+              />
             )}
 
             {/* TAB 2: MODUL-LANDKARTE (Chronologischer Lernpfad mit Schloss-/Häkchen-Status) */}

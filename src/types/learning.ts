@@ -87,6 +87,8 @@ export interface UserProgress {
   lastActiveDate: string;
   completedTopics: Record<string, boolean>;
   completedDays: Record<string, boolean>;
+  completedPlanItems?: Record<string, boolean>;
+  dailyStepChecks?: Record<string, boolean>;
   lockedDays: Record<string, boolean>;
   scheduleItems?: Record<string, PlanItem[]>;
   topicMastery: Record<string, MasteryLevel>;

@@ -1851,3 +1851,295 @@ body {
 .danger-text {
   color: var(--red);
 }
+
+
+/* =========================================================
+   HEUTE LERNEN: FACH-SWITCHER, TAGES-ROADMAP & ABSCHLUSS
+   ========================================================= */
+
+.daily-progress-summary {
+  margin: 12px 0;
+  max-width: 520px;
+}
+
+.daily-progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.daily-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.daily-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.subject-mini-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  max-width: 520px;
+}
+
+.subject-mini-bar {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.subject-mini-bar.active {
+  border-color: var(--accent);
+}
+
+.smb-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.smb-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.smb-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Apple Segmented Control: Fach-Switcher */
+.today-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subject-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.subject-pill-btn {
+  flex: 1;
+  min-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.subject-pill-btn:hover {
+  color: var(--text);
+}
+
+.subject-pill-btn.active {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.subject-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.subject-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Pakete & Abhakbare Tages-Roadmap */
+.today-packages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.today-package-card.package-done {
+  border-color: rgba(48, 209, 88, 0.45);
+}
+
+.package-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.package-title {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
+}
+
+.package-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-done-toggle:hover {
+  border-color: var(--green);
+}
+
+.btn-done-toggle.done {
+  background: rgba(48, 209, 88, 0.16);
+  border-color: rgba(48, 209, 88, 0.45);
+  color: var(--green);
+}
+
+.daily-roadmap-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .daily-roadmap-checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+.roadmap-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.roadmap-check-row:hover {
+  border-color: var(--accent);
+}
+
+.roadmap-check-row.checked {
+  border-color: rgba(48, 209, 88, 0.35);
+  background: rgba(48, 209, 88, 0.08);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Fach-Abschluss & Tagesziel-Abschluss Banner */
+.subject-done-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-color: rgba(48, 209, 88, 0.4);
+  background: rgba(48, 209, 88, 0.08);
+}
+
+.subject-done-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.completion-banner {
+  border-color: rgba(48, 209, 88, 0.5);
+  background: linear-gradient(
+    135deg,
+    rgba(48, 209, 88, 0.14),
+    rgba(10, 132, 255, 0.1)
+  );
+}
+
+.completion-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.completion-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.completion-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(48, 209, 88, 0.2);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feierabend-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}

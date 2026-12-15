@@ -40,6 +40,7 @@ interface LearningSessionProps {
   onGoToModule: () => void;
   onOpenTutor: (ctx: TutorContext, prompt?: string) => void;
   onUpdateTutorContext: (ctx: TutorContext) => void;
+  onCompleteStep?: (stepNum: 1 | 2 | 3 | 4) => void;
 }
 
 const STEP_LABELS: Record<1 | 2 | 3 | 4, string> = {
@@ -62,6 +63,7 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
   onGoToModule,
   onOpenTutor,
   onUpdateTutorContext,
+  onCompleteStep,
 }) => {
   const [stage, setStage] = useState<1 | 2 | 3 | 4>(1);
   const [hintLevel, setHintLevel] = useState<Record<string, number>>({});
@@ -260,7 +262,13 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
 
           <div className="stage-footer">
             <div />
-            <button className="btn-primary" onClick={() => setStage(2)}>
+            <button
+              className="btn-primary"
+              onClick={() => {
+                onCompleteStep?.(1);
+                setStage(2);
+              }}
+            >
               Weiter zu Schritt 2: Code/Formel-Beispiel →
             </button>
           </div>
@@ -318,7 +326,13 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
             <button className="btn-secondary" onClick={() => setStage(1)}>
               ← Zurück zu Schritt 1
             </button>
-            <button className="btn-primary" onClick={() => setStage(3)}>
+            <button
+              className="btn-primary"
+              onClick={() => {
+                onCompleteStep?.(2);
+                setStage(3);
+              }}
+            >
               Weiter zu Schritt 3: Übungsaufgaben →
             </button>
           </div>
@@ -429,7 +443,13 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
             <button className="btn-secondary" onClick={() => setStage(2)}>
               ← Zurück zu Schritt 2
             </button>
-            <button className="btn-primary" onClick={() => setStage(4)}>
+            <button
+              className="btn-primary"
+              onClick={() => {
+                onCompleteStep?.(3);
+                setStage(4);
+              }}
+            >
               Weiter zu Schritt 4: Selbsttest →
             </button>
           </div>
@@ -544,7 +564,10 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
             </button>
             <button
               className="btn-primary"
-              onClick={() => onSetMastery(topic.id, 'green')}
+              onClick={() => {
+                onCompleteStep?.(4);
+                onSetMastery(topic.id, 'green');
+              }}
             >
               <CheckCircle2 size={16} /> Kapitel als 1,0-ready markieren
             </button>
