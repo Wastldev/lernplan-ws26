@@ -223,6 +223,15 @@
   .topic-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; background: #f8fafc; }
   body.dark .topic-card { background: #0f172a; border-color: #334155; }
   .merksatz { background: #fef3c7; color: #92400e; border-left: 4px solid #f59e0b; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 8.8pt; }
+  .theory-details { margin: 10px 0; font-size: 8.9pt; line-height: 1.55; }
+  .theory-details ul { margin: 6px 0 6px 18px; padding: 0; }
+  .theory-details li { margin-bottom: 4px; }
+  .theory-checklist { background: #ecfdf5; color: #065f46; border-left: 4px solid #10b981; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 8.6pt; }
+  .theory-checklist ul { margin: 4px 0 0 18px; padding: 0; }
+  .theory-pitfalls { background: #fef2f2; color: #991b1b; border-left: 4px solid #ef4444; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 8.6pt; }
+  .theory-pitfalls ul { margin: 4px 0 0 18px; padding: 0; }
+  body.dark .theory-checklist { background: #064e3b; color: #a7f3d0; }
+  body.dark .theory-pitfalls { background: #7f1d1d; color: #fecaca; }
   .ex-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
   .ex-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .btn-sm { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 4px 10px; border-radius: 5px; font-size: 8.2pt; font-weight: 600; cursor: pointer; }
@@ -1053,9 +1062,12 @@
         <div class="topic-card">
           <h3 style="margin-top:0;">${t.title}</h3>
           <p>${t.summary}</p>
+          ${t.details ? `<div class="theory-details">${t.details}</div>` : ''}
           ${t.merksatz ? `<div class="merksatz"><strong>Merksatz:</strong> ${t.merksatz}</div>` : ''}
           ${t.math ? `<div>${t.math}</div>` : ''}
           ${t.code ? `<pre><code class="language-c">${t.code.replace(/</g,'&lt;')}</code></pre>` : ''}
+          ${t.checklist && t.checklist.length ? `<div class="theory-checklist"><strong>✅ Das musst du sicher können:</strong><ul>${t.checklist.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}
+          ${t.pitfalls && t.pitfalls.length ? `<div class="theory-pitfalls"><strong>⚠️ Typische Prüfungsfallen:</strong><ul>${t.pitfalls.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
         </div>
       `).join('');
 
