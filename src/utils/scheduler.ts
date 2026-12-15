@@ -14,13 +14,21 @@ export function parseDateToISO(dateStr: string): string {
 }
 
 function detectSubject(text: string, fallbackSubject: string): 'GP1' | 'MG1' | 'INF1' {
-  const t = (text + ' ' + fallbackSubject).toUpperCase();
-  if (t.includes('GP1') || t.includes('POINTER') || t.includes('C-') || t.includes('ARRAY') || t.includes('REKURSION')) {
+  const titleUpper = text.toUpperCase();
+  if (titleUpper.startsWith('GP1') || titleUpper.includes('GP1:')) return 'GP1';
+  if (titleUpper.startsWith('INF1') || titleUpper.includes('INF1:')) return 'INF1';
+  if (titleUpper.startsWith('MG1') || titleUpper.includes('MG1 ')) return 'MG1';
+
+  const t = titleUpper;
+  if (t.includes('POINTER') || t.includes('C-') || t.includes('ARRAY') || t.includes('REKURSION')) {
     return 'GP1';
   }
-  if (t.includes('INF1') || t.includes('IEEE') || t.includes('DIGITAL') || t.includes('KV') || t.includes('AUTOMAT') || t.includes('RECHNER')) {
+  if (t.includes('IEEE') || t.includes('DIGITAL') || t.includes('KV') || t.includes('AUTOMAT') || t.includes('RECHNER')) {
     return 'INF1';
   }
+  const fb = fallbackSubject.toUpperCase();
+  if (fb.includes('INF1') && !fb.includes('GP1')) return 'INF1';
+  if (fb.includes('GP1') && !fb.includes('MG1')) return 'GP1';
   return 'MG1';
 }
 
