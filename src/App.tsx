@@ -19,7 +19,6 @@ import {
   saveProgress,
   updateStreak,
 } from './utils/sm2';
-import { PomodoroTimer } from './components/PomodoroTimer';
 import { LearningSession } from './components/LearningSession';
 import { ExamArena } from './components/ExamArena';
 import { ScheduleView } from './components/ScheduleView';
@@ -108,6 +107,16 @@ export const App: React.FC = () => {
     }));
   };
 
+  const handleToggleDay = (dateKey: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      completedDays: {
+        ...prev.completedDays,
+        [dateKey]: !prev.completedDays[dateKey],
+      },
+    }));
+  };
+
   const startRecommendedSession = () => {
     // Priorisiere Themen mit Status 'red', sonst erstes Thema
     const nextTopic =
@@ -153,7 +162,6 @@ export const App: React.FC = () => {
         </nav>
 
         <div className="topbar-right">
-          <PomodoroTimer />
           <button
             className="icon-btn"
             onClick={() => setDark((d) => !d)}
@@ -333,7 +341,14 @@ export const App: React.FC = () => {
             {tab === 'arena' && <ExamArena />}
 
             {/* TAB 4: ZEITPLAN & RASTER */}
-            {tab === 'schedule' && <ScheduleView />}
+            {tab === 'schedule' && (
+              <ScheduleView
+                completedDays={progress.completedDays}
+                onToggleDay={handleToggleDay}
+                onStartTopic={(topic) => setActiveTopic(topic)}
+                moduleReadiness={moduleReadiness}
+              />
+            )}
           </>
         )}
       </main>

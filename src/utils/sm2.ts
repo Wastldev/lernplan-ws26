@@ -53,6 +53,7 @@ export function loadProgress(): UserProgress {
     streak: 1,
     lastActiveDate: getTodayISO(),
     completedTopics: {},
+    completedDays: {},
     topicMastery: {},
     sm2Cards: {},
     blurtingNotes: {},

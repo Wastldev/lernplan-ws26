@@ -37,11 +37,13 @@ export interface TopicLesson {
 }
 
 export interface ScheduleDay {
+  id?: number;
   date: string;
   duration: string;
   subject: string;
-  task: string;
-  method: string;
+  package?: string;
+  task?: string;
+  method?: string;
   topics: { title: string }[];
 }
 
@@ -61,6 +63,7 @@ export interface UserProgress {
   streak: number;
   lastActiveDate: string;
   completedTopics: Record<string, boolean>;
+  completedDays: Record<string, boolean>;
   topicMastery: Record<string, MasteryLevel>;
   sm2Cards: Record<string, SM2CardState>;
   blurtingNotes: Record<string, string>;
