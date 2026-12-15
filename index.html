@@ -190,7 +190,60 @@
   .toggle-done-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 5px 10px; border-radius: 6px; font-size: 8.2pt; font-weight: 600; cursor: pointer; }
   .toggle-done-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
+
+  body.dark { background: #0f172a; color: #e2e8f0; }
+  body.dark .kpi-card, body.dark .method-box, body.dark .toolbar, body.dark table { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+  body.dark tbody tr:nth-child(even) { background: #172033; }
+  body.dark tbody td { border-color: #334155; }
+  body.dark h2 { color: #f8fafc; border-color: #334155; }
+  body.dark code { background: #334155; color: #f8fafc; }
+  body.dark .rules-box { background: #1e293b; color: #e2e8f0; }
+  body.dark .filter-btn, body.dark .toggle-done-btn { background: #334155; color: #e2e8f0; border-color: #475569; }
+  body.dark .filter-btn.active, body.dark .toggle-done-btn.active { background: #2563eb; border-color: #2563eb; }
+  tbody tr { cursor: pointer; transition: background 0.15s; }
+  tbody tr:hover { background: #e0f2fe !important; }
+  body.dark tbody tr:hover { background: #1e3a5f !important; }
+
+  /* Day View Overlay */
+  .day-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 1000; overflow-y: auto; padding: 20px 12px; }
+  .day-modal.open { display: block; }
+  .day-sheet { max-width: 920px; margin: 0 auto; background: #ffffff; color: #1e293b; border-radius: 14px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+  body.dark .day-sheet { background: #1e293b; color: #e2e8f0; }
+  .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
+  body.dark .sheet-top { border-color: #334155; }
+  .close-btn { border: none; background: #ef4444; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  .subtasks { display: flex; flex-wrap: wrap; gap: 14px; background: #f8fafc; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; border: 1px solid #e2e8f0; font-size: 9pt; font-weight: 600; }
+  body.dark .subtasks { background: #0f172a; border-color: #334155; }
+  .subtasks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; }
+  .tab-btn { border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 9pt; }
+  .tab-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .topic-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; background: #f8fafc; }
+  body.dark .topic-card { background: #0f172a; border-color: #334155; }
+  .merksatz { background: #fef3c7; color: #92400e; border-left: 4px solid #f59e0b; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 8.8pt; }
+  .ex-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .ex-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn-sm { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 4px 10px; border-radius: 5px; font-size: 8.2pt; font-weight: 600; cursor: pointer; }
+  .btn-sm.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .btn-sm.retry { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .hidden-box { display: none; margin-top: 8px; padding: 8px 10px; background: #f1f5f9; border-radius: 6px; font-size: 8.6pt; white-space: pre-wrap; }
+  body.dark .hidden-box { background: #0f172a; }
+  .flashcard { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; background: #fff; }
+  body.dark .flashcard { background: #0f172a; border-color: #334155; }
+  .fc-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #059669; font-weight: 600; }
+  .flashcard.flipped .fc-a { display: block; }
+
 </style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/core.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/c.min.js"></script>
+
 </head>
 <body>
 
@@ -275,6 +328,7 @@
     <button class="filter-btn" data-filter="Puffer">Puffer &amp; Feiertage</button>
     <button class="toggle-done-btn" id="hide-done-btn">Erledigte ausblenden</button>
     <button class="toggle-done-btn" id="jump-today-btn">Zu Heute</button>
+    <button class="toggle-done-btn" id="theme-btn">🌙 Dark</button>
   </div>
   <div class="progress-wrap">
     <span id="progress-text">0 / 45 erledigt</span>
@@ -896,5 +950,176 @@
   loadFromGitHub();
 })();
 </script>
+
+<div class="day-modal" id="day-modal">
+  <div class="day-sheet">
+    <div class="sheet-top">
+      <div>
+        <h2 id="dm-title" style="margin:0; border:none;">Lerntag</h2>
+        <div id="dm-meta" style="font-size:8.6pt; color:#64748b; margin-top:4px;"></div>
+      </div>
+      <button class="close-btn" id="dm-close">Schließen ✕</button>
+    </div>
+    <div class="subtasks">
+      <label><input type="checkbox" id="st-theory"> Theorie gelesen</label>
+      <label><input type="checkbox" id="st-ex"> Aufgaben gerechnet</label>
+      <label><input type="checkbox" id="st-quiz"> Quiz bestanden</label>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="theory">1. Lernzettel (Theorie)</button>
+      <button class="tab-btn" data-tab="exercises">2. Übungen &amp; MÜ</button>
+      <button class="tab-btn" data-tab="quiz">3. Prüfungs-Drill</button>
+    </div>
+    <div class="tab-panel active" id="tab-theory"></div>
+    <div class="tab-panel" id="tab-exercises"></div>
+    <div class="tab-panel" id="tab-quiz"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-btn');
+  if (localStorage.getItem('lernplan_theme') === 'dark') {
+    document.body.classList.add('dark');
+    themeBtn.textContent = '☀️ Light';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('lernplan_theme', isDark ? 'dark' : 'light');
+    themeBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+  });
+
+  // Load days.json
+  let daysData = [];
+  fetch('data/days.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(d => { daysData = d; })
+    .catch(() => {});
+
+  const modal = document.getElementById('day-modal');
+  const dmTitle = document.getElementById('dm-title');
+  const dmMeta = document.getElementById('dm-meta');
+  const pTheory = document.getElementById('tab-theory');
+  const pEx = document.getElementById('tab-exercises');
+  const pQuiz = document.getElementById('tab-quiz');
+  let activeDayIdx = null;
+
+  function renderMathAndCode(container) {
+    if (window.renderMathInElement) {
+      renderMathInElement(container, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    }
+    if (window.hljs) {
+      container.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+    }
+  }
+
+  function openDay(idx) {
+    activeDayIdx = idx;
+    const d = daysData[idx];
+    if (!d) return;
+    dmTitle.textContent = d.date + ' – ' + d.subject;
+    dmMeta.textContent = 'Dauer: ' + d.duration + ' | Methode: ' + d.method;
+
+    // Load subtasks
+    const stKey = 'lernplan_subtasks_' + idx;
+    const st = JSON.parse(localStorage.getItem(stKey) || '{}');
+    ['theory', 'ex', 'quiz'].forEach(k => {
+      const cb = document.getElementById('st-' + k);
+      cb.checked = !!st[k];
+      cb.onchange = () => {
+        st[k] = cb.checked;
+        localStorage.setItem(stKey, JSON.stringify(st));
+        if (st.theory && st.ex && st.quiz) {
+          const rowCb = document.querySelectorAll('tbody tr')[idx].querySelector('.day-check');
+          if (!rowCb.checked) rowCb.click();
+        }
+      };
+    });
+
+    // Render Theory
+    if (!d.topics || d.topics.length === 0) {
+      pTheory.innerHTML = '<div class="topic-card"><strong>Bewusster Pausentag</strong><p>Heute steht Regeneration auf dem Plan. Keine Aufgaben!</p></div>';
+      pEx.innerHTML = '<p>Keine Übungen für heute.</p>';
+      pQuiz.innerHTML = '<p>Kein Quiz für heute.</p>';
+    } else {
+      pTheory.innerHTML = d.topics.map(t => `
+        <div class="topic-card">
+          <h3 style="margin-top:0;">${t.title}</h3>
+          <p>${t.summary}</p>
+          ${t.merksatz ? `<div class="merksatz"><strong>Merksatz:</strong> ${t.merksatz}</div>` : ''}
+          ${t.math ? `<div>${t.math}</div>` : ''}
+          ${t.code ? `<pre><code class="language-c">${t.code.replace(/</g,'&lt;')}</code></pre>` : ''}
+        </div>
+      `).join('');
+
+      // Render Exercises
+      let exHtml = '';
+      d.topics.forEach(t => {
+        (t.exercises || []).forEach((ex, ei) => {
+          exHtml += `
+            <div class="ex-card">
+              <div><strong>Aufgabe:</strong> ${ex.q}</div>
+              <div class="ex-actions">
+                <button class="btn-sm" onclick="this.parentElement.nextElementSibling.style.display='block'">💡 Tipp</button>
+                <button class="btn-sm" onclick="this.parentElement.nextElementSibling.nextElementSibling.style.display='block'">✅ Lösungsweg</button>
+                <button class="btn-sm ok" onclick="this.textContent='✓ Sicher gekonnt'">Sicher gekonnt</button>
+                <button class="btn-sm retry" onclick="this.textContent='↻ Markiert'">Nochmal wiederholen</button>
+              </div>
+              <div class="hidden-box"><strong>Tipp:</strong> ${ex.hint}</div>
+              <div class="hidden-box"><strong>Lösungsweg:</strong>
+${ex.solution}</div>
+            </div>
+          `;
+        });
+      });
+      pEx.innerHTML = exHtml || '<p>Keine Übungen hinterlegt.</p>';
+
+      // Render Quiz
+      let qHtml = '<p style="font-size:8.5pt;color:#64748b;">Klicke auf eine Karte, um die Antwort aufzudecken:</p>';
+      d.topics.forEach(t => {
+        (t.quiz || []).forEach(q => {
+          qHtml += `
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div><strong>❓ ${q.q}</strong></div>
+              <div class="fc-a">💡 ${q.a}</div>
+            </div>
+          `;
+        });
+      });
+      pQuiz.innerHTML = qHtml;
+    }
+
+    modal.classList.add('open');
+    renderMathAndCode(modal);
+  }
+
+  document.getElementById('dm-close').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('tbody tr').forEach((row, idx) => {
+    row.addEventListener('click', e => {
+      if (e.target.closest('.day-check') || e.target.closest('.note-btn')) return;
+      openDay(idx);
+    });
+  });
+})();
+</script>
 </body>
+
 </html>
