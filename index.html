@@ -174,6 +174,12 @@
   tr.done-row { opacity: 0.55; }
   table { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 
+
+  .sync-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 8.2pt; }
+  .sync-btn { border: 1px solid #93c5fd; background: #eff6ff; color: #1e40af; padding: 4px 9px; border-radius: 6px; font-size: 8pt; font-weight: 600; cursor: pointer; }
+  .sync-btn:hover { background: #dbeafe; }
+  .sync-status { font-size: 7.8pt; color: #475569; }
+
 </style>
 </head>
 <body>
@@ -241,7 +247,7 @@
     <span id="progress-text">0 / 45 erledigt</span>
     <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
   </div>
-  <div class="dl-links"><button class="reset-btn" id="reset-btn" title="Alle Haken zurücksetzen">Zurücksetzen</button>
+  <div class="dl-links"><span class="sync-bar"><button class="sync-btn" id="sync-btn" title="GitHub Token für geräteübergreifendes Speichern hinterlegen">GitHub Sync</button><span class="sync-status" id="sync-status">Lade Stand...</span></span><button class="reset-btn" id="reset-btn" title="Alle Haken zurücksetzen">Zurücksetzen</button>
     <a href="Lernplan.pdf" target="_blank">PDF</a>
     <a href="Lernplan.md" target="_blank">Markdown</a>
   </div>
@@ -627,37 +633,108 @@
 
 <script>
 (function() {
-  const KEY = 'lernplan_ws26_done_v1';
-  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const OWNER = 'Wastldev';
+  const REPO = 'lernplan-ws26';
+  const FILE = 'progress.json';
+  const CACHE_KEY = 'lernplan_ws26_done_v1';
+  const TOKEN_KEY = 'lernplan_ws26_gh_token';
+
+  let saved = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+  let fileSha = null;
   const rows = Array.from(document.querySelectorAll('tbody tr'));
   const fill = document.getElementById('progress-fill');
   const text = document.getElementById('progress-text');
+  const syncStatus = document.getElementById('sync-status');
 
-  function updateProgress() {
+  function applyState() {
+    rows.forEach((row, i) => {
+      const cb = row.querySelector('.day-check');
+      cb.checked = !!saved[i];
+      row.classList.toggle('done-row', cb.checked);
+    });
     const done = rows.filter(r => r.querySelector('.day-check').checked).length;
     text.textContent = done + ' / ' + rows.length + ' erledigt';
     fill.style.width = Math.round((done / rows.length) * 100) + '%';
   }
 
-  rows.forEach((row, idx) => {
-    const cb = row.querySelector('.day-check');
-    if (saved[idx]) {
-      cb.checked = true;
-      row.classList.add('done-row');
+  async function loadFromGitHub() {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?t=${Date.now()}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      fileSha = data.sha;
+      const decoded = JSON.parse(atob(data.content.replace(/\n/g, '')));
+      saved = decoded || {};
+      localStorage.setItem(CACHE_KEY, JSON.stringify(saved));
+      applyState();
+      const hasToken = !!localStorage.getItem(TOKEN_KEY);
+      syncStatus.textContent = hasToken ? 'GitHub Sync aktiv' : 'Stand geladen (nur Lesen)';
+    } catch (e) {
+      syncStatus.textContent = 'Offline/Cache';
     }
+  }
+
+  async function saveToGitHub() {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(saved));
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      syncStatus.textContent = 'Lokal gespeichert (kein Token)';
+      return;
+    }
+    syncStatus.textContent = 'Speichere auf GitHub...';
+    try {
+      const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(saved, null, 2))));
+      const body = {
+        message: 'Update Lernplan progress',
+        content: contentB64,
+        sha: fileSha || undefined
+      };
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const out = await res.json();
+      fileSha = out.content.sha;
+      syncStatus.textContent = 'Auf GitHub gespeichert';
+    } catch (e) {
+      syncStatus.textContent = 'Sync-Fehler (' + e.message + ')';
+    }
+  }
+
+  rows.forEach((row, i) => {
+    const cb = row.querySelector('.day-check');
     cb.addEventListener('change', () => {
-      saved[idx] = cb.checked;
-      localStorage.setItem(KEY, JSON.stringify(saved));
-      row.classList.toggle('done-row', cb.checked);
-      document.getElementById('reset-btn').addEventListener('click', () => {
-    if (confirm('Alle abgehakten Tage zurücksetzen?')) {
-      localStorage.removeItem(KEY);
-      rows.forEach(r => { r.querySelector('.day-check').checked = false; r.classList.remove('done-row'); });
-      updateProgress();
+      saved[i] = cb.checked;
+      applyState();
+      saveToGitHub();
+    });
+  });
+
+  document.getElementById('sync-btn').addEventListener('click', () => {
+    const current = localStorage.getItem(TOKEN_KEY) || '';
+    const tok = prompt('GitHub Personal Access Token (mit repo-Recht) für geräteübergreifendes Speichern in progress.json:\n(Leer lassen zum Entfernen)', current);
+    if (tok === null) return;
+    if (tok.trim() === '') {
+      localStorage.removeItem(TOKEN_KEY);
+      syncStatus.textContent = 'Token entfernt';
+    } else {
+      localStorage.setItem(TOKEN_KEY, tok.trim());
+      syncStatus.textContent = 'Token gespeichert';
+      saveToGitHub();
     }
   });
-  updateProgress();
-    });
+
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('Alle abgehakten Tage zurücksetzen?')) {
+      saved = {};
+      applyState();
+      saveToGitHub();
+    }
   });
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -677,9 +754,9 @@
     });
   });
 
-  updateProgress();
+  applyState();
+  loadFromGitHub();
 })();
 </script>
-
 </body>
 </html>
