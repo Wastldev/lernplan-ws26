@@ -180,6 +180,16 @@
   .sync-btn:hover { background: #dbeafe; }
   .sync-status { font-size: 7.8pt; color: #475569; }
 
+
+  .countdown { display: inline-block; margin-top: 4px; font-size: 8pt; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e2e8f0; color: #0f172a; }
+  .row-today { outline: 2px solid #2563eb; background: #eff6ff !important; }
+  .today-badge { display: inline-block; background: #2563eb; color: #fff; font-size: 6.8pt; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
+  .note-btn { border: none; background: transparent; cursor: pointer; font-size: 10pt; margin-left: 4px; opacity: 0.65; vertical-align: middle; }
+  .note-btn:hover, .note-btn.has-note { opacity: 1; }
+  .note-preview { display: block; font-size: 7.4pt; color: #0369a1; margin-top: 3px; font-style: italic; }
+  .toggle-done-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 5px 10px; border-radius: 6px; font-size: 8.2pt; font-weight: 600; cursor: pointer; }
+  .toggle-done-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
 </style>
 </head>
 <body>
@@ -191,21 +201,21 @@
 
 <div class="kpi-grid">
   <div class="kpi-card gp1">
-    <div class="kpi-title">GP1 &bull; Prüfung 16.01.2027 (Sa)</div>
+    <div class="kpi-title">GP1 &bull; Prüfung 16.01.2027 (Sa)</div><span class="countdown" data-exam="2027-01-16"></span>
     <div class="kpi-meta">
       <strong>Umfang:</strong> 24 PDFs (~493 S.) + 31 C-Dateien<br>
       <strong>Aufwand:</strong> ~65 Std. (1,5–2h/Tag bis 12.01.; Endspurt 13.–15.01.)
     </div>
   </div>
   <div class="kpi-card mg1">
-    <div class="kpi-title">MG1 &bull; Prüfung 18.01.2027 (Mo)</div>
+    <div class="kpi-title">MG1 &bull; Prüfung 18.01.2027 (Mo)</div><span class="countdown" data-exam="2027-01-18"></span>
     <div class="kpi-meta">
       <strong>Umfang:</strong> ~500 S. (Analysis, Algebra, MÜ)<br>
       <strong>Aufwand:</strong> ~70 Std. (2–2,5h/Tag bis 12.01.; Rechentag 17.01.)
     </div>
   </div>
   <div class="kpi-card inf1">
-    <div class="kpi-title">INF1 &bull; Prüfung 28.01.2027 (Do)</div>
+    <div class="kpi-title">INF1 &bull; Prüfung 28.01.2027 (Do)</div><span class="countdown" data-exam="2027-01-28"></span>
     <div class="kpi-meta">
       <strong>Umfang:</strong> 27 PDFs (~536 S., Kap. 1–10 + Ü1–7)<br>
       <strong>Aufwand:</strong> ~58 Std. (45–60m/Tag bis 06.01.; Fokus 19.–27.01.)
@@ -242,6 +252,8 @@
     <button class="filter-btn" data-filter="MG1">MG1</button>
     <button class="filter-btn" data-filter="INF1">INF1</button>
     <button class="filter-btn" data-filter="Puffer">Puffer &amp; Feiertage</button>
+    <button class="toggle-done-btn" id="hide-done-btn">Erledigte ausblenden</button>
+    <button class="toggle-done-btn" id="jump-today-btn">Zu Heute</button>
   </div>
   <div class="progress-wrap">
     <span id="progress-text">0 / 45 erledigt</span>
@@ -641,20 +653,122 @@
 
   let saved = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
   let fileSha = null;
+  let hideDone = false;
+  let currentFilter = 'all';
+
   const rows = Array.from(document.querySelectorAll('tbody tr'));
   const fill = document.getElementById('progress-fill');
   const text = document.getElementById('progress-text');
   const syncStatus = document.getElementById('sync-status');
 
+  // 1. Live Exam Countdowns
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll('.countdown[data-exam]').forEach(el => {
+    const [y, m, d] = el.dataset.exam.split('-').map(Number);
+    const examDate = new Date(y, m - 1, d);
+    const diff = Math.round((examDate - todayMidnight) / 86400000);
+    if (diff > 0) el.textContent = 'Noch ' + diff + ' Tage';
+    else if (diff === 0) el.textContent = 'HEUTE PRÜFUNG!';
+    else el.textContent = 'Abgeschlossen';
+  });
+
+  // 2. Highlight Today's Row
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  const todayStr = `${dd}.${mm}.${yyyy}`;
+  let todayRow = null;
+  rows.forEach(row => {
+    const dateCell = row.querySelector('.col-date');
+    if (dateCell && dateCell.innerText.includes(todayStr)) {
+      row.classList.add('row-today');
+      const badge = document.createElement('span');
+      badge.className = 'today-badge';
+      badge.textContent = 'HEUTE';
+      dateCell.appendChild(badge);
+      todayRow = row;
+    }
+  });
+
+  // 3. Parse duration helper for hours stats
+  function parseMinutes(durText) {
+    let mins = 0;
+    const hMatch = durText.match(/(\d+)\s*Std/);
+    const mMatch = durText.match(/(\d+)\s*Min/);
+    if (hMatch) mins += parseInt(hMatch[1], 10) * 60;
+    if (mMatch) mins += parseInt(mMatch[1], 10);
+    return mins;
+  }
+
+  // 4. Add note button to each row
+  rows.forEach((row, i) => {
+    const statusCell = row.querySelector('.col-status');
+    const noteBtn = document.createElement('button');
+    noteBtn.className = 'note-btn';
+    noteBtn.title = 'Tages-Notiz hinzufügen/bearbeiten';
+    noteBtn.textContent = '📝';
+    statusCell.appendChild(noteBtn);
+
+    const taskCell = row.querySelector('.col-task');
+    const notePreview = document.createElement('span');
+    notePreview.className = 'note-preview';
+    taskCell.appendChild(notePreview);
+
+    noteBtn.addEventListener('click', () => {
+      const notes = saved.notes || {};
+      const cur = notes[i] || '';
+      const next = prompt('Notiz für ' + row.querySelector('.col-date').innerText.replace('HEUTE','').trim() + ':', cur);
+      if (next === null) return;
+      if (!saved.notes) saved.notes = {};
+      if (next.trim() === '') delete saved.notes[i];
+      else saved.notes[i] = next.trim();
+      applyState();
+      saveToGitHub();
+    });
+  });
+
+  function applyFilter() {
+    rows.forEach(row => {
+      const isDone = row.querySelector('.day-check').checked;
+      if (hideDone && isDone) { row.style.display = 'none'; return; }
+      if (currentFilter === 'all') { row.style.display = ''; return; }
+      const txt = row.innerText;
+      if (currentFilter === 'Puffer') {
+        row.style.display = (txt.includes('Puffer') || txt.includes('Feiertag') || txt.includes('Pause')) ? '' : 'none';
+      } else {
+        row.style.display = txt.includes(currentFilter) ? '' : 'none';
+      }
+    });
+  }
+
   function applyState() {
+    let doneMins = 0, totalMins = 0;
+    const notes = saved.notes || {};
     rows.forEach((row, i) => {
       const cb = row.querySelector('.day-check');
       cb.checked = !!saved[i];
       row.classList.toggle('done-row', cb.checked);
+      const mins = parseMinutes(row.querySelector('.col-dur').innerText);
+      totalMins += mins;
+      if (cb.checked) doneMins += mins;
+
+      const nb = row.querySelector('.note-btn');
+      const np = row.querySelector('.note-preview');
+      if (notes[i]) {
+        nb.classList.add('has-note');
+        np.textContent = 'Notiz: ' + notes[i];
+      } else {
+        nb.classList.remove('has-note');
+        np.textContent = '';
+      }
     });
     const done = rows.filter(r => r.querySelector('.day-check').checked).length;
-    text.textContent = done + ' / ' + rows.length + ' erledigt';
+    const doneH = (doneMins / 60).toFixed(1).replace('.', ',');
+    const totalH = (totalMins / 60).toFixed(1).replace('.', ',');
+    text.textContent = `${done} / ${rows.length} Tage (${doneH} / ${totalH} Std.)`;
     fill.style.width = Math.round((done / rows.length) * 100) + '%';
+    applyFilter();
   }
 
   async function loadFromGitHub() {
@@ -730,27 +844,30 @@
   });
 
   document.getElementById('reset-btn').addEventListener('click', () => {
-    if (confirm('Alle abgehakten Tage zurücksetzen?')) {
+    if (confirm('Alle abgehakten Tage und Notizen zurücksetzen?')) {
       saved = {};
       applyState();
       saveToGitHub();
     }
   });
 
+  document.getElementById('hide-done-btn').addEventListener('click', (e) => {
+    hideDone = !hideDone;
+    e.target.classList.toggle('active', hideDone);
+    applyFilter();
+  });
+
+  document.getElementById('jump-today-btn').addEventListener('click', () => {
+    if (todayRow) todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else alert('Heute liegt außerhalb des Lernplan-Zeitraums.');
+  });
+
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const f = btn.dataset.filter;
-      rows.forEach(row => {
-        if (f === 'all') { row.style.display = ''; return; }
-        const txt = row.innerText;
-        if (f === 'Puffer') {
-          row.style.display = (txt.includes('Puffer') || txt.includes('Feiertag') || txt.includes('Pause')) ? '' : 'none';
-        } else {
-          row.style.display = txt.includes(f) ? '' : 'none';
-        }
-      });
+      currentFilter = btn.dataset.filter;
+      applyFilter();
     });
   });
 
