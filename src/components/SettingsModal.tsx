@@ -50,7 +50,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
         <form onSubmit={handleSave} className="settings-form">
           <label className="settings-label" htmlFor="gemini-key-input">
-            Google Gemini API-Key (<code>gemini-2.5-flash</code>)
+            Google Gemini API-Key (<code>gemini-3.5-flash-lite</code>)
           </label>
           <input
             id="gemini-key-input"
