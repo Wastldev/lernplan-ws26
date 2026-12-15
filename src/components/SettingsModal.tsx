@@ -56,7 +56,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             id="gemini-key-input"
             type="password"
             className="settings-input"
-            placeholder="AIzaSy..."
+            placeholder="AIzaSy... oder AQ...."
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
             autoComplete="off"
