@@ -105,6 +105,40 @@ export function lockAndRedistribute(
   return { nextSchedule, nextLocked, unplaceableCount };
 }
 
+export function unlockAndRestore(
+  days: ScheduleDay[],
+  currentSchedule: Record<string, PlanItem[]>,
+  currentLocked: Record<string, boolean>,
+  targetDate: string
+): {
+  nextSchedule: Record<string, PlanItem[]>;
+  nextLocked: Record<string, boolean>;
+} {
+  const nextLocked = { ...currentLocked, [targetDate]: false };
+  const dayIdx = days.findIndex((d) => d.date === targetDate);
+  const prefix = `item-${dayIdx}-`;
+
+  const nextSchedule: Record<string, PlanItem[]> = {};
+  const restoredItems: PlanItem[] = [];
+
+  Object.keys(currentSchedule).forEach((dateKey) => {
+    const list = currentSchedule[dateKey] || [];
+    const keep: PlanItem[] = [];
+    list.forEach((item) => {
+      if (dayIdx !== -1 && item.id.startsWith(prefix)) {
+        restoredItems.push(item);
+      } else {
+        keep.push(item);
+      }
+    });
+    nextSchedule[dateKey] = keep;
+  });
+
+  nextSchedule[targetDate] = [...(nextSchedule[targetDate] || []), ...restoredItems];
+
+  return { nextSchedule, nextLocked };
+}
+
 export function rebalanceAll(
   days: ScheduleDay[],
   currentSchedule: Record<string, PlanItem[]>,

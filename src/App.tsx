@@ -34,6 +34,7 @@ import {
   movePlanItem,
   parseDateToISO,
   rebalanceAll,
+  unlockAndRestore,
 } from './utils/scheduler';
 import { LearningSession } from './components/LearningSession';
 import { ExamArena } from './components/ExamArena';
@@ -175,10 +176,16 @@ export const App: React.FC = () => {
   const handleUnlockDay = (dateKey: string) => {
     const prevSched = scheduleItems;
     const prevLocked = progress.lockedDays || {};
-    const nextLocked = { ...prevLocked, [dateKey]: false };
-    showUndo(`Tag ${dateKey} wieder freigegeben`, prevSched, prevLocked);
+    const { nextSchedule, nextLocked } = unlockAndRestore(
+      daysList,
+      prevSched,
+      prevLocked,
+      dateKey
+    );
+    showUndo(`Tag ${dateKey} wiederhergestellt`, prevSched, prevLocked);
     setProgress((prev) => ({
       ...prev,
+      scheduleItems: nextSchedule,
       lockedDays: nextLocked,
     }));
   };
