@@ -876,4 +876,91 @@ while (cur != NULL) {
       },
     ],
   },
+  {
+    id: 'gp1-bits-fileio-args',
+    module: 'gp1',
+    chapter: 8,
+    learningGoal:
+      'Nach dieser Einheit kannst du Bitmasken (&, |, ^, ~, <<, >>) zum Setzen, Löschen, Toggeln und Prüfen einzelner Bits einsetzen sowie Datei-I/O (FILE*, fopen/fclose) und Kommandozeilenargumente (argc/argv) sicher nutzen.',
+    estimatedMinutes: 50,
+    title: 'Bitoperationen, Datei-I/O & Kommandozeilenargumente',
+    subtitle: 'Bitmasken, Shifts, FILE* (fopen/fgets/fprintf) & argc/argv (1,0-Vertiefung)',
+    definition:
+      'Bitoperatoren arbeiten direkt auf der Binärdarstellung ganzzahliger Typen: Setzen von Bit k mit x |= (1u << k), Löschen mit x &= ~(1u << k), Toggeln mit x ^= (1u << k) und Prüfen mit (x & (1u << k)) != 0. Dateien werden über FILE *fp = fopen(name, modus) geöffnet, auf NULL geprüft und mit fclose(fp) geschlossen. main(int argc, char *argv[]) erhält die Argumentanzahl argc und die Argument-Strings argv[0..argc-1].',
+    intuition:
+      'Bitmasken sind wie Lichtschalter in einem Sicherungskasten: 1u << k baut einen Finger, der genau auf Schalter k zeigt. ODER (|) schaltet ein, UND-NICHT (& ~) schaltet aus, XOR (^) kippt um. Bei argv ist argv[0] immer der Programmname selbst, das erste echte Argument steht in argv[1]!',
+    codeExample: `#include <stdio.h>
+#include <stdint.h>
+
+uint8_t setBit(uint8_t reg, int k)   { return reg |  (uint8_t)(1u << k); }
+uint8_t clearBit(uint8_t reg, int k) { return reg & ~(uint8_t)(1u << k); }
+uint8_t toggleBit(uint8_t reg, int k){ return reg ^  (uint8_t)(1u << k); }
+
+int main(int argc, char *argv[]) {
+    if (argc < 2) return 1;
+    FILE *fp = fopen(argv[1], "r");
+    if (!fp) return 1;
+    char line[128];
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        printf("%s", line);
+    }
+    fclose(fp);
+    return 0;
+}`,
+    pitfalls: [
+      'Bitweise Operatoren auf signed int mit Linksshift in das Vorzeichenbit vermeiden → besser unsigned (1u << k) verwenden!',
+      'fopen-Rückgabewert nicht auf NULL prüfen oder fclose(fp) vergessen.',
+      'argv[1] direkt lesen ohne vorher if (argc >= 2) zu prüfen → Segmentation Fault!',
+    ],
+    checklist: [
+      'Alle 4 Bit-Idiome (Set, Clear, Toggle, Test) auswendig hinschreiben',
+      'Dateien zeilenweise mit fopen, NULL-Check, fgets und fclose verarbeiten',
+      'Kommandozeilenargumente über argc und argv[1..argc-1] sicher auswerten',
+    ],
+    exercises: [
+      {
+        id: 'gp1-bit-ex-1',
+        type: 'calculation',
+        prompt: 'Gegeben ist uint8_t x = 0b00101100 (44). Welchen Binär- und Dezimalwert hat x nach: x = (x | (1u << 1)) & ~(1u << 3)?',
+        hint1: 'Bit 0 ist ganz rechts! (1u << 1) = 0b00000010, (1u << 3) = 0b00001000.',
+        hint2: 'Setze zuerst Bit 1 auf 1, lösche dann Bit 3 auf 0.',
+        solutionSteps: [
+          'Start: 0010 1100 (Bits 5, 3, 2 sind 1).',
+          'x | (1u << 1) setzt Bit 1 → 0010 1110.',
+          '& ~(1u << 3) löscht Bit 3 → 0010 0110.',
+          'Dezimal: 32 + 4 + 2 = 38.',
+        ],
+        answer: '00100110₂ (38)',
+      },
+      {
+        id: 'gp1-bit-ex-2',
+        type: 'code_tracing',
+        prompt: 'Das Programm ./app input.txt 42 wird aufgerufen. Welchen Wert haben argc, argv[0] und argv[2]?',
+        hint1: 'argv[0] ist immer der Programmaufruf selbst.',
+        hint2: 'Alle Elemente in argv sind C-Strings (char*), auch "42"!',
+        solutionSteps: [
+          'argc = 3 (3 Einträge: "./app", "input.txt", "42").',
+          'argv[0] = "./app".',
+          'argv[2] = "42" (als String, nicht als int!).',
+        ],
+        answer: 'argc = 3, argv[0] = "./app", argv[2] = "42"',
+      },
+    ],
+    flashcards: [
+      {
+        id: 'fc-gp1-bit-1',
+        topicId: 'gp1-bits-fileio-args',
+        module: 'gp1',
+        front: 'Wie löscht man gezielt Bit k in einer Ganzzahl x (ohne andere Bits zu verändern)?',
+        back: 'x &= ~(1u << k);',
+      },
+      {
+        id: 'fc-gp1-bit-2',
+        topicId: 'gp1-bits-fileio-args',
+        module: 'gp1',
+        front: 'Was steht in argv[0] bei int main(int argc, char *argv[])?',
+        back: 'Immer der Name/Pfad des aufgerufenen Programms selbst; das erste echte Argument steht in argv[1].',
+      },
+    ],
+  },
 ];
