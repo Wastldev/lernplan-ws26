@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  ArrowLeft,
   ArrowRight,
   PartyPopper,
   Coffee,
@@ -41,6 +42,7 @@ const ROADMAP_STEPS = [
 interface TodaySessionViewProps {
   todayPlanDay: ScheduleDay;
   todayPlanItems: PlanItem[];
+  isSelectedToday: boolean;
   isTodayLocked: boolean;
   nextOpenDay: ScheduleDay | undefined;
   nextOpenItems: PlanItem[];
@@ -50,6 +52,7 @@ interface TodaySessionViewProps {
   daysUntilGP1: number;
   daysUntilMG1: number;
   daysUntilINF1: number;
+  onBackToSchedule: () => void;
   onStartPlanItem: (item: PlanItem, topic: TopicLesson) => void;
   onToggleStepCheck: (itemId: string, stepKey: string) => void;
   onTogglePlanItemDone: (itemId: string) => void;
@@ -59,6 +62,7 @@ interface TodaySessionViewProps {
 export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
   todayPlanDay,
   todayPlanItems,
+  isSelectedToday,
   isTodayLocked,
   nextOpenDay,
   nextOpenItems,
@@ -68,6 +72,7 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
   daysUntilGP1,
   daysUntilMG1,
   daysUntilINF1,
+  onBackToSchedule,
   onStartPlanItem,
   onToggleStepCheck,
   onTogglePlanItemDone,
@@ -143,6 +148,21 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
 
   return (
     <div className="dashboard">
+      <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+        <button
+          className="btn-secondary"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+          onClick={onBackToSchedule}
+        >
+          <ArrowLeft size={15} /> Zurück zum gesamten Lernplan
+        </button>
+        {!isTodayLocked && activeSubjects.length > 1 && (
+          <span className="muted-label" style={{ fontSize: '0.85rem' }}>
+            Freie Fachwahl: Klicke unten einfach auf das Fach, mit dem du starten möchtest.
+          </span>
+        )}
+      </div>
+
       {/* 1. TAGES-FORTSCHRITTS-HEADER */}
       <section className="hero-card today-progress-hero">
         <div className="hero-left">
@@ -161,7 +181,9 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
           </div>
 
           <h1 className="today-focus-heading">
-            Heute ({todayPlanDay.date}): Dein Tagesplan
+            {isSelectedToday
+              ? `Heute (${todayPlanDay.date}): Dein Lerntag`
+              : `Lerntag ${todayPlanDay.date}`}
           </h1>
 
           {!isTodayLocked && todayPlanItems.length > 0 ? (

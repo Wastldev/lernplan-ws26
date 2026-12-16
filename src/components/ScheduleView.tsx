@@ -23,9 +23,11 @@ import {
 } from '../utils/scheduler';
 
 interface ScheduleViewProps {
+  todayDateKey: string;
   completedDays: Record<string, boolean>;
   lockedDays: Record<string, boolean>;
   scheduleItems: Record<string, PlanItem[]>;
+  onOpenDay: (dateKey: string) => void;
   onToggleDay: (dateKey: string) => void;
   onLockDay: (dateKey: string) => void;
   onUnlockDay: (dateKey: string) => void;
@@ -48,46 +50,96 @@ function daysUntil(targetISO: string): number {
 
 export function matchTopicForTitle(titleText: string, subjFallback = ''): TopicLesson {
   const t = (titleText + ' ' + subjFallback).toLowerCase();
-  if (t.includes('pointer') || t.includes('malloc')) {
+  if (t.includes('switch') || t.includes('enum') || t.includes('bool')) {
+    return CURRICULUM.find((x) => x.id === 'gp1-switch-enum-typedef') || CURRICULUM[0];
+  }
+  if (t.includes('getrennte') || t.includes('header') || t.includes('linker')) {
+    return CURRICULUM.find((x) => x.id === 'gp1-separate-compilation') || CURRICULUM[0];
+  }
+  if (t.includes('malloc') || t.includes('liste') || t.includes('heap')) {
     return CURRICULUM.find((x) => x.id === 'gp1-pointers-malloc-lists') || CURRICULUM[0];
+  }
+  if (t.includes('pointer') || t.includes('zeiger') || t.includes('speicherobjekt')) {
+    return CURRICULUM.find((x) => x.id === 'gp1-pointers-memory') || CURRICULUM[0];
   }
   if (t.includes('array') || t.includes('struct') || t.includes('string')) {
     return CURRICULUM.find((x) => x.id === 'gp1-arrays-strings-structs') || CURRICULUM[0];
   }
-  if (t.includes('rekursion') || t.includes('funktion')) {
+  if (t.includes('rekursion') || t.includes('funktion') || t.includes('stack')) {
     return CURRICULUM.find((x) => x.id === 'gp1-functions-recursion') || CURRICULUM[0];
   }
   if (t.includes('gp1') || t.includes('c-grundlagen') || t.includes('compiler')) {
     return CURRICULUM.find((x) => x.module === 'gp1') || CURRICULUM[0];
   }
+  if (t.includes('festkomma')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-fixedpoint') || CURRICULUM[0];
+  }
+  if (t.includes('transistor') || t.includes('cmos') || t.includes('mosfet')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-transistors-cmos') || CURRICULUM[0];
+  }
+  if (t.includes('flip-flop') || t.includes('schaltwerk') || t.includes('mealy') || t.includes('moore')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-sequential-flipflops') || CURRICULUM[0];
+  }
+  if (t.includes('assembler') || t.includes('maschine') || t.includes('rechnerarchitektur')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-arch-assembler') || CURRICULUM[0];
+  }
+  if (t.includes('peripherie') || t.includes('cache') || t.includes('speicherhierarchie')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-memory-periphery') || CURRICULUM[0];
+  }
   if (t.includes('digital') || t.includes('kv') || t.includes('boolesche')) {
     return CURRICULUM.find((x) => x.id === 'inf1-digital-kv') || CURRICULUM[0];
   }
-  if (t.includes('rechner') || t.includes('automat') || t.includes('grammatik')) {
+  if (t.includes('automat') || t.includes('grammatik') || t.includes('formale')) {
     return CURRICULUM.find((x) => x.id === 'inf1-arch-automata') || CURRICULUM[0];
   }
-  if (t.includes('inf1') || t.includes('ieee') || t.includes('zahlensystem')) {
-    return CURRICULUM.find((x) => x.module === 'inf1') || CURRICULUM[0];
+  if (t.includes('ieee') || t.includes('zweierkomplement') || t.includes('negative')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-numbers-ieee754') || CURRICULUM[0];
   }
-  if (t.includes('induktion') || t.includes('lgs') || t.includes('matrizen')) {
+  if (t.includes('inf1') || t.includes('zahlensystem') || t.includes('algorithmus')) {
+    return CURRICULUM.find((x) => x.id === 'inf1-algo-info') || CURRICULUM[0];
+  }
+  if (t.includes('determinante') || t.includes('sarrus') || t.includes('laplace')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-alg-determinants') || CURRICULUM[0];
+  }
+  if (t.includes('matrizen') || t.includes('matrix') || t.includes('rang') || t.includes('inverse')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-alg-matrices-rank-inv') || CURRICULUM[0];
+  }
+  if (t.includes('lgs') || t.includes('gauß') || t.includes('gleichungssystem')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-alg-lgs-gauss') || CURRICULUM[0];
+  }
+  if (t.includes('induktion') || t.includes('beweis') || t.includes('sigma')) {
     return CURRICULUM.find((x) => x.id === 'mg1-alg-induction-lgs') || CURRICULUM[0];
   }
-  if (t.includes('folgen') || t.includes('reihen')) {
+  if (t.includes('abbildung') || t.includes('injektiv') || t.includes('menge')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-alg-maps') || CURRICULUM[0];
+  }
+  if (t.includes('dgl') || t.includes('differentialgleichung')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-ana-ode') || CURRICULUM[0];
+  }
+  if (t.includes('stetigkeit') || t.includes('zwischenwert')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-ana-continuity-limits') || CURRICULUM[0];
+  }
+  if (t.includes('folgen') || t.includes('reihen') || t.includes('grenzwert')) {
     return CURRICULUM.find((x) => x.id === 'mg1-ana-sequences-series') || CURRICULUM[0];
   }
-  if (t.includes('stetigkeit') || t.includes('differential')) {
+  if (t.includes('differential') || t.includes('ableitung') || t.includes('hôpital')) {
     return CURRICULUM.find((x) => x.id === 'mg1-ana-diff') || CURRICULUM[0];
   }
-  if (t.includes('algebra') || t.includes('aussagenlogik')) {
+  if (t.includes('reelle funktion') || t.includes('umkehrfunktion')) {
+    return CURRICULUM.find((x) => x.id === 'mg1-ana-real-functions') || CURRICULUM[0];
+  }
+  if (t.includes('algebra') || t.includes('aussagenlogik') || t.includes('logik')) {
     return CURRICULUM.find((x) => x.id === 'mg1-alg-logic-sets') || CURRICULUM[0];
   }
   return CURRICULUM.find((x) => x.module === 'mg1_mue') || CURRICULUM[0];
 }
 
 export const ScheduleView: React.FC<ScheduleViewProps> = ({
+  todayDateKey,
   completedDays,
   lockedDays,
   scheduleItems,
+  onOpenDay,
   onToggleDay,
   onLockDay,
   onUnlockDay,
@@ -145,7 +197,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
   const renderDayCard = (d: ScheduleDay) => {
     const isDone = !!completedDays[d.date];
     const isLocked = !!lockedDays[d.date];
-    const isToday = d.date.startsWith('15.12.2026');
+    const isToday = d.date === todayDateKey;
     const items = scheduleItems[d.date] || [];
     const totalMins = getDayMinutes(items);
     const isOver = dragOverDate === d.date;
@@ -192,7 +244,11 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 )}
               </button>
             )}
-            <div>
+            <div
+              style={{ cursor: isLocked ? 'default' : 'pointer' }}
+              onClick={() => !isLocked && onOpenDay(d.date)}
+              title={isLocked ? undefined : 'Lerntag-Übersicht öffnen'}
+            >
               <div className="day-date-title">
                 {d.date} {isToday && <span className="today-pill">Heute</span>}
               </div>
@@ -202,14 +258,32 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             </div>
           </div>
 
-          <button
-            className={`lock-btn ${isLocked ? 'locked' : ''}`}
-            onClick={() => (isLocked ? onUnlockDay(d.date) : onLockDay(d.date))}
-            title={isLocked ? 'Tag entsperren' : 'Tag sperren & Pakete umverteilen'}
-          >
-            {isLocked ? <Unlock size={13} /> : <Lock size={13} />}
-            <span>{isLocked ? 'Freigeben' : 'Sperren'}</span>
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            {!isLocked && (
+              <button
+                className={isToday ? 'btn-primary' : 'btn-secondary'}
+                style={{
+                  padding: '4px 10px',
+                  fontSize: '0.78rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+                onClick={() => onOpenDay(d.date)}
+              >
+                <span>{isToday ? 'Lerntag starten' : 'Öffnen'}</span>
+                <ArrowRight size={13} />
+              </button>
+            )}
+            <button
+              className={`lock-btn ${isLocked ? 'locked' : ''}`}
+              onClick={() => (isLocked ? onUnlockDay(d.date) : onLockDay(d.date))}
+              title={isLocked ? 'Tag entsperren' : 'Tag sperren & Pakete umverteilen'}
+            >
+              {isLocked ? <Unlock size={13} /> : <Lock size={13} />}
+              <span>{isLocked ? 'Freigeben' : 'Sperren'}</span>
+            </button>
+          </div>
         </div>
 
         {isLocked ? (

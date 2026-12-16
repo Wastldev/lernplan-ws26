@@ -56,7 +56,8 @@ function daysUntil(targetISO: string): number {
 }
 
 export const App: React.FC = () => {
-  const [tab, setTab] = useState<NavTab>('today');
+  const [tab, setTab] = useState<NavTab>('schedule');
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
   const [dark, setDark] = useState(true);
   const [progress, setProgress] = useState<UserProgress>(() => updateStreak(loadProgress()));
   const [activeTopic, setActiveTopic] = useState<TopicLesson | null>(null);
@@ -192,7 +193,7 @@ export const App: React.FC = () => {
     nextStepChecks: Record<string, boolean>,
     prevCompletedDays: Record<string, boolean>
   ) => {
-    const items = scheduleItems[todayPlanDay.date] || [];
+    const items = scheduleItems[activePlanDay.date] || [];
     if (items.length === 0) return prevCompletedDays;
     const allDone = items.every(
       (it) =>
@@ -201,7 +202,7 @@ export const App: React.FC = () => {
     );
     return {
       ...prevCompletedDays,
-      [todayPlanDay.date]: allDone,
+      [activePlanDay.date]: allDone,
     };
   };
 
@@ -358,16 +359,28 @@ export const App: React.FC = () => {
     return daysList.find((d) => parseDateToISO(d.date) === todayISO) || daysList[0];
   }, [daysList, todayISO]);
 
-  const isTodayLocked = !!(progress.lockedDays || {})[todayPlanDay.date];
-  const todayPlanItems = scheduleItems[todayPlanDay.date] || [];
+  const activePlanDay = useMemo(() => {
+    if (!selectedDateKey) return todayPlanDay;
+    return daysList.find((d) => d.date === selectedDateKey) || todayPlanDay;
+  }, [daysList, selectedDateKey, todayPlanDay]);
+
+  const isSelectedToday = activePlanDay.date === todayPlanDay.date;
+  const isTodayLocked = !!(progress.lockedDays || {})[activePlanDay.date];
+  const todayPlanItems = scheduleItems[activePlanDay.date] || [];
   const nextOpenDay = useMemo(() => {
     return daysList.find(
       (d) =>
-        d.date !== todayPlanDay.date &&
+        d.date !== activePlanDay.date &&
         !(progress.lockedDays || {})[d.date] &&
         (scheduleItems[d.date] || []).length > 0
     );
-  }, [daysList, todayPlanDay.date, progress.lockedDays, scheduleItems]);
+  }, [daysList, activePlanDay.date, progress.lockedDays, scheduleItems]);
+
+  const handleOpenDay = (dateKey: string) => {
+    setSelectedDateKey(dateKey);
+    setActiveTopic(null);
+    setTab('today');
+  };
 
   // Vorheriges & Nächstes Thema im chronologischen Modul-Pfad
   const { prevTopic, nextTopic } = useMemo(() => {
@@ -395,7 +408,7 @@ export const App: React.FC = () => {
           className="brand"
           onClick={() => {
             setActiveTopic(null);
-            setTab('today');
+            setTab('schedule');
           }}
         >
           <Sparkles size={18} className="text-accent" />
@@ -404,8 +417,18 @@ export const App: React.FC = () => {
 
         <nav className="main-nav">
           <button
+            className={`nav-btn ${tab === 'schedule' && !activeTopic ? 'active' : ''}`}
+            onClick={() => {
+              setActiveTopic(null);
+              setTab('schedule');
+            }}
+          >
+            <CalendarDays size={15} /> Lernplan
+          </button>
+          <button
             className={`nav-btn ${tab === 'today' && !activeTopic ? 'active' : ''}`}
             onClick={() => {
+              setSelectedDateKey(todayPlanDay.date);
               setActiveTopic(null);
               setTab('today');
             }}
@@ -429,15 +452,6 @@ export const App: React.FC = () => {
             }}
           >
             <Swords size={15} /> Prüfungs-Arena
-          </button>
-          <button
-            className={`nav-btn ${tab === 'schedule' && !activeTopic ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTopic(null);
-              setTab('schedule');
-            }}
-          >
-            <CalendarDays size={15} /> Zeitplan &amp; Raster
           </button>
         </nav>
 
@@ -493,11 +507,13 @@ export const App: React.FC = () => {
             {/* TAB 1: HEUTE LERNEN (Fach-Switcher, Tages-Roadmap & Abschluss-Signal) */}
             {tab === 'today' && (
               <TodaySessionView
-                todayPlanDay={todayPlanDay}
+                todayPlanDay={activePlanDay}
                 todayPlanItems={todayPlanItems}
+                isSelectedToday={isSelectedToday}
                 isTodayLocked={isTodayLocked}
                 nextOpenDay={nextOpenDay}
                 nextOpenItems={nextOpenDay ? scheduleItems[nextOpenDay.date] || [] : []}
+                onBackToSchedule={() => setTab('schedule')}
                 progress={progress}
                 dueFlashcardsCount={dueFlashcards.length}
                 moduleReadiness={moduleReadiness}
@@ -633,9 +649,11 @@ export const App: React.FC = () => {
             {/* TAB 4: ZEITPLAN & RASTER */}
             {tab === 'schedule' && (
               <ScheduleView
+                todayDateKey={todayPlanDay.date}
                 completedDays={progress.completedDays || {}}
                 lockedDays={progress.lockedDays || {}}
                 scheduleItems={scheduleItems}
+                onOpenDay={handleOpenDay}
                 onToggleDay={handleToggleDay}
                 onLockDay={handleLockDay}
                 onUnlockDay={handleUnlockDay}
