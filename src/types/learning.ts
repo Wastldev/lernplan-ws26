@@ -25,6 +25,7 @@ export interface TopicLesson {
   id: string;
   module: ModuleId;
   chapter: number;
+  prerequisite?: string;
   title: string;
   subtitle: string;
   learningGoal: string;

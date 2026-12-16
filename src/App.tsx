@@ -659,6 +659,17 @@ export const App: React.FC = () => {
                                   </div>
                                   <h4>{t.title}</h4>
                                   <p className="muted-label">{t.learningGoal}</p>
+                                  {t.prerequisite && (
+                                    <div
+                                      style={{
+                                        fontSize: '0.76rem',
+                                        color: 'var(--muted)',
+                                        marginBottom: '6px',
+                                      }}
+                                    >
+                                      {t.prerequisite}
+                                    </div>
+                                  )}
                                   <div className="card-meta">
                                     {t.exercises.length} Übungsaufgaben · {t.flashcards.length}{' '}
                                     Flashcards

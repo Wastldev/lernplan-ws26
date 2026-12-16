@@ -5,6 +5,7 @@ export const GP1_LESSONS: TopicLesson[] = [
     id: 'gp1-basics',
     module: 'gp1',
     chapter: 1,
+    prerequisite: "Startpunkt – keine Vorkenntnisse nötig (gdp1-1 & gdp1-2)",
     learningGoal:
       'Nach dieser Einheit kannst du die C-Build-Pipeline erklären, Datentypen, implizite/explizite Typumwandlungen, Operatoren (inkl. Bit- & Kurzschlussoperatoren) sowie Schleifen und printf/scanf fehlerfrei anwenden.',
     estimatedMinutes: 55,
@@ -152,6 +153,7 @@ printf("%d", s);`,
     id: 'gp1-switch-enum-typedef',
     module: 'gp1',
     chapter: 2,
+    prerequisite: "Baut auf Kap. 1 (Datentypen & Kontrollstrukturen) auf (gdp1-3)",
     learningGoal:
       'Nach dieser Einheit kannst du switch-Anweisungen inklusive Fall-through und default sicher tracen sowie bool, enum und typedef sauber zur Strukturierung von C-Code einsetzen.',
     estimatedMinutes: 40,
@@ -274,6 +276,7 @@ printf("%d %d %d %d", A, B, C, D);`,
     id: 'gp1-separate-compilation',
     module: 'gp1',
     chapter: 3,
+    prerequisite: "Baut auf Kap. 1–2 (Build-Pipeline & Typen) auf (gdp1-4)",
     learningGoal:
       'Nach dieser Einheit kannst du C-Programme sauber auf Header- (.h) und Implementierungsdateien (.c) aufteilen, Include-Guards schreiben, static/extern richtig nutzen und Compiler- von Linker-Fehlern unterscheiden.',
     estimatedMinutes: 45,
@@ -399,6 +402,7 @@ ______`,
     id: 'gp1-functions-recursion',
     module: 'gp1',
     chapter: 4,
+    prerequisite: "Baut auf Kap. 1–3 (Modularisierung & Stack) auf (gdp1-5)",
     learningGoal:
       'Nach dieser Einheit kannst du Funktionen modular aufbauen, Call-by-Value von Call-by-Reference (über Pointer) unterscheiden und rekursive Aufruf-Stacks exakt tracen.',
     estimatedMinutes: 50,
@@ -514,6 +518,7 @@ int main(void) {
     id: 'gp1-arrays-strings-structs',
     module: 'gp1',
     chapter: 5,
+    prerequisite: "Baut auf Kap. 2–4 (typedef, Funktionen & Speicher) auf (gdp1-6)",
     learningGoal:
       'Nach dieser Einheit kannst du 1D/2D-Arrays, nullterminierte C-Strings, verschachtelte Structs (inkl. Speicherlayout/Padding) und deren Übergabe an Funktionen sicher beherrschen.',
     estimatedMinutes: 55,
@@ -633,6 +638,7 @@ int main(void) {
     id: 'gp1-pointers-memory',
     module: 'gp1',
     chapter: 6,
+    prerequisite: "Baut auf Kap. 4–5 (Call-by-Value, Arrays & Structs) auf (gdp1-7 Teil 1)",
     learningGoal:
       'Nach dieser Einheit beherrschst du Zeiger, Adressoperator &, Dereferenzierung *, Pointer-Arithmetik, Zeiger-auf-Zeiger (**) sowie die Speicherbereiche (Stack, Heap, Data, Text) sicher auf Klausurniveau.',
     estimatedMinutes: 65,
@@ -749,6 +755,7 @@ printf("%d %d", x, y);`,
     id: 'gp1-pointers-malloc-lists',
     module: 'gp1',
     chapter: 7,
+    prerequisite: "Baut auf Kap. 6 (Pointer & Speicherobjekte) auf (gdp1-7 Teil 2)",
     learningGoal:
       'Nach dieser Einheit kannst du dynamischen Heap-Speicher (malloc, calloc, realloc, free) ohne Memory-Leaks verwalten, verkettete Listen implementieren und typische Altklausur-Fehlersuchen lösen.',
     estimatedMinutes: 65,
@@ -880,6 +887,7 @@ while (cur != NULL) {
     id: 'gp1-bits-fileio-args',
     module: 'gp1',
     chapter: 8,
+    prerequisite: "Baut auf Kap. 5–6 (Strings, Arrays & Pointer) auf (Vertiefung)",
     learningGoal:
       'Nach dieser Einheit kannst du Bitmasken (&, |, ^, ~, <<, >>) zum Setzen, Löschen, Toggeln und Prüfen einzelner Bits einsetzen sowie Datei-I/O (FILE*, fopen/fclose) und Kommandozeilenargumente (argc/argv) sicher nutzen.',
     estimatedMinutes: 50,

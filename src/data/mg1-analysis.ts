@@ -6,6 +6,7 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     id: 'mg1-ana-basics-check',
     module: 'mg1_analysis',
     chapter: 1,
+    prerequisite: "Startpunkt – Rechenfundament für die gesamte Analysis (Kap. 1)",
     learningGoal:
       'Nach dieser Einheit beherrschst du Potenz-, Wurzel- und Logarithmengesetze, Bruchterme sowie Ungleichungen mit Fallunterscheidungen fehlerfrei als Fundament für die gesamte Analysis.',
     estimatedMinutes: 45,
@@ -76,6 +77,7 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     id: 'mg1-ana-real-functions',
     module: 'mg1_analysis',
     chapter: 2,
+    prerequisite: "Baut auf Kap. 1 (Terme, Logarithmen & Ungleichungen) auf (Kap. 2)",
     learningGoal:
       'Nach dieser Einheit kannst du für reelle Funktionen Definitions- und Wertebereich, Symmetrie, Monotonie, Beschränktheit und Umkehrfunktionen sicher bestimmen.',
     estimatedMinutes: 50,
@@ -144,6 +146,7 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     id: 'mg1-ana-sequences-series',
     module: 'mg1_analysis',
     chapter: 3,
+    prerequisite: "Baut auf Kap. 1–2 (Beträge, Ungleichungen & Funktionen) auf (Kap. 3 & 4)",
     learningGoal:
       'Nach dieser Einheit kannst du Grenzwerte von Folgen bestimmen und Reihen mit geometrischer Reihe, Quotienten-, Wurzel-, Majoranten- und Leibnizkriterium sicher auf Konvergenz untersuchen.',
     estimatedMinutes: 60,
@@ -224,6 +227,7 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     id: 'mg1-ana-continuity-limits',
     module: 'mg1_analysis',
     chapter: 4,
+    prerequisite: "Baut auf Kap. 2–3 (Funktionen & Grenzwerte von Folgen) auf (Kap. 5)",
     learningGoal:
       'Nach dieser Einheit kannst du Funktionsgrenzwerte bestimmen, abschnittsweise definierte Funktionen auf Stetigkeit an Nahtstellen prüfen und Nullstellen mit dem Zwischenwertsatz nachweisen.',
     estimatedMinutes: 50,
@@ -286,6 +290,7 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     id: 'mg1-ana-diff',
     module: 'mg1_analysis',
     chapter: 5,
+    prerequisite: "Baut auf Kap. 4 (Grenzwerte & Stetigkeit) auf (Kap. 6)",
     learningGoal:
       'Nach dieser Einheit kannst du komplexe Funktionen sicher ableiten, Extrema/Wendepunkte bestimmen, unbestimmte Grenzwerte mit L’Hôpital lösen und Linearisierungen (Tangente / Taylor-Polynom) aufstellen.',
     estimatedMinutes: 60,
@@ -354,9 +359,71 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     ],
   },
   {
-    id: 'mg1-ana-ode',
+    id: 'mg1-ana-integrals',
     module: 'mg1_analysis',
     chapter: 6,
+    prerequisite: "Baut auf Kap. 5 (Ableitungsregeln & Stammfunktionen) auf (Kap. 6/7)",
+    learningGoal:
+      'Nach dieser Einheit kannst du bestimmte und unbestimmte Integrale mit Grundintegralen, Substitution und partieller Integration sicher berechnen.',
+    estimatedMinutes: 55,
+    title: 'Integralrechnung: Hauptsatz, Substitution & Partielle Integration',
+    subtitle: 'Stammfunktionen, Flächenberechnung & Integrationstechniken (Fundament für DGLs)',
+    definition:
+      'Nach dem Hauptsatz der Differential- und Integralrechnung gilt ∫[a..b] f(x) dx = F(b) - F(a), wobei F\'(x) = f(x) eine Stammfunktion ist. Partielle Integration (Umkehrung der Produktregel): ∫ u\'·v dx = u·v - ∫ u·v\' dx. Substitution (Umkehrung der Kettenregel): ∫ f(g(x))·g\'(x) dx = ∫ f(u) du mit u = g(x), du = g\'(x) dx.',
+    intuition:
+      'Bei der partiellen Integration wählst du v so, dass es beim Ableiten einfacher wird (z. B. v = x → v\' = 1), und u\' so, dass du es leicht integrieren kannst (z. B. eˣ, sin x, cos x). Ausnahme: bei ln(x) wählt man v = ln(x) und u\' = 1!',
+    formulaLatex: '\\int u^{\\prime} v\\,dx = u v - \\int u v^{\\prime}\\,dx \\qquad \\int_a^b f(x)\\,dx = F(b) - F(a)',
+    pitfalls: [
+      'Bei bestimmten Integralen und Substitution entweder die Grenzen mit-substituieren (u(a), u(b)) ODER am Ende rücksubstituieren – niemals mischen!',
+      'Bei ∫ (1/x) dx = ln|x| + C die Betragsstriche nicht vergessen.',
+    ],
+    checklist: [
+      'Grundintegrale (xⁿ, 1/x, eˣ, sin x, cos x) fehlerfrei anwenden',
+      'Partielle Integration für x·eˣ, x·sin(x) und ln(x) sicher durchführen',
+      'Substitutionsregel bei verketteten Integralen (inkl. Grenzen) anwenden',
+    ],
+    exercises: [
+      {
+        id: 'mg1-ana-int-1',
+        type: 'calculation',
+        prompt: 'Berechne das unbestimmte Integral ∫ x · eˣ dx mittels partieller Integration.',
+        hint1: 'Wähle v = x (wird beim Ableiten zu 1) und u\' = eˣ (bleibt beim Integrieren eˣ).',
+        hint2: 'Setze in u·v - ∫ u·v\' dx ein.',
+        solutionSteps: [
+          'v = x ⇒ v\' = 1; u\' = eˣ ⇒ u = eˣ.',
+          '∫ x·eˣ dx = x·eˣ - ∫ 1·eˣ dx = x·eˣ - eˣ + C = (x - 1)·eˣ + C.',
+        ],
+        answer: '(x - 1)·eˣ + C',
+      },
+      {
+        id: 'mg1-ana-int-2',
+        type: 'calculation',
+        prompt: 'Berechne das bestimmte Integral ∫[0..1] 2x · e^(x²) dx per Substitution.',
+        hint1: 'Substituiere u = x² ⇒ du = 2x dx.',
+        hint2: 'Neue Grenzen: x = 0 ⇒ u = 0; x = 1 ⇒ u = 1.',
+        solutionSteps: [
+          'u = x² ⇒ du = 2x dx.',
+          'Grenzen: u(0) = 0, u(1) = 1.',
+          '∫[0..1] e^u du = [e^u]₀¹ = e¹ - e⁰ = e - 1.',
+        ],
+        answer: 'e - 1',
+      },
+    ],
+    flashcards: [
+      {
+        id: 'fc-mg1-int-1',
+        topicId: 'mg1-ana-integrals',
+        module: 'mg1_analysis',
+        front: 'Wie lautet die Formel für die partielle Integration?',
+        back: '∫ u\' · v dx = u · v - ∫ u · v\' dx.',
+      },
+    ],
+  },
+  {
+    id: 'mg1-ana-ode',
+    module: 'mg1_analysis',
+    chapter: 7,
+    prerequisite: "Baut auf Kap. 5 (Ableitung) & Kap. 6 (Integration) auf (Kap. 7)",
     learningGoal:
       'Nach dieser Einheit kannst du gewöhnliche Differentialgleichungen 1. Ordnung klassifizieren, per Trennung der Variablen sowie für lineare DGLs 1. Ordnung lösen und die Konstante über ein Anfangswertproblem (AWP) bestimmen.',
     estimatedMinutes: 55,
@@ -423,72 +490,12 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
       },
     ],
   },
-  {
-    id: 'mg1-ana-integrals',
-    module: 'mg1_analysis',
-    chapter: 7,
-    learningGoal:
-      'Nach dieser Einheit kannst du bestimmte und unbestimmte Integrale mit Grundintegralen, Substitution und partieller Integration sicher berechnen.',
-    estimatedMinutes: 55,
-    title: 'Integralrechnung: Hauptsatz, Substitution & Partielle Integration',
-    subtitle: 'Stammfunktionen, Flächenberechnung & Integrationstechniken (Fundament für DGLs)',
-    definition:
-      'Nach dem Hauptsatz der Differential- und Integralrechnung gilt ∫[a..b] f(x) dx = F(b) - F(a), wobei F\'(x) = f(x) eine Stammfunktion ist. Partielle Integration (Umkehrung der Produktregel): ∫ u\'·v dx = u·v - ∫ u·v\' dx. Substitution (Umkehrung der Kettenregel): ∫ f(g(x))·g\'(x) dx = ∫ f(u) du mit u = g(x), du = g\'(x) dx.',
-    intuition:
-      'Bei der partiellen Integration wählst du v so, dass es beim Ableiten einfacher wird (z. B. v = x → v\' = 1), und u\' so, dass du es leicht integrieren kannst (z. B. eˣ, sin x, cos x). Ausnahme: bei ln(x) wählt man v = ln(x) und u\' = 1!',
-    formulaLatex: '\\int u^{\\prime} v\\,dx = u v - \\int u v^{\\prime}\\,dx \\qquad \\int_a^b f(x)\\,dx = F(b) - F(a)',
-    pitfalls: [
-      'Bei bestimmten Integralen und Substitution entweder die Grenzen mit-substituieren (u(a), u(b)) ODER am Ende rücksubstituieren – niemals mischen!',
-      'Bei ∫ (1/x) dx = ln|x| + C die Betragsstriche nicht vergessen.',
-    ],
-    checklist: [
-      'Grundintegrale (xⁿ, 1/x, eˣ, sin x, cos x) fehlerfrei anwenden',
-      'Partielle Integration für x·eˣ, x·sin(x) und ln(x) sicher durchführen',
-      'Substitutionsregel bei verketteten Integralen (inkl. Grenzen) anwenden',
-    ],
-    exercises: [
-      {
-        id: 'mg1-ana-int-1',
-        type: 'calculation',
-        prompt: 'Berechne das unbestimmte Integral ∫ x · eˣ dx mittels partieller Integration.',
-        hint1: 'Wähle v = x (wird beim Ableiten zu 1) und u\' = eˣ (bleibt beim Integrieren eˣ).',
-        hint2: 'Setze in u·v - ∫ u·v\' dx ein.',
-        solutionSteps: [
-          'v = x ⇒ v\' = 1; u\' = eˣ ⇒ u = eˣ.',
-          '∫ x·eˣ dx = x·eˣ - ∫ 1·eˣ dx = x·eˣ - eˣ + C = (x - 1)·eˣ + C.',
-        ],
-        answer: '(x - 1)·eˣ + C',
-      },
-      {
-        id: 'mg1-ana-int-2',
-        type: 'calculation',
-        prompt: 'Berechne das bestimmte Integral ∫[0..1] 2x · e^(x²) dx per Substitution.',
-        hint1: 'Substituiere u = x² ⇒ du = 2x dx.',
-        hint2: 'Neue Grenzen: x = 0 ⇒ u = 0; x = 1 ⇒ u = 1.',
-        solutionSteps: [
-          'u = x² ⇒ du = 2x dx.',
-          'Grenzen: u(0) = 0, u(1) = 1.',
-          '∫[0..1] e^u du = [e^u]₀¹ = e¹ - e⁰ = e - 1.',
-        ],
-        answer: 'e - 1',
-      },
-    ],
-    flashcards: [
-      {
-        id: 'fc-mg1-int-1',
-        topicId: 'mg1-ana-integrals',
-        module: 'mg1_analysis',
-        front: 'Wie lautet die Formel für die partielle Integration?',
-        back: '∫ u\' · v dx = u · v - ∫ u · v\' dx.',
-      },
-    ],
-  },
-
   // ================= MG1 MÜ =================
   {
     id: 'mg1-mue-training',
     module: 'mg1_mue',
     chapter: 1,
+    prerequisite: "Vertieft Analysis Kap. 1–2 (Beträge & Umkehrfunktion)",
     learningGoal:
       'Nach dieser Einheit kannst du Betragsungleichungen durch saubere Fallunterscheidungen lösen und Umkehrfunktionen inklusive Definitionsbereich sicher bestimmen.',
     estimatedMinutes: 45,
@@ -549,6 +556,7 @@ export const MG1_ANALYSIS_LESSONS: TopicLesson[] = [
     id: 'mg1-mue-exam-drill',
     module: 'mg1_mue',
     chapter: 2,
+    prerequisite: "Vertieft Analysis Kap. 2–4 (Verkettung, Folgen & Stetigkeit)",
     learningGoal:
       'Nach dieser Einheit kannst du typische MGÜ-Klausuraufgaben zu verketteten Funktionen, Folgen-Konvergenz und Stetigkeit flüssig und fehlerfrei durchrechnen.',
     estimatedMinutes: 45,

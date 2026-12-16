@@ -1,7 +1,7 @@
 import { SM2CardState, SM2Quality, UserProgress } from '../types/learning';
 
 const STORAGE_KEY = 'thi_lernapp_progress_v2';
-export const CURRENT_SCHEDULE_VERSION = 2;
+export const CURRENT_SCHEDULE_VERSION = 3;
 
 export function getTodayISO(): string {
   const now = new Date();

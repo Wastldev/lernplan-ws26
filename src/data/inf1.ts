@@ -5,6 +5,7 @@ export const INF1_LESSONS: TopicLesson[] = [
     id: 'inf1-algo-info',
     module: 'inf1',
     chapter: 1,
+    prerequisite: "Startpunkt – keine Vorkenntnisse nötig (einf1-1 & einf1-2)",
     learningGoal:
       'Nach dieser Einheit kannst du den Algorithmusbegriff mit seinen Eigenschaften exakt definieren, Zahlen zwischen Dezimal, Dual, Oktal und Hexadezimal umrechnen sowie Zeichencodierungen (ASCII/UTF-8) und Informationsgehalt (Bit/Byte) bestimmen.',
     estimatedMinutes: 45,
@@ -83,9 +84,79 @@ export const INF1_LESSONS: TopicLesson[] = [
     ],
   },
   {
-    id: 'inf1-numbers-ieee754',
+    id: 'inf1-coding-hamming-huffman',
     module: 'inf1',
     chapter: 2,
+    prerequisite: "Baut auf Kap. 1 (Binärdarstellung & Bit-Grundlagen) auf (einf1-2)",
+    learningGoal:
+      'Nach dieser Einheit kannst du Hamming-Distanzen berechnen, Fehlererkennung vs. Fehlerkorrektur über die Minimaldistanz d bestimmen, Gray-Codes anwenden und präfixfreie Huffman-Codes konstruieren.',
+    estimatedMinutes: 50,
+    title: 'Codierungstheorie: Parität, Hamming-Distanz, Gray & Huffman',
+    subtitle: 'Fehlererkennung/-korrektur (d ≥ e+1 / 2k+1) & Datenkompression (einf1-2)',
+    definition:
+      'Die Hamming-Distanz H(u, v) zweier gleich langer Bitwörter ist die Anzahl der Stellen, an denen sie sich unterscheiden. Ein Code mit minimaler Hamming-Distanz d_min kann bis zu e = d_min - 1 Bitfehler erkennen und bis zu k = ⌊(d_min - 1) / 2⌋ Bitfehler korrigieren. Ein Huffman-Code ist ein optimaler, präfixfreier Code (kein Codewort ist Anfang eines anderen), der häufigen Zeichen kürzere Bitfolgen zuweist.',
+    intuition:
+      'Ein einzelnes Paritätsbit erhöht d_min von 1 auf 2 → 1-Bit-Fehler wird erkannt (aber nicht korrigiert). Für 1-Bit-Korrektur braucht man d_min ≥ 3 (z. B. Hamming-Code). Beim Huffman-Baum verschmilzt du immer die zwei Knoten mit den kleinsten Häufigkeiten, bis nur noch die Wurzel übrig ist.',
+    formulaLatex: 'e = d_{\\min} - 1 \\text{ (Erkennung)} \\qquad k = \\left\\lfloor \\frac{d_{\\min} - 1}{2} \\right\\rfloor \\text{ (Korrektur)}',
+    pitfalls: [
+      'Bei d_min = 3 kann man ENTWEDER 2 Fehler erkennen ODER 1 Fehler korrigieren – nicht beides gleichzeitig!',
+      'Präfixfreiheit verletzt: Wenn A = "0" und B = "01", ist der Code nicht eindeutig decodierbar (Blätter im Huffman-Baum dürfen keine Kinder haben!).',
+    ],
+    checklist: [
+      'Hamming-Distanz und d_min einer Codetabelle bestimmen',
+      'Maximale Anzahl erkennbarer und korrigierbarer Fehler aus d_min berechnen',
+      'Huffman-Baum aus Zeichenhäufigkeiten aufbauen und mittlere Codewortlänge bestimmen',
+    ],
+    exercises: [
+      {
+        id: 'inf1-cod-ex-1',
+        type: 'calculation',
+        prompt: 'Ein Code besteht aus den 4 Codewörtern {00000, 00111, 11100, 11011}. Bestimme d_min sowie die maximale Anzahl erkennbarer und korrigierbarer Bitfehler.',
+        hint1: 'Berechne die Hamming-Distanz zwischen allen Paaren (6 Paare).',
+        hint2: 'Nutze e = d_min - 1 und k = ⌊(d_min - 1) / 2⌋.',
+        solutionSteps: [
+          'H(00000, 00111) = 3, H(00000, 11100) = 3, H(00000, 11011) = 4.',
+          'H(00111, 11100) = 4, H(00111, 11011) = 3, H(11100, 11011) = 3.',
+          'Minimale Distanz: d_min = 3.',
+          'Erkennbar: e = 3 - 1 = 2 Fehler; Korrigierbar: k = ⌊(3 - 1)/2⌋ = 1 Fehler.',
+        ],
+        answer: 'd_min = 3; 2 Fehler erkennbar, 1 Fehler korrigierbar',
+      },
+      {
+        id: 'inf1-cod-ex-2',
+        type: 'calculation',
+        prompt: 'Gegeben sind die Zeichen A (50%), B (25%), C (15%), D (10%). Bestimme die mittlere Codewortlänge eines optimalen Huffman-Codes.',
+        hint1: 'Verschmelze D(10%) + C(15%) = 25%, dann 25% + B(25%) = 50%, dann 50% + A(50%) = 100%.',
+        hint2: 'Längen: A = 1 Bit, B = 2 Bits, C = 3 Bits, D = 3 Bits.',
+        solutionSteps: [
+          'Codenlängen: l(A) = 1, l(B) = 2, l(C) = 3, l(D) = 3.',
+          'Mittlere Länge L = 0,50·1 + 0,25·2 + 0,15·3 + 0,10·3 = 0,5 + 0,5 + 0,45 + 0,30 = 1,75 Bit/Zeichen.',
+        ],
+        answer: '1,75 Bit/Zeichen',
+      },
+    ],
+    flashcards: [
+      {
+        id: 'fc-inf1-cod-1',
+        topicId: 'inf1-coding-hamming-huffman',
+        module: 'inf1',
+        front: 'Welche minimale Hamming-Distanz d_min braucht ein Code, um 1-Bit-Fehler sicher zu korrigieren?',
+        back: 'd_min ≥ 3 (denn k = ⌊(3 - 1) / 2⌋ = 1).',
+      },
+      {
+        id: 'fc-inf1-cod-2',
+        topicId: 'inf1-coding-hamming-huffman',
+        module: 'inf1',
+        front: 'Welche Eigenschaft macht den Gray-Code für Sensoren und KV-Diagramme so besonders?',
+        back: 'Zwei aufeinanderfolgende Codewörter unterscheiden sich immer an genau 1 Bitstelle (Hamming-Distanz = 1).',
+      },
+    ],
+  },
+  {
+    id: 'inf1-numbers-ieee754',
+    module: 'inf1',
+    chapter: 3,
+    prerequisite: "Baut auf Kap. 1 (Zahlensysteme) auf (einf1-3 & einf1-4)",
     learningGoal:
       'Nach dieser Einheit kannst du negative Ganzzahlen im Zweierkomplement darstellen und addieren (inkl. Overflow-Erkennung) sowie 32-Bit IEEE-754-Gleitkommazahlen vorwärts und rückwärts berechnen.',
     estimatedMinutes: 55,
@@ -176,7 +247,8 @@ export const INF1_LESSONS: TopicLesson[] = [
   {
     id: 'inf1-fixedpoint',
     module: 'inf1',
-    chapter: 3,
+    chapter: 4,
+    prerequisite: "Baut auf Kap. 1 & 3 (Binärbrüche & Zweierkomplement) auf (einf1-4)",
     learningGoal:
       'Nach dieser Einheit kannst du binäre Festkommazahlen (Qm.n-Format) umrechnen, ihren Wertebereich und ihre Auflösung (Genauigkeit) bestimmen sowie Addition/Subtraktion und Überläufe analysieren.',
     estimatedMinutes: 40,
@@ -246,7 +318,8 @@ export const INF1_LESSONS: TopicLesson[] = [
   {
     id: 'inf1-transistors-cmos',
     module: 'inf1',
-    chapter: 4,
+    chapter: 5,
+    prerequisite: "Baut auf Kap. 1–2 (Logikpegel 0/1) auf (einf1-5)",
     learningGoal:
       'Nach dieser Einheit kannst du das Grundprinzip von MOSFET-Transistoren (nMOS/pMOS) als elektronische Schalter erklären und den Aufbau einfacher CMOS-Logikgatter (NOT, NAND, NOR) herleiten.',
     estimatedMinutes: 40,
@@ -314,7 +387,8 @@ export const INF1_LESSONS: TopicLesson[] = [
   {
     id: 'inf1-digital-kv',
     module: 'inf1',
-    chapter: 5,
+    chapter: 6,
+    prerequisite: "Baut auf Kap. 5 (Logikgatter) auf (einf1-7 Teil 1)",
     learningGoal:
       'Nach dieser Einheit kannst du Wahrheitstabellen in DNF/KNF überführen, Boolesche Funktionen algebraisch und mit KV-Diagrammen minimieren sowie Halb-/Volladdierer und Multiplexer entwerfen.',
     estimatedMinutes: 55,
@@ -383,7 +457,8 @@ export const INF1_LESSONS: TopicLesson[] = [
   {
     id: 'inf1-sequential-flipflops',
     module: 'inf1',
-    chapter: 6,
+    chapter: 7,
+    prerequisite: "Baut auf Kap. 6 (Schaltnetze & Boolesche Algebra) auf (einf1-7 Teil 2)",
     learningGoal:
       'Nach dieser Einheit kannst du Schaltnetze von Schaltwerken unterscheiden, die Funktion von SR-, D-, JK- und T-Flip-Flops sicher bestimmen sowie Mealy- und Moore-Automaten als Schaltwerk entwerfen.',
     estimatedMinutes: 55,
@@ -452,7 +527,8 @@ export const INF1_LESSONS: TopicLesson[] = [
   {
     id: 'inf1-arch-assembler',
     module: 'inf1',
-    chapter: 7,
+    chapter: 8,
+    prerequisite: "Baut auf Kap. 3 & 7 (Zweierkomplement, Register & Takt) auf (einf1-8)",
     learningGoal:
       'Nach dieser Einheit kannst du die Von-Neumann-Architektur, den Fetch-Decode-Execute-Zyklus, zentrale Register (PC, IR, SP, Statusflags) und einfache Assembler-/Maschinensprache-Programme (inkl. Schleifen & Sprüngen) sicher nachvollziehen.',
     estimatedMinutes: 55,
@@ -535,7 +611,8 @@ L1: ADD R2, R2, R2
   {
     id: 'inf1-memory-periphery',
     module: 'inf1',
-    chapter: 8,
+    chapter: 9,
+    prerequisite: "Baut auf Kap. 8 (CPU, Register & Bus-Architektur) auf (einf1-9)",
     learningGoal:
       'Nach dieser Einheit kannst du die Speicherhierarchie (Register → Cache → RAM → SSD), Bus-Systeme (Daten-, Adress-, Steuerbus), adressierbaren Speicherraum sowie Peripherie-Anbindung (Polling, Interrupts, DMA) erklären.',
     estimatedMinutes: 45,
@@ -602,7 +679,8 @@ L1: ADD R2, R2, R2
   {
     id: 'inf1-arch-automata',
     module: 'inf1',
-    chapter: 9,
+    chapter: 10,
+    prerequisite: "Baut auf Kap. 1 & 7 (Algorithmen & Zustandsautomaten) auf (einf1-9 & 10)",
     learningGoal:
       'Nach dieser Einheit kannst du formale Sprachen, Grammatiken (Chomsky-Hierarchie Typ 0–3), reguläre Ausdrücke und endliche Automaten (DEA/NEA) sicher konstruieren und Wort-Akzeptanz formal prüfen.',
     estimatedMinutes: 55,
@@ -667,74 +745,6 @@ L1: ADD R2, R2, R2
         module: 'inf1',
         front: 'Warum kann kein endlicher Automat (DEA) die Sprache L = {aⁿbⁿ | n ≥ 0} erkennen?',
         back: 'Weil ein DEA nur endlich viele Zustände hat und daher nicht beliebig viele vorangegangene "a" zählen kann, um sie mit der Anzahl der "b" abzugleichen (dafür braucht man einen Kellerautomaten, Typ 2).',
-      },
-    ],
-  },
-  {
-    id: 'inf1-coding-hamming-huffman',
-    module: 'inf1',
-    chapter: 10,
-    learningGoal:
-      'Nach dieser Einheit kannst du Hamming-Distanzen berechnen, Fehlererkennung vs. Fehlerkorrektur über die Minimaldistanz d bestimmen, Gray-Codes anwenden und präfixfreie Huffman-Codes konstruieren.',
-    estimatedMinutes: 50,
-    title: 'Codierungstheorie: Parität, Hamming-Distanz, Gray & Huffman',
-    subtitle: 'Fehlererkennung/-korrektur (d ≥ e+1 / 2k+1) & Datenkompression (einf1-2)',
-    definition:
-      'Die Hamming-Distanz H(u, v) zweier gleich langer Bitwörter ist die Anzahl der Stellen, an denen sie sich unterscheiden. Ein Code mit minimaler Hamming-Distanz d_min kann bis zu e = d_min - 1 Bitfehler erkennen und bis zu k = ⌊(d_min - 1) / 2⌋ Bitfehler korrigieren. Ein Huffman-Code ist ein optimaler, präfixfreier Code (kein Codewort ist Anfang eines anderen), der häufigen Zeichen kürzere Bitfolgen zuweist.',
-    intuition:
-      'Ein einzelnes Paritätsbit erhöht d_min von 1 auf 2 → 1-Bit-Fehler wird erkannt (aber nicht korrigiert). Für 1-Bit-Korrektur braucht man d_min ≥ 3 (z. B. Hamming-Code). Beim Huffman-Baum verschmilzt du immer die zwei Knoten mit den kleinsten Häufigkeiten, bis nur noch die Wurzel übrig ist.',
-    formulaLatex: 'e = d_{\\min} - 1 \\text{ (Erkennung)} \\qquad k = \\left\\lfloor \\frac{d_{\\min} - 1}{2} \\right\\rfloor \\text{ (Korrektur)}',
-    pitfalls: [
-      'Bei d_min = 3 kann man ENTWEDER 2 Fehler erkennen ODER 1 Fehler korrigieren – nicht beides gleichzeitig!',
-      'Präfixfreiheit verletzt: Wenn A = "0" und B = "01", ist der Code nicht eindeutig decodierbar (Blätter im Huffman-Baum dürfen keine Kinder haben!).',
-    ],
-    checklist: [
-      'Hamming-Distanz und d_min einer Codetabelle bestimmen',
-      'Maximale Anzahl erkennbarer und korrigierbarer Fehler aus d_min berechnen',
-      'Huffman-Baum aus Zeichenhäufigkeiten aufbauen und mittlere Codewortlänge bestimmen',
-    ],
-    exercises: [
-      {
-        id: 'inf1-cod-ex-1',
-        type: 'calculation',
-        prompt: 'Ein Code besteht aus den 4 Codewörtern {00000, 00111, 11100, 11011}. Bestimme d_min sowie die maximale Anzahl erkennbarer und korrigierbarer Bitfehler.',
-        hint1: 'Berechne die Hamming-Distanz zwischen allen Paaren (6 Paare).',
-        hint2: 'Nutze e = d_min - 1 und k = ⌊(d_min - 1) / 2⌋.',
-        solutionSteps: [
-          'H(00000, 00111) = 3, H(00000, 11100) = 3, H(00000, 11011) = 4.',
-          'H(00111, 11100) = 4, H(00111, 11011) = 3, H(11100, 11011) = 3.',
-          'Minimale Distanz: d_min = 3.',
-          'Erkennbar: e = 3 - 1 = 2 Fehler; Korrigierbar: k = ⌊(3 - 1)/2⌋ = 1 Fehler.',
-        ],
-        answer: 'd_min = 3; 2 Fehler erkennbar, 1 Fehler korrigierbar',
-      },
-      {
-        id: 'inf1-cod-ex-2',
-        type: 'calculation',
-        prompt: 'Gegeben sind die Zeichen A (50%), B (25%), C (15%), D (10%). Bestimme die mittlere Codewortlänge eines optimalen Huffman-Codes.',
-        hint1: 'Verschmelze D(10%) + C(15%) = 25%, dann 25% + B(25%) = 50%, dann 50% + A(50%) = 100%.',
-        hint2: 'Längen: A = 1 Bit, B = 2 Bits, C = 3 Bits, D = 3 Bits.',
-        solutionSteps: [
-          'Codenlängen: l(A) = 1, l(B) = 2, l(C) = 3, l(D) = 3.',
-          'Mittlere Länge L = 0,50·1 + 0,25·2 + 0,15·3 + 0,10·3 = 0,5 + 0,5 + 0,45 + 0,30 = 1,75 Bit/Zeichen.',
-        ],
-        answer: '1,75 Bit/Zeichen',
-      },
-    ],
-    flashcards: [
-      {
-        id: 'fc-inf1-cod-1',
-        topicId: 'inf1-coding-hamming-huffman',
-        module: 'inf1',
-        front: 'Welche minimale Hamming-Distanz d_min braucht ein Code, um 1-Bit-Fehler sicher zu korrigieren?',
-        back: 'd_min ≥ 3 (denn k = ⌊(3 - 1) / 2⌋ = 1).',
-      },
-      {
-        id: 'fc-inf1-cod-2',
-        topicId: 'inf1-coding-hamming-huffman',
-        module: 'inf1',
-        front: 'Welche Eigenschaft macht den Gray-Code für Sensoren und KV-Diagramme so besonders?',
-        back: 'Zwei aufeinanderfolgende Codewörter unterscheiden sich immer an genau 1 Bitstelle (Hamming-Distanz = 1).',
       },
     ],
   },

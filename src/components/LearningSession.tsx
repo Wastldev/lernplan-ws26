@@ -237,6 +237,22 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
         </div>
         <h2>{topic.title}</h2>
         <p className="learning-goal-text">{topic.learningGoal}</p>
+        {topic.prerequisite && (
+          <div
+            style={{
+              marginTop: '8px',
+              display: 'inline-block',
+              fontSize: '0.79rem',
+              color: 'var(--muted)',
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: '6px',
+              padding: '4px 10px',
+            }}
+          >
+            Aufbau-Reihenfolge: {topic.prerequisite}
+          </div>
+        )}
       </div>
 
       {/* 4-Stufen-Stepper */}

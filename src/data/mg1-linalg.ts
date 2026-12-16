@@ -5,6 +5,7 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
     id: 'mg1-alg-logic-sets',
     module: 'mg1_algebra',
     chapter: 1,
+    prerequisite: "Startpunkt – keine Vorkenntnisse nötig (Skript Kap. 1)",
     learningGoal:
       'Nach dieser Einheit kannst du logische Aussagen mit Wahrheitstafeln auswerten, Äquivalenzen (De Morgan, Kontraposition, Implikationsauflösung) beweisen und Quantoren korrekt negieren.',
     estimatedMinutes: 50,
@@ -74,6 +75,7 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
     id: 'mg1-alg-maps',
     module: 'mg1_algebra',
     chapter: 2,
+    prerequisite: "Baut auf Kap. 1 (Aussagenlogik & Quantoren) auf (Skript Kap. 1/2)",
     learningGoal:
       'Nach dieser Einheit kannst du Mengenoperationen (inkl. Potenzmenge und Kartesisches Produkt) sicher anwenden sowie Abbildungen formal auf Injektivität, Surjektivität, Bijektivität, Verkettung und Umkehrbarkeit prüfen.',
     estimatedMinutes: 50,
@@ -141,6 +143,7 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
     id: 'mg1-alg-induction-lgs',
     module: 'mg1_algebra',
     chapter: 3,
+    prerequisite: "Baut auf Kap. 1–2 (Logik, Kontraposition & Mengen) auf (Skript Kap. 2)",
     learningGoal:
       'Nach dieser Einheit kannst du direkte, indirekte (Kontraposition) und Widerspruchsbeweise unterscheiden, Summen-/Produktnotation (inkl. Indexverschiebung) sicher anwenden und vollständige Induktionsbeweise formal sauber führen.',
     estimatedMinutes: 60,
@@ -208,9 +211,72 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
     ],
   },
   {
-    id: 'mg1-alg-lgs-gauss',
+    id: 'mg1-alg-binomial-pascal',
     module: 'mg1_algebra',
     chapter: 4,
+    prerequisite: "Baut auf Kap. 3 (Sigma-Notation & Induktion) auf (Skript Kap. 2)",
+    learningGoal:
+      'Nach dieser Einheit kannst du Binomialkoeffizienten berechnen, Identitäten mit dem Pascalschen Dreieck beweisen und Potenzen (a + b)ⁿ mit dem Binomischen Lehrsatz entwickeln.',
+    estimatedMinutes: 40,
+    title: 'Binomialkoeffizienten, Pascalsches Dreieck & Binomischer Lehrsatz',
+    subtitle: 'n über k, Symmetrie, Additionsgesetz & Entwicklung von (a + b)ⁿ',
+    definition:
+      'Der Binomialkoeffizient (n über k) = n! / (k! · (n - k)!) gibt die Anzahl der k-elementigen Teilmengen einer n-elementigen Menge an. Es gelten Symmetrie (n über k) = (n über n-k) und das Pascalsche Additionsgesetz (n über k) + (n über k+1) = (n+1 über k+1). Der Binomische Lehrsatz lautet (a + b)ⁿ = ∑ (k=0..n) (n über k) · aⁿ⁻ᵏ · bᵏ.',
+    intuition:
+      'Im Pascalschen Dreieck ist jede Zahl einfach die Summe der beiden Zahlen direkt schräg darüber. Und die n-te Zeile liefert dir sofort alle Koeffizienten für (a + b)ⁿ!',
+    formulaLatex: '\\binom{n}{k} = \\frac{n!}{k!(n-k)!} \\qquad (a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k',
+    pitfalls: [
+      '0! ist 1 (NICHT 0!), daher ist (n über 0) = 1 und (n über n) = 1.',
+      'Bei (a - b)ⁿ das Minuszeichen zu b mitnehmen: (-b)ᵏ erzeugt alternierende Vorzeichen (-1)ᵏ!',
+    ],
+    checklist: [
+      'Binomialkoeffizienten schnell durch Kürzen von Fakultäten berechnen',
+      'Einzelne Koeffizienten von (a + b)ⁿ ohne komplettes Ausmultiplizieren bestimmen',
+      'Summe einer Zeile im Pascalschen Dreieck ∑ (n über k) = 2ⁿ herleiten',
+    ],
+    exercises: [
+      {
+        id: 'mg1-alg-bin-1',
+        type: 'calculation',
+        prompt: 'Bestimme den Koeffizienten vor x³ in der Entwicklung von (2x - 1)⁵.',
+        hint1: 'Nutze den Binomischen Lehrsatz mit a = 2x, b = -1, n = 5.',
+        hint2: 'Für x³ braucht man (2x)³ · (-1)², also k = 2 (bzw. n - k = 3).',
+        solutionSteps: [
+          'Term mit x³: (5 über 2) · (2x)³ · (-1)².',
+          '(5 über 2) = (5·4)/(2·1) = 10.',
+          '(2x)³ = 8x³, (-1)² = +1.',
+          'Produkt: 10 · 8x³ · 1 = 80x³ ⇒ Koeffizient ist 80.',
+        ],
+        answer: '80',
+      },
+      {
+        id: 'mg1-alg-bin-2',
+        type: 'calculation',
+        prompt: 'Berechne ∑ (k=0 bis 6) (6 über k) ohne jeden einzelnen Term auszurechnen.',
+        hint1: 'Setze im Binomischen Lehrsatz (a + b)ⁿ einfach a = 1 und b = 1.',
+        hint2: '(1 + 1)⁶ = 2⁶.',
+        solutionSteps: [
+          'Nach dem Binomischen Lehrsatz: (1 + 1)⁶ = ∑ (k=0..6) (6 über k) · 1⁶⁻ᵏ · 1ᵏ = ∑ (6 über k).',
+          'Also ist die Summe 2⁶ = 64.',
+        ],
+        answer: '64',
+      },
+    ],
+    flashcards: [
+      {
+        id: 'fc-mg1-bin-1',
+        topicId: 'mg1-alg-binomial-pascal',
+        module: 'mg1_algebra',
+        front: 'Wie lautet das Additionsgesetz des Pascalschen Dreiecks?',
+        back: '(n über k) + (n über k+1) = (n+1 über k+1).',
+      },
+    ],
+  },
+  {
+    id: 'mg1-alg-lgs-gauss',
+    module: 'mg1_algebra',
+    chapter: 5,
+    prerequisite: "Baut auf Kap. 1–3 (Äquivalenzumformungen) auf (Skript Kap. 3)",
     learningGoal:
       'Nach dieser Einheit kannst du lineare Gleichungssysteme (LGS) mit dem Gauß-Algorithmus in Zeilenstufenform bringen, die Lösbarkeit (eindeutig, unendlich viele, unlösbar) anhand des Rangs entscheiden und Parameterlösungen sauber angeben.',
     estimatedMinutes: 55,
@@ -279,7 +345,8 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
   {
     id: 'mg1-alg-matrices-rank-inv',
     module: 'mg1_algebra',
-    chapter: 5,
+    chapter: 6,
+    prerequisite: "Baut auf Kap. 5 (LGS & Gauß-Algorithmus) auf (Skript Kap. 5)",
     learningGoal:
       'Nach dieser Einheit kannst du Matrizen sicher multiplizieren und transponieren, den Rang einer Matrix bestimmen sowie die Inverse A⁻¹ mit dem Gauß-Jordan-Verfahren berechnen.',
     estimatedMinutes: 55,
@@ -348,7 +415,8 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
   {
     id: 'mg1-alg-determinants',
     module: 'mg1_algebra',
-    chapter: 6,
+    chapter: 7,
+    prerequisite: "Baut auf Kap. 6 (Matrizen, Rang & Invertierbarkeit) auf (Skript Kap. 6)",
     learningGoal:
       'Nach dieser Einheit kannst du Determinanten von 2×2-, 3×3- (Sarrus) und n×n-Matrizen (Laplace-Entwicklung & Gauß-Eigenschaften) sicher berechnen und über Invertierbarkeit entscheiden.',
     estimatedMinutes: 50,
@@ -409,67 +477,6 @@ export const MG1_ALGEBRA_LESSONS: TopicLesson[] = [
         module: 'mg1_algebra',
         front: 'Wie ändert sich det(A), wenn man zwei Zeilen einer Matrix vertauscht?',
         back: 'Das Vorzeichen der Determinante kehrt sich um (Faktor -1).',
-      },
-    ],
-  },
-  {
-    id: 'mg1-alg-binomial-pascal',
-    module: 'mg1_algebra',
-    chapter: 7,
-    learningGoal:
-      'Nach dieser Einheit kannst du Binomialkoeffizienten berechnen, Identitäten mit dem Pascalschen Dreieck beweisen und Potenzen (a + b)ⁿ mit dem Binomischen Lehrsatz entwickeln.',
-    estimatedMinutes: 40,
-    title: 'Binomialkoeffizienten, Pascalsches Dreieck & Binomischer Lehrsatz',
-    subtitle: 'n über k, Symmetrie, Additionsgesetz & Entwicklung von (a + b)ⁿ',
-    definition:
-      'Der Binomialkoeffizient (n über k) = n! / (k! · (n - k)!) gibt die Anzahl der k-elementigen Teilmengen einer n-elementigen Menge an. Es gelten Symmetrie (n über k) = (n über n-k) und das Pascalsche Additionsgesetz (n über k) + (n über k+1) = (n+1 über k+1). Der Binomische Lehrsatz lautet (a + b)ⁿ = ∑ (k=0..n) (n über k) · aⁿ⁻ᵏ · bᵏ.',
-    intuition:
-      'Im Pascalschen Dreieck ist jede Zahl einfach die Summe der beiden Zahlen direkt schräg darüber. Und die n-te Zeile liefert dir sofort alle Koeffizienten für (a + b)ⁿ!',
-    formulaLatex: '\\binom{n}{k} = \\frac{n!}{k!(n-k)!} \\qquad (a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k',
-    pitfalls: [
-      '0! ist 1 (NICHT 0!), daher ist (n über 0) = 1 und (n über n) = 1.',
-      'Bei (a - b)ⁿ das Minuszeichen zu b mitnehmen: (-b)ᵏ erzeugt alternierende Vorzeichen (-1)ᵏ!',
-    ],
-    checklist: [
-      'Binomialkoeffizienten schnell durch Kürzen von Fakultäten berechnen',
-      'Einzelne Koeffizienten von (a + b)ⁿ ohne komplettes Ausmultiplizieren bestimmen',
-      'Summe einer Zeile im Pascalschen Dreieck ∑ (n über k) = 2ⁿ herleiten',
-    ],
-    exercises: [
-      {
-        id: 'mg1-alg-bin-1',
-        type: 'calculation',
-        prompt: 'Bestimme den Koeffizienten vor x³ in der Entwicklung von (2x - 1)⁵.',
-        hint1: 'Nutze den Binomischen Lehrsatz mit a = 2x, b = -1, n = 5.',
-        hint2: 'Für x³ braucht man (2x)³ · (-1)², also k = 2 (bzw. n - k = 3).',
-        solutionSteps: [
-          'Term mit x³: (5 über 2) · (2x)³ · (-1)².',
-          '(5 über 2) = (5·4)/(2·1) = 10.',
-          '(2x)³ = 8x³, (-1)² = +1.',
-          'Produkt: 10 · 8x³ · 1 = 80x³ ⇒ Koeffizient ist 80.',
-        ],
-        answer: '80',
-      },
-      {
-        id: 'mg1-alg-bin-2',
-        type: 'calculation',
-        prompt: 'Berechne ∑ (k=0 bis 6) (6 über k) ohne jeden einzelnen Term auszurechnen.',
-        hint1: 'Setze im Binomischen Lehrsatz (a + b)ⁿ einfach a = 1 und b = 1.',
-        hint2: '(1 + 1)⁶ = 2⁶.',
-        solutionSteps: [
-          'Nach dem Binomischen Lehrsatz: (1 + 1)⁶ = ∑ (k=0..6) (6 über k) · 1⁶⁻ᵏ · 1ᵏ = ∑ (6 über k).',
-          'Also ist die Summe 2⁶ = 64.',
-        ],
-        answer: '64',
-      },
-    ],
-    flashcards: [
-      {
-        id: 'fc-mg1-bin-1',
-        topicId: 'mg1-alg-binomial-pascal',
-        module: 'mg1_algebra',
-        front: 'Wie lautet das Additionsgesetz des Pascalschen Dreiecks?',
-        back: '(n über k) + (n über k+1) = (n+1 über k+1).',
       },
     ],
   },

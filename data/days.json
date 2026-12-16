@@ -28,7 +28,7 @@
   {
     "id": 1,
     "date": "16.12.2026 (Mi)",
-    "duration": "2 Std. 30 Min.",
+    "duration": "2 Std. 25 Min.",
     "subject": "GP1 / MG1 / INF1",
     "topics": [
       {
@@ -44,17 +44,17 @@
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 2: Negative Zahlen, Zweierkomplement & IEEE 754",
-        "topicId": "inf1-numbers-ieee754",
+        "title": "INF1 Kap. 2: Codierungstheorie (Parität, Hamming, Gray & Huffman)",
+        "topicId": "inf1-coding-hamming-huffman",
         "subject": "INF1",
-        "minutes": 55
+        "minutes": 50
       }
     ]
   },
   {
     "id": 2,
     "date": "17.12.2026 (Do)",
-    "duration": "2 Std. 20 Min.",
+    "duration": "2 Std. 35 Min.",
     "subject": "GP1 / MG1 / INF1",
     "topics": [
       {
@@ -70,17 +70,17 @@
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 3: Festkommazahlen (Qm.n), Auflösung & Arithmetik",
-        "topicId": "inf1-fixedpoint",
+        "title": "INF1 Kap. 3: Negative Zahlen, Zweierkomplement & IEEE 754",
+        "topicId": "inf1-numbers-ieee754",
         "subject": "INF1",
-        "minutes": 40
+        "minutes": 55
       }
     ]
   },
   {
     "id": 3,
     "date": "18.12.2026 (Fr)",
-    "duration": "2 Std. 35 Min.",
+    "duration": "2 Std. 25 Min.",
     "subject": "GP1 / MG1 / INF1",
     "topics": [
       {
@@ -96,10 +96,10 @@
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 10: Codierungstheorie (Hamming-Distanz, Gray & Huffman)",
-        "topicId": "inf1-coding-hamming-huffman",
+        "title": "INF1 Kap. 4: Festkommazahlen (Qm.n), Auflösung & Arithmetik",
+        "topicId": "inf1-fixedpoint",
         "subject": "INF1",
-        "minutes": 50
+        "minutes": 40
       }
     ]
   },
@@ -122,7 +122,7 @@
         "minutes": 45
       },
       {
-        "title": "INF1 Kap. 4: Transistoren & CMOS-Logikgatter",
+        "title": "INF1 Kap. 5: Transistoren & CMOS-Logikgatter",
         "topicId": "inf1-transistors-cmos",
         "subject": "INF1",
         "minutes": 40
@@ -162,13 +162,13 @@
         "minutes": 65
       },
       {
-        "title": "MG1 Algebra Kap. 7: Binomialkoeffizienten & Pascalsches Dreieck",
+        "title": "MG1 Algebra Kap. 4: Binomialkoeffizienten & Pascalsches Dreieck",
         "topicId": "mg1-alg-binomial-pascal",
         "subject": "MG1",
         "minutes": 45
       },
       {
-        "title": "INF1 Kap. 5: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
+        "title": "INF1 Kap. 6: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
         "topicId": "inf1-digital-kv",
         "subject": "INF1",
         "minutes": 55
@@ -194,7 +194,7 @@
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 6: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
+        "title": "INF1 Kap. 7: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
         "topicId": "inf1-sequential-flipflops",
         "subject": "INF1",
         "minutes": 55
@@ -220,7 +220,7 @@
         "minutes": 45
       },
       {
-        "title": "INF1 Kap. 5: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
+        "title": "INF1 Kap. 6: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
         "topicId": "inf1-digital-kv",
         "subject": "INF1",
         "minutes": 55
@@ -281,13 +281,13 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Algebra Kap. 4: LGS & Gauß-Algorithmus",
+        "title": "MG1 Algebra Kap. 5: LGS & Gauß-Algorithmus",
         "topicId": "mg1-alg-lgs-gauss",
         "subject": "MG1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 6: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
+        "title": "INF1 Kap. 7: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
         "topicId": "inf1-sequential-flipflops",
         "subject": "INF1",
         "minutes": 55
@@ -307,13 +307,13 @@
         "minutes": 65
       },
       {
-        "title": "MG1 Algebra Kap. 5: Matrizen, Rang & Inverse (Gauß-Jordan)",
+        "title": "MG1 Algebra Kap. 6: Matrizen, Rang & Inverse (Gauß-Jordan)",
         "topicId": "mg1-alg-matrices-rank-inv",
         "subject": "MG1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 7: Rechnerarchitektur & Maschinensprache (Assembler)",
+        "title": "INF1 Kap. 8: Rechnerarchitektur & Maschinensprache (Assembler)",
         "topicId": "inf1-arch-assembler",
         "subject": "INF1",
         "minutes": 55
@@ -333,13 +333,13 @@
         "minutes": 65
       },
       {
-        "title": "MG1 Algebra Kap. 6: Determinanten (Sarrus & Laplace)",
+        "title": "MG1 Algebra Kap. 7: Determinanten (Sarrus & Laplace)",
         "topicId": "mg1-alg-determinants",
         "subject": "MG1",
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 8: Speicherhierarchie, Busse & Peripherie",
+        "title": "INF1 Kap. 9: Speicherhierarchie, Busse & Peripherie",
         "topicId": "inf1-memory-periphery",
         "subject": "INF1",
         "minutes": 45
@@ -379,7 +379,7 @@
     "subject": "MG1",
     "topics": [
       {
-        "title": "MG1 Analysis Kap. 7: Integralrechnung (Substitution & Partielle)",
+        "title": "MG1 Analysis Kap. 6: Integralrechnung (Hauptsatz, Substitution & Partielle)",
         "topicId": "mg1-ana-integrals",
         "subject": "MG1",
         "minutes": 55
@@ -406,13 +406,13 @@
         "minutes": 65
       },
       {
-        "title": "MG1 Analysis Kap. 6: Gewöhnliche Differentialgleichungen (1. Ordn.)",
+        "title": "MG1 Analysis Kap. 7: Gewöhnliche Differentialgleichungen (DGL 1. Ordn.)",
         "topicId": "mg1-ana-ode",
         "subject": "MG1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 9: Formale Sprachen, Grammatiken & Endliche Automaten",
+        "title": "INF1 Kap. 10: Formale Sprachen, Grammatiken & Endliche Automaten",
         "topicId": "inf1-arch-automata",
         "subject": "INF1",
         "minutes": 55
@@ -432,13 +432,13 @@
         "minutes": 65
       },
       {
-        "title": "MG1 Algebra Kap. 4: LGS & Gauß-Algorithmus",
+        "title": "MG1 Algebra Kap. 5: LGS & Gauß-Algorithmus",
         "topicId": "mg1-alg-lgs-gauss",
         "subject": "MG1",
         "minutes": 55
       },
       {
-        "title": "MG1 Algebra Kap. 5: Matrizen, Rang & Inverse (Gauß-Jordan)",
+        "title": "MG1 Algebra Kap. 6: Matrizen, Rang & Inverse (Gauß-Jordan)",
         "topicId": "mg1-alg-matrices-rank-inv",
         "subject": "MG1",
         "minutes": 55
@@ -470,7 +470,7 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Analysis Kap. 7: Integralrechnung (Substitution & Partielle)",
+        "title": "MG1 Analysis Kap. 6: Integralrechnung (Hauptsatz, Substitution & Partielle)",
         "topicId": "mg1-ana-integrals",
         "subject": "MG1",
         "minutes": 55
@@ -496,13 +496,13 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Algebra Kap. 6: Determinanten (Sarrus & Laplace)",
+        "title": "MG1 Algebra Kap. 7: Determinanten (Sarrus & Laplace)",
         "topicId": "mg1-alg-determinants",
         "subject": "MG1",
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 2: Negative Zahlen, Zweierkomplement & IEEE 754",
+        "title": "INF1 Kap. 3: Negative Zahlen, Zweierkomplement & IEEE 754",
         "topicId": "inf1-numbers-ieee754",
         "subject": "INF1",
         "minutes": 55
@@ -528,7 +528,7 @@
         "minutes": 65
       },
       {
-        "title": "MG1 Analysis Kap. 6: Gewöhnliche Differentialgleichungen (1. Ordn.)",
+        "title": "MG1 Analysis Kap. 7: Gewöhnliche Differentialgleichungen (DGL 1. Ordn.)",
         "topicId": "mg1-ana-ode",
         "subject": "MG1",
         "minutes": 55
@@ -618,7 +618,7 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Algebra Kap. 7: Binomialkoeffizienten & Pascalsches Dreieck",
+        "title": "MG1 Algebra Kap. 4: Binomialkoeffizienten & Pascalsches Dreieck",
         "topicId": "mg1-alg-binomial-pascal",
         "subject": "MG1",
         "minutes": 45
@@ -664,13 +664,13 @@
         "minutes": 55
       },
       {
-        "title": "MG1 Algebra Kap. 4: LGS & Gauß-Algorithmus",
+        "title": "MG1 Algebra Kap. 5: LGS & Gauß-Algorithmus",
         "topicId": "mg1-alg-lgs-gauss",
         "subject": "MG1",
         "minutes": 55
       },
       {
-        "title": "MG1 Algebra Kap. 5: Matrizen, Rang & Inverse (Gauß-Jordan)",
+        "title": "MG1 Algebra Kap. 6: Matrizen, Rang & Inverse (Gauß-Jordan)",
         "topicId": "mg1-alg-matrices-rank-inv",
         "subject": "MG1",
         "minutes": 55
@@ -702,7 +702,7 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Analysis Kap. 6: Gewöhnliche Differentialgleichungen (1. Ordn.)",
+        "title": "MG1 Analysis Kap. 7: Gewöhnliche Differentialgleichungen (DGL 1. Ordn.)",
         "topicId": "mg1-ana-ode",
         "subject": "MG1",
         "minutes": 55
@@ -801,7 +801,7 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Algebra Kap. 6: Determinanten (Sarrus & Laplace)",
+        "title": "MG1 Algebra Kap. 7: Determinanten (Sarrus & Laplace)",
         "topicId": "mg1-alg-determinants",
         "subject": "MG1",
         "minutes": 50
@@ -813,7 +813,7 @@
         "minutes": 60
       },
       {
-        "title": "MG1 Analysis Kap. 6: Gewöhnliche Differentialgleichungen (1. Ordn.)",
+        "title": "MG1 Analysis Kap. 7: Gewöhnliche Differentialgleichungen (DGL 1. Ordn.)",
         "topicId": "mg1-ana-ode",
         "subject": "MG1",
         "minutes": 55
@@ -846,7 +846,7 @@
         "minutes": 45
       },
       {
-        "title": "INF1 Kap. 10: Codierungstheorie (Hamming-Distanz, Gray & Huffman)",
+        "title": "INF1 Kap. 2: Codierungstheorie (Parität, Hamming, Gray & Huffman)",
         "topicId": "inf1-coding-hamming-huffman",
         "subject": "INF1",
         "minutes": 50
@@ -860,13 +860,13 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 2: Negative Zahlen, Zweierkomplement & IEEE 754",
+        "title": "INF1 Kap. 3: Negative Zahlen, Zweierkomplement & IEEE 754",
         "topicId": "inf1-numbers-ieee754",
         "subject": "INF1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 3: Festkommazahlen (Qm.n), Auflösung & Arithmetik",
+        "title": "INF1 Kap. 4: Festkommazahlen (Qm.n), Auflösung & Arithmetik",
         "topicId": "inf1-fixedpoint",
         "subject": "INF1",
         "minutes": 40
@@ -880,13 +880,13 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 4: Transistoren & CMOS-Logikgatter",
+        "title": "INF1 Kap. 5: Transistoren & CMOS-Logikgatter",
         "topicId": "inf1-transistors-cmos",
         "subject": "INF1",
         "minutes": 40
       },
       {
-        "title": "INF1 Kap. 5: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
+        "title": "INF1 Kap. 6: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
         "topicId": "inf1-digital-kv",
         "subject": "INF1",
         "minutes": 55
@@ -900,13 +900,13 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 6: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
+        "title": "INF1 Kap. 7: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
         "topicId": "inf1-sequential-flipflops",
         "subject": "INF1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 7: Rechnerarchitektur & Maschinensprache (Assembler)",
+        "title": "INF1 Kap. 8: Rechnerarchitektur & Maschinensprache (Assembler)",
         "topicId": "inf1-arch-assembler",
         "subject": "INF1",
         "minutes": 55
@@ -920,13 +920,13 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 8: Speicherhierarchie, Busse & Peripherie",
+        "title": "INF1 Kap. 9: Speicherhierarchie, Busse & Peripherie",
         "topicId": "inf1-memory-periphery",
         "subject": "INF1",
         "minutes": 45
       },
       {
-        "title": "INF1 Kap. 9: Formale Sprachen, Grammatiken & Endliche Automaten",
+        "title": "INF1 Kap. 10: Formale Sprachen, Grammatiken & Endliche Automaten",
         "topicId": "inf1-arch-automata",
         "subject": "INF1",
         "minutes": 55
@@ -940,19 +940,19 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 2: Negative Zahlen, Zweierkomplement & IEEE 754",
+        "title": "INF1 Kap. 3: Negative Zahlen, Zweierkomplement & IEEE 754",
         "topicId": "inf1-numbers-ieee754",
         "subject": "INF1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 3: Festkommazahlen (Qm.n), Auflösung & Arithmetik",
+        "title": "INF1 Kap. 4: Festkommazahlen (Qm.n), Auflösung & Arithmetik",
         "topicId": "inf1-fixedpoint",
         "subject": "INF1",
         "minutes": 40
       },
       {
-        "title": "INF1 Kap. 5: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
+        "title": "INF1 Kap. 6: Digitaltechnik, Boolesche Algebra & KV-Diagramme",
         "topicId": "inf1-digital-kv",
         "subject": "INF1",
         "minutes": 55
@@ -966,19 +966,19 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 6: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
+        "title": "INF1 Kap. 7: Schaltwerke, Flip-Flops & Mealy-/Moore-Automaten",
         "topicId": "inf1-sequential-flipflops",
         "subject": "INF1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 7: Rechnerarchitektur & Maschinensprache (Assembler)",
+        "title": "INF1 Kap. 8: Rechnerarchitektur & Maschinensprache (Assembler)",
         "topicId": "inf1-arch-assembler",
         "subject": "INF1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 8: Speicherhierarchie, Busse & Peripherie",
+        "title": "INF1 Kap. 9: Speicherhierarchie, Busse & Peripherie",
         "topicId": "inf1-memory-periphery",
         "subject": "INF1",
         "minutes": 45
@@ -992,19 +992,19 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 10: Codierungstheorie (Hamming-Distanz, Gray & Huffman)",
+        "title": "INF1 Kap. 2: Codierungstheorie (Parität, Hamming, Gray & Huffman)",
         "topicId": "inf1-coding-hamming-huffman",
         "subject": "INF1",
         "minutes": 50
       },
       {
-        "title": "INF1 Kap. 4: Transistoren & CMOS-Logikgatter",
+        "title": "INF1 Kap. 5: Transistoren & CMOS-Logikgatter",
         "topicId": "inf1-transistors-cmos",
         "subject": "INF1",
         "minutes": 40
       },
       {
-        "title": "INF1 Kap. 9: Formale Sprachen, Grammatiken & Endliche Automaten",
+        "title": "INF1 Kap. 10: Formale Sprachen, Grammatiken & Endliche Automaten",
         "topicId": "inf1-arch-automata",
         "subject": "INF1",
         "minutes": 55
@@ -1018,13 +1018,13 @@
     "subject": "INF1",
     "topics": [
       {
-        "title": "INF1 Kap. 7: Rechnerarchitektur & Maschinensprache (Assembler)",
+        "title": "INF1 Kap. 8: Rechnerarchitektur & Maschinensprache (Assembler)",
         "topicId": "inf1-arch-assembler",
         "subject": "INF1",
         "minutes": 55
       },
       {
-        "title": "INF1 Kap. 9: Formale Sprachen, Grammatiken & Endliche Automaten",
+        "title": "INF1 Kap. 10: Formale Sprachen, Grammatiken & Endliche Automaten",
         "topicId": "inf1-arch-automata",
         "subject": "INF1",
         "minutes": 55
