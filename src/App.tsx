@@ -64,7 +64,10 @@ export const App: React.FC = () => {
   const [activePlanItemId, setActivePlanItemId] = useState<string | null>(null);
   const [moduleFilter, setModuleFilter] = useState<ModuleId | 'all'>('all');
   const [undoState, setUndoState] = useState<{
+    id: number;
     label: string;
+    details?: { subject: string; title: string; toDate: string }[];
+    unplaceableCount?: number;
     scheduleItems: Record<string, PlanItem[]>;
     lockedDays: Record<string, boolean>;
   } | null>(null);
@@ -87,12 +90,23 @@ export const App: React.FC = () => {
   const showUndo = (
     label: string,
     prevSchedule: Record<string, PlanItem[]>,
-    prevLocked: Record<string, boolean>
+    prevLocked: Record<string, boolean>,
+    details?: { subject: string; title: string; toDate: string }[],
+    unplaceableCount?: number
   ) => {
-    setUndoState({ label, scheduleItems: prevSchedule, lockedDays: prevLocked });
+    const id = Date.now();
+    setUndoState({
+      id,
+      label,
+      details,
+      unplaceableCount,
+      scheduleItems: prevSchedule,
+      lockedDays: prevLocked,
+    });
+    const timeoutMs = details && details.length > 0 ? 12000 : 5000;
     setTimeout(() => {
-      setUndoState((cur) => (cur?.label === label ? null : cur));
-    }, 5000);
+      setUndoState((cur) => (cur?.id === id ? null : cur));
+    }, timeoutMs);
   };
 
   useEffect(() => {
@@ -286,13 +300,26 @@ export const App: React.FC = () => {
   const handleLockDay = (dateKey: string) => {
     const prevSched = scheduleItems;
     const prevLocked = progress.lockedDays || {};
-    const { nextSchedule, nextLocked } = lockAndRedistribute(
+    const { nextSchedule, nextLocked, redistributed, unplaceableCount } = lockAndRedistribute(
       daysList,
       prevSched,
       prevLocked,
       dateKey
     );
-    showUndo(`Tag ${dateKey} gesperrt & umverteilt`, prevSched, prevLocked);
+    const details = redistributed.map((r) => ({
+      subject: r.item.subject,
+      title: r.item.title,
+      toDate: r.toDate,
+    }));
+    showUndo(
+      details.length > 0
+        ? `Tag ${dateKey} gesperrt – ${details.length} ${details.length === 1 ? 'Thema' : 'Themen'} neu verteilt:`
+        : `Tag ${dateKey} als lernfrei gesperrt`,
+      prevSched,
+      prevLocked,
+      details,
+      unplaceableCount
+    );
     setProgress((prev) => ({
       ...prev,
       scheduleItems: nextSchedule,
@@ -692,21 +719,93 @@ export const App: React.FC = () => {
       />
 
       {undoState && (
-        <div className="undo-toast">
-          <span>{undoState.label}</span>
-          <button
-            className="undo-btn"
-            onClick={() => {
-              setProgress((prev) => ({
-                ...prev,
-                scheduleItems: undoState.scheduleItems,
-                lockedDays: undoState.lockedDays,
-              }));
-              setUndoState(null);
-            }}
-          >
-            Rückgängig
-          </button>
+        <div
+          className="undo-toast"
+          style={{
+            flexDirection: 'column',
+            alignItems: 'stretch',
+            gap: '8px',
+            maxWidth: '520px',
+            width: 'calc(100% - 32px)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+            <span style={{ fontWeight: 600 }}>{undoState.label}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+              <button
+                className="undo-btn"
+                onClick={() => {
+                  setProgress((prev) => ({
+                    ...prev,
+                    scheduleItems: undoState.scheduleItems,
+                    lockedDays: undoState.lockedDays,
+                  }));
+                  setUndoState(null);
+                }}
+              >
+                Rückgängig
+              </button>
+              <button
+                type="button"
+                aria-label="Meldung schließen"
+                onClick={() => setUndoState(null)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'inherit',
+                  opacity: 0.7,
+                  cursor: 'pointer',
+                  fontSize: '1rem',
+                  lineHeight: 1,
+                  padding: '2px 4px',
+                }}
+              >
+                ×
+              </button>
+            </div>
+          </div>
+
+          {undoState.details && undoState.details.length > 0 && (
+            <ul
+              style={{
+                margin: 0,
+                paddingLeft: '0',
+                listStyle: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+                fontSize: '0.8rem',
+              }}
+            >
+              {undoState.details.map((d, idx) => (
+                <li
+                  key={idx}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    padding: '4px 8px',
+                    borderRadius: '6px',
+                    background: 'rgba(255, 255, 255, 0.06)',
+                  }}
+                >
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <strong>[{d.subject}]</strong> {d.title}
+                  </span>
+                  <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--accent)' }}>
+                    → {d.toDate}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {undoState.unplaceableCount && undoState.unplaceableCount > 0 ? (
+            <div style={{ fontSize: '0.78rem', color: 'var(--yellow)' }}>
+              Hinweis: {undoState.unplaceableCount} Paket(e) konnten vor der Klausurfrist nicht mehr verschoben werden.
+            </div>
+          ) : null}
         </div>
       )}
     </div>

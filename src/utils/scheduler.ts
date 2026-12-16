@@ -81,6 +81,11 @@ export function canMoveItemToDate(
   return iso < deadline;
 }
 
+export interface RedistributionEntry {
+  item: PlanItem;
+  toDate: string;
+}
+
 export function lockAndRedistribute(
   days: ScheduleDay[],
   currentSchedule: Record<string, PlanItem[]>,
@@ -90,6 +95,7 @@ export function lockAndRedistribute(
   nextSchedule: Record<string, PlanItem[]>;
   nextLocked: Record<string, boolean>;
   unplaceableCount: number;
+  redistributed: RedistributionEntry[];
 } {
   const nextLocked = { ...currentLocked, [targetDate]: true };
   const nextSchedule: Record<string, PlanItem[]> = {};
@@ -101,6 +107,7 @@ export function lockAndRedistribute(
   nextSchedule[targetDate] = [];
 
   let unplaceableCount = 0;
+  const redistributed: RedistributionEntry[] = [];
 
   itemsToMove.forEach((item) => {
     const candidates = days.filter((d) =>
@@ -116,9 +123,10 @@ export function lockAndRedistribute(
     );
     const bestDay = candidates[0].date;
     nextSchedule[bestDay] = [...(nextSchedule[bestDay] || []), item];
+    redistributed.push({ item, toDate: bestDay });
   });
 
-  return { nextSchedule, nextLocked, unplaceableCount };
+  return { nextSchedule, nextLocked, unplaceableCount, redistributed };
 }
 
 export function unlockAndRestore(
