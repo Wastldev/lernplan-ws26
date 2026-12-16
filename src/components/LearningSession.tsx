@@ -17,12 +17,14 @@ import {
 import {
   Exercise,
   MasteryLevel,
+  PlanItem,
   SM2Quality,
   TopicLesson,
   TutorContext,
   UserProgress,
 } from '../types/learning';
 import { MODULES } from '../data/curriculum';
+import { matchTopicForTitle } from './ScheduleView';
 import { QUICK_ACTIONS } from '../utils/gemini';
 import { MathBlock } from './MathBlock';
 import { CodeBlock } from './CodeBlock';
@@ -41,6 +43,8 @@ interface LearningSessionProps {
   onOpenTutor: (ctx: TutorContext, prompt?: string) => void;
   onUpdateTutorContext: (ctx: TutorContext) => void;
   onCompleteStep?: (stepNum: 1 | 2 | 3 | 4) => void;
+  todayPlanItems?: PlanItem[];
+  onSelectPlanItem?: (item: PlanItem, topic: TopicLesson) => void;
 }
 
 const STEP_LABELS: Record<1 | 2 | 3 | 4, string> = {
@@ -64,6 +68,8 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
   onOpenTutor,
   onUpdateTutorContext,
   onCompleteStep,
+  todayPlanItems = [],
+  onSelectPlanItem,
 }) => {
   const [stage, setStage] = useState<1 | 2 | 3 | 4>(1);
   const [hintLevel, setHintLevel] = useState<Record<string, number>>({});
@@ -106,8 +112,72 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic.id, stage]);
 
+  const todaySubjects = Array.from(new Set(todayPlanItems.map((it) => it.subject)));
+
   return (
     <div className="session-container">
+      {/* Schneller Fach- & Tageswechsel direkt aus der Lerneinheit */}
+      {todaySubjects.length > 0 && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginBottom: '12px',
+            padding: '8px 12px',
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: '10px',
+          }}
+        >
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{
+              padding: '4px 10px',
+              fontSize: '0.8rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+            }}
+            onClick={onBack}
+          >
+            <ArrowLeft size={14} /> Tagesübersicht
+          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <span className="muted-label" style={{ fontSize: '0.78rem' }}>
+              Fach wechseln:
+            </span>
+            {todaySubjects.map((subj) => {
+              const isCurrent =
+                (subj === 'GP1' && topic.module === 'gp1') ||
+                (subj === 'INF1' && topic.module === 'inf1') ||
+                (subj === 'MG1' && topic.module.startsWith('mg1'));
+              return (
+                <button
+                  key={subj}
+                  type="button"
+                  className={isCurrent ? 'btn-primary' : 'btn-secondary'}
+                  style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+                  onClick={() => {
+                    const targetItem = todayPlanItems.find((it) => it.subject === subj);
+                    if (targetItem && onSelectPlanItem) {
+                      onSelectPlanItem(targetItem, matchTopicForTitle(targetItem.title, targetItem.subject));
+                    } else if (targetItem) {
+                      onSelectTopic(matchTopicForTitle(targetItem.title, targetItem.subject));
+                    }
+                  }}
+                >
+                  {subj}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Breadcrumb-Navigation */}
       <nav className="breadcrumb-bar" aria-label="Breadcrumb">
         <button className="breadcrumb-link" onClick={onBack}>

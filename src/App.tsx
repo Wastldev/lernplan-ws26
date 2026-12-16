@@ -501,6 +501,11 @@ export const App: React.FC = () => {
             onOpenTutor={handleOpenTutor}
             onUpdateTutorContext={setTutorContext}
             onCompleteStep={handleCompleteSessionStep}
+            todayPlanItems={todayPlanItems}
+            onSelectPlanItem={(item, nextT) => {
+              setActivePlanItemId(item.id);
+              setActiveTopic(nextT);
+            }}
           />
         ) : (
           <>
