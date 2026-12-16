@@ -24,7 +24,7 @@ import {
   UserProgress,
 } from '../types/learning';
 import { MODULES } from '../data/curriculum';
-import { matchTopicForTitle } from './ScheduleView';
+import { resolveTopicForPlanItem } from './ScheduleView';
 import { QUICK_ACTIONS } from '../utils/gemini';
 import { MathBlock } from './MathBlock';
 import { CodeBlock } from './CodeBlock';
@@ -164,9 +164,9 @@ export const LearningSession: React.FC<LearningSessionProps> = ({
                   onClick={() => {
                     const targetItem = todayPlanItems.find((it) => it.subject === subj);
                     if (targetItem && onSelectPlanItem) {
-                      onSelectPlanItem(targetItem, matchTopicForTitle(targetItem.title, targetItem.subject));
+                      onSelectPlanItem(targetItem, resolveTopicForPlanItem(targetItem));
                     } else if (targetItem) {
-                      onSelectTopic(matchTopicForTitle(targetItem.title, targetItem.subject));
+                      onSelectTopic(resolveTopicForPlanItem(targetItem));
                     }
                   }}
                 >

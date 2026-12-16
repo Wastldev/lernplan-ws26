@@ -60,7 +60,12 @@ export interface ScheduleDay {
   package?: string;
   task?: string;
   method?: string;
-  topics: { title: string }[];
+  topics: {
+    title: string;
+    topicId?: string;
+    subject?: 'GP1' | 'MG1' | 'INF1';
+    minutes?: number;
+  }[];
 }
 
 export type SM2Quality = 0 | 2 | 4 | 5; // 0: Gar nicht, 2: Unsicher, 4: Sicher, 5: Perfekt
@@ -78,11 +83,13 @@ export type MasteryLevel = 'red' | 'yellow' | 'green';
 export interface PlanItem {
   id: string;
   title: string;
+  topicId?: string;
   subject: 'GP1' | 'MG1' | 'INF1';
   minutes: number;
 }
 
 export interface UserProgress {
+  scheduleVersion?: number;
   streak: number;
   lastActiveDate: string;
   completedTopics: Record<string, boolean>;

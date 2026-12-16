@@ -48,6 +48,14 @@ function daysUntil(targetISO: string): number {
   return Math.max(0, Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
 }
 
+export function resolveTopicForPlanItem(item: PlanItem): TopicLesson {
+  if (item.topicId) {
+    const exact = CURRICULUM.find((x) => x.id === item.topicId);
+    if (exact) return exact;
+  }
+  return matchTopicForTitle(item.title, item.subject);
+}
+
 export function matchTopicForTitle(titleText: string, subjFallback = ''): TopicLesson {
   const t = (titleText + ' ' + subjFallback).toLowerCase();
   if (t.includes('switch') || t.includes('enum') || t.includes('bool')) {
@@ -310,7 +318,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   <span className={`mini-subj ${item.subject.toLowerCase()}`}>{item.subject}</span>
                   <span
                     className="work-pill-title"
-                    onClick={() => onStartTopic(matchTopicForTitle(item.title, item.subject))}
+                    onClick={() => onStartTopic(resolveTopicForPlanItem(item))}
                   >
                     {item.title}
                   </span>

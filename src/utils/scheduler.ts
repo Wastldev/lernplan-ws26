@@ -33,6 +33,13 @@ function detectSubject(text: string, fallbackSubject: string): 'GP1' | 'MG1' | '
 }
 
 function parseMinutes(duration: string, count: number): number {
+  const stdMatch = duration.match(/(\d+)\s*Std\.?\s*(\d+)?/i);
+  if (stdMatch) {
+    const hrs = parseInt(stdMatch[1], 10) || 0;
+    const mins = parseInt(stdMatch[2] || '0', 10) || 0;
+    const total = hrs * 60 + mins;
+    return Math.max(30, Math.round(total / Math.max(1, count)));
+  }
   const m = duration.match(/(\d+(?:[.,]\d+)?)\s*h/i);
   const totalMins = m ? Math.round(parseFloat(m[1].replace(',', '.')) * 60) : 90;
   return Math.max(30, Math.round(totalMins / Math.max(1, count)));
@@ -50,8 +57,9 @@ export function buildInitialSchedule(days: ScheduleDay[]): Record<string, PlanIt
     map[d.date] = topics.map((t, tIdx) => ({
       id: `item-${dayIdx}-${tIdx}`,
       title: t.title,
-      subject: detectSubject(t.title, d.subject),
-      minutes: minsPerItem,
+      topicId: t.topicId,
+      subject: t.subject || detectSubject(t.title, d.subject),
+      minutes: t.minutes || minsPerItem,
     }));
   });
   return map;

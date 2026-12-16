@@ -20,7 +20,7 @@ import {
   UserProgress,
 } from '../types/learning';
 import { MODULES } from '../data/curriculum';
-import { matchTopicForTitle } from './ScheduleView';
+import { resolveTopicForPlanItem } from './ScheduleView';
 
 type SubjectKey = 'GP1' | 'MG1' | 'INF1';
 
@@ -326,7 +326,7 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
             }}
           >
             {todayPlanItems.map((item) => {
-              const matched = matchTopicForTitle(item.title, item.subject);
+              const matched = resolveTopicForPlanItem(item);
               const done = isItemDone(item);
               const stepsDone = countDoneStepsForItem(item);
               const statusLabel = done
@@ -444,7 +444,7 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
                     const first = nextOpenItems[0];
                     onStartPlanItem(
                       first,
-                      matchTopicForTitle(first.title, first.subject)
+                      resolveTopicForPlanItem(first)
                     );
                   }}
                 >
@@ -473,7 +473,7 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
                   const first = nextOpenItems[0];
                   onStartPlanItem(
                     first,
-                    matchTopicForTitle(first.title, first.subject)
+                    resolveTopicForPlanItem(first)
                   );
                 }}
               >
@@ -552,7 +552,7 @@ export const TodaySessionView: React.FC<TodaySessionViewProps> = ({
           {/* Pakete & Abhakbare Tages-Roadmap für das gewählte Fach */}
           <div className="today-packages-list">
             {currentSubjectItems.map((item) => {
-              const topic = matchTopicForTitle(item.title, item.subject);
+              const topic = resolveTopicForPlanItem(item);
               const done = isItemDone(item);
 
               return (

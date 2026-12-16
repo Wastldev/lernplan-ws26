@@ -1,6 +1,7 @@
 import { SM2CardState, SM2Quality, UserProgress } from '../types/learning';
 
 const STORAGE_KEY = 'thi_lernapp_progress_v2';
+export const CURRENT_SCHEDULE_VERSION = 2;
 
 export function getTodayISO(): string {
   const now = new Date();
@@ -50,6 +51,7 @@ export function calculateSM2(
 
 export function loadProgress(): UserProgress {
   const defaultProgress: UserProgress = {
+    scheduleVersion: CURRENT_SCHEDULE_VERSION,
     streak: 1,
     lastActiveDate: getTodayISO(),
     completedTopics: {},
@@ -65,6 +67,17 @@ export function loadProgress(): UserProgress {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultProgress;
     const parsed = JSON.parse(raw) as Partial<UserProgress>;
+    if (parsed.scheduleVersion !== CURRENT_SCHEDULE_VERSION) {
+      // Automatically upgrade to the complete 34-chapter schedule while keeping mastery, flashcards & streak
+      return {
+        ...defaultProgress,
+        ...parsed,
+        scheduleVersion: CURRENT_SCHEDULE_VERSION,
+        scheduleItems: undefined,
+        completedPlanItems: {},
+        dailyStepChecks: {},
+      };
+    }
     return {
       ...defaultProgress,
       ...parsed,
