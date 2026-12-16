@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, KeyRound, ShieldCheck, Trash2, ExternalLink, Check } from 'lucide-react';
+import { X, KeyRound, ShieldCheck, Trash2, ExternalLink, Check, Info } from 'lucide-react';
 import { getGeminiApiKey, saveGeminiApiKey } from '../utils/gemini';
 
 interface SettingsModalProps {
@@ -15,6 +15,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 }) => {
   const [apiKey, setApiKey] = useState(() => getGeminiApiKey());
   const [savedNotice, setSavedNotice] = useState(false);
+
+  const formattedBuildDate = (() => {
+    try {
+      return new Intl.DateTimeFormat('de-DE', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date(__APP_BUILD_DATE__));
+    } catch {
+      return __APP_BUILD_DATE__;
+    }
+  })();
 
   if (!open) return null;
 
@@ -79,6 +93,29 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           >
             <ExternalLink size={14} /> Kostenlosen Gemini API-Key in Google AI Studio erstellen
           </a>
+
+          <div
+            className="security-note"
+            style={{
+              marginTop: '4px',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Info size={16} className="text-accent" />
+              <span>
+                App-Version:{' '}
+                <strong style={{ color: 'var(--text-primary, #fff)' }}>{__APP_VERSION__}</strong>
+                {' '}· Build: <code>{__APP_COMMIT__}</code>
+              </span>
+            </div>
+            <span style={{ fontSize: '0.78rem', opacity: 0.8 }}>
+              Stand: {formattedBuildDate}
+            </span>
+          </div>
 
           <div className="settings-actions">
             {apiKey && (
